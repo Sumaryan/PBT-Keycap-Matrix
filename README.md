@@ -32,3 +32,43 @@ UI Kit antarmuka web berbasis **HTML5, CSS murni (zero-dependency), dan Vanilla 
 ├── gas-template/            # Panduan & templat integrasi Google Apps Script
 └── js/
     └── ui-kit.js            # Logika interaksi Vanilla JS (zero-dependency)
+```
+
+## Cara Penggunaan
+
+### 1. Menjalankan Secara Lokal
+Buka langsung `index.html` atau `katalog.html` di browser modern, atau jalankan lewat *Live Server* (VS Code).
+
+### 2. Mengatur Tema, Layout & Kerapatan Bawaan
+Ubah atribut pada tag `<html>`:
+
+```html
+<html lang="id" data-theme="riso" data-density="comfortable" data-layout="framed">
+```
+
+- `data-theme`: `riso` | `dolch` | `matcha` | `industrial`
+- `data-density`: `comfortable` | `compact`
+- `data-layout`: `framed` | `fullscreen`
+
+### 3. Integrasi Google Apps Script (HtmlService)
+1. Salin isi `css/01-tokens.css` sampai `css/04-charts-print.css` ke berkas `Gaya.html` (dibungkus `<style>...</style>`).
+2. Salin isi `js/ui-kit.js` ke berkas `Skrip.html` (dibungkus `<script>...</script>`).
+3. Panggil menggunakan `<?!= include('Gaya'); ?>` dan `<?!= include('Skrip'); ?>` pada `Index.html`.
+
+## Pintasan Keyboard
+
+| Pintasan | Fungsi |
+| :--- | :--- |
+| `Ctrl + K` | Buka Palet Perintah Cepat |
+| `Alt + 1` s.d. `Alt + 7` | Pindah modul `F1` sampai `F7` |
+| `← ↑ ↓ →` | Navigasi tanggal kalender & tab |
+| `?` | Tampilkan daftar pintasan |
+| `Esc` | Tutup popover, dialog, atau batalkan konfirmasi 2-klik |
+
+## Riwayat Perubahan
+
+Lihat [CHANGELOG.md](CHANGELOG.md) untuk rincian pembaruan versi `v0.1.1`.
+
+## Lisensi
+
+Dirilis di bawah lisensi [MIT](LICENSE.txt).
