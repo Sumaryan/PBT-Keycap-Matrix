@@ -1,0 +1,25 @@
+# Berkas Sistem Operasi
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor & IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Log & Berkas Sementara
+*.log
+*.tmp
+*.bak
+*.zip
+
+# Dependensi (jika suatu saat memakai tooling lokal)
+node_modules/

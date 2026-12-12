@@ -1,0 +1,901 @@
+/* ============================================================================
+   04-CHARTS-PRINT.CSS — Visualisasi Data & Aturan Cetak A4
+   PBT Keycap Matrix // RISO KEY v2.0
+   ----------------------------------------------------------------------------
+   Mencakup:
+   1. Diagram Batang Keycap 3D & Ring 12-Segmen (Panel 05)
+   2. Matriks Skor Kinerja per Unit — Ambang Semantik (Panel 07)
+   3. Distribusi Layanan & Target SLA (Panel 08)
+   4. Galeri Grafik Lanjutan F5 (Grouped, Stacked, Horizontal, Line, Gauge, Sparkline)
+   5. Heatmap Aktivitas 16 Pekan & Matriks Kehadiran Sticky
+   6. Audit Kontras WCAG AA Live & Galeri Token Warna / Spasi
+   7. Aturan Cetak A4 (@media print) Terisolasi & Reset Simulator HP
+   ============================================================================ */
+
+/* ============================================================================
+   1. PANEL 05: DIAGRAM BATANG KEYCAP 3D + SEGMENTED RING GAUGE 12-KEPING
+   ============================================================================ */
+.chart-split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex: 1;
+}
+
+.keybar-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.keybar-chart {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+  height: 174px;
+  padding: 20px 6px 0;
+  border-bottom: 1.5px solid var(--cap-border);
+}
+
+.keybar-col {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.keybar-val {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.keybar-pillar {
+  width: 100%;
+  max-width: 44px;
+  height: calc(var(--val, 50) * 1%);
+  min-height: 30px;
+  border-radius: 7px 7px 3px 3px;
+  border: 1px solid var(--cap-border);
+  background: var(--bar-cap-stem);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.85),
+    0 3px 0 var(--bar-cap-edge),
+    0 4px 8px rgba(28, 25, 20, 0.14);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: height 0.25s var(--ease-key), transform var(--dur-fast);
+}
+
+@media (hover: hover) {
+  .keybar-pillar:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.keybar-top {
+  height: 44%;
+  min-height: 16px;
+  background: var(--bar-cap-top);
+  border-bottom: 1.5px solid var(--cap-border);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.95);
+}
+
+.keybar-labels {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr));
+  gap: 8px;
+  padding: 6px 6px 0;
+}
+
+.keybar-labels span {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.chart-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.legend-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-box {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.legend-box--ok   { background: var(--st-ok-fill); }
+.legend-box--info { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.45) 0 2px, transparent 2px 5px), var(--st-info-fill); }
+.legend-box--warn { background: var(--st-warn-fill); }
+.legend-box--err  { background: radial-gradient(rgba(255, 255, 255, 0.65) 1.2px, transparent 1.5px) 0 0 / 5px 5px, var(--st-err-fill); }
+
+/* Segmented Ring Gauge 12-Keping (Sinkron 3 Status: OK / Warn / Err) */
+.ring-gauge {
+  position: relative;
+  width: 138px;
+  height: 138px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  align-self: center;
+}
+
+.ring-gauge svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ring-seg {
+  stroke: var(--cap-border);
+  stroke-width: 1.4;
+  fill: var(--cap-surface);
+  transition: fill var(--dur-base) ease, stroke var(--dur-base) ease, opacity var(--dur-fast);
+}
+
+.ring-seg--ok   { fill: var(--st-ok-fill);   stroke: var(--st-ok-edge); }
+.ring-seg--warn { fill: var(--st-warn-fill); stroke: var(--st-warn-edge); }
+.ring-seg--err  { fill: var(--st-err-fill);  stroke: var(--st-err-edge); }
+
+.ring-center {
+  position: absolute;
+  inset: 28px;
+  border-radius: 50%;
+  background: var(--cap-bg);
+  border: 1px solid var(--cap-border);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.85), 0 2px 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ring-center strong {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.ring-center small {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ============================================================================
+   2. PANEL 07: MATRIKS SKOR KINERJA PER UNIT (AMBANG SEMANTIK)
+   ============================================================================ */
+.unit-score-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.unit-score-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.unit-score-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.seg-track {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  border-radius: 7px;
+  background: var(--well-bg);
+  border: 1px solid var(--well-border);
+  box-shadow: var(--well-shadow);
+}
+
+.seg-cap {
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.seg-cap--empty { background: rgba(0, 0, 0, 0.06); border-color: rgba(0, 0, 0, 0.08); }
+.seg-cap--base  { background: var(--cap-bg); border-color: var(--cap-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 0 var(--cap-edge); }
+.seg-cap--warn  { background: var(--st-warn-fill); border-color: var(--st-warn-edge); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 0 var(--st-warn-edge); }
+.seg-cap--ok    { background: var(--st-ok-fill); border-color: var(--st-ok-edge); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 0 var(--st-ok-edge); }
+.seg-cap--err   { background: var(--st-err-fill); border-color: var(--st-err-edge); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 0 var(--st-err-edge); }
+
+/* ============================================================================
+   3. PANEL 08: BILAH DISTRIBUSI LAYANAN & TARGET SLA
+   ============================================================================ */
+.sla-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.sla-lead {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+.sla-bar-well {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1.6fr 2.4fr 1fr 1fr;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 10px;
+  background: var(--well-bg);
+  border: 1px solid var(--well-border);
+  box-shadow: var(--well-shadow);
+}
+
+.sla-cap {
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--cap-border);
+  background: var(--cap-bg);
+  box-shadow: var(--cap-shadow-sm);
+}
+
+.sla-cap--ok {
+  background: var(--st-ok-fill);
+  border-color: var(--st-ok-edge);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.35), 0 2.5px 0 var(--st-ok-edge);
+}
+
+.sla-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0;
+}
+
+.sla-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sla-mini-item {
+  background: var(--input-bg);
+  border: 1px solid var(--cap-border);
+  border-radius: var(--rad-sm);
+  padding: 8px 10px;
+}
+
+.sla-mini-item small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.sla-mini-item strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* ============================================================================
+   4. GALERI GRAFIK LANJUTAN (HALAMAN F5)
+   ============================================================================ */
+.group-bar-chart {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+  height: 165px;
+  padding: 18px 8px 0;
+  border-bottom: 1.5px solid var(--cap-border);
+}
+
+.group-bar-col {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.group-bars {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+}
+
+.g-bar {
+  width: 24%;
+  max-width: 18px;
+  height: calc(var(--h, 40) * 1%);
+  border-radius: 4px 4px 2px 2px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.35);
+}
+
+.g-bar--s1 {
+  background: var(--st-ok-fill);
+  border-color: var(--st-ok-edge);
+}
+.g-bar--s2 {
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.42) 0 2px, transparent 2px 5px), var(--st-info-fill);
+  border-color: var(--st-info-edge);
+}
+.g-bar--s3 {
+  background: radial-gradient(rgba(255, 255, 255, 0.65) 1.2px, transparent 1.5px) 0 0 / 5px 5px, var(--st-err-fill);
+  border-color: var(--st-err-edge);
+}
+
+.stack-bar {
+  width: 34px;
+  height: calc(var(--h, 70) * 1%);
+  display: flex;
+  flex-direction: column;
+  border-radius: 5px 5px 2px 2px;
+  overflow: hidden;
+  border: 1px solid var(--cap-border);
+  box-shadow: 0 2px 0 var(--cap-edge);
+}
+
+.stack-seg {
+  display: block;
+  width: 100%;
+  flex: var(--p, 1);
+}
+.stack-seg--ok   { background: var(--st-ok-fill); }
+.stack-seg--warn { background: var(--st-warn-fill); }
+.stack-seg--err  { background: var(--st-err-fill); }
+
+/* Horizontal Bar Charts */
+.hbar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hbar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.hbar-track {
+  height: 14px;
+  border-radius: 6px;
+  background: var(--well-bg);
+  border: 1px solid var(--well-border);
+  box-shadow: var(--well-shadow);
+  padding: 2px;
+  overflow: hidden;
+}
+
+.hbar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--st-ok-fill);
+  border: 1px solid var(--st-ok-edge);
+}
+
+.hbar-fill--info { background: var(--st-info-fill); border-color: var(--st-info-edge); }
+.hbar-fill--warn { background: var(--st-warn-fill); border-color: var(--st-warn-edge); }
+.hbar-fill--err  { background: var(--st-err-fill);  border-color: var(--st-err-edge); }
+
+/* SVG Line Chart, Semi-Circle Gauge & Sparklines */
+.svg-chart-box {
+  position: relative;
+  width: 100%;
+}
+
+.svg-chart-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.svg-grid {
+  stroke: var(--chassis-seam);
+  stroke-dasharray: 3 4;
+  stroke-width: 1;
+}
+
+.svg-axis {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: var(--muted);
+}
+
+.callout-pill {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--cap-dark-surface);
+  color: var(--cap-dark-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.gauge-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.spark-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.spark-card {
+  background: var(--input-bg);
+  border: 1px solid var(--cap-border);
+  border-radius: var(--rad-sm);
+  padding: 8px 10px;
+}
+
+.spark-card small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.spark-card svg {
+  width: 100%;
+  height: 26px;
+  display: block;
+}
+
+/* ============================================================================
+   5. HEATMAP AKTIVITAS 16 PEKAN & MATRIKS KEHADIRAN STICKY
+   ============================================================================ */
+.hm-scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.hm-grid {
+  display: grid;
+  grid-template-columns: 32px repeat(16, 18px);
+  gap: 4px;
+  min-width: max-content;
+  align-items: center;
+}
+
+.hm-day-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.hm-cell {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid var(--well-border);
+  background: var(--input-bg);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.hm-lv1 { background: var(--hm-lv1); }
+.hm-lv2 { background: var(--hm-lv2); }
+.hm-lv3 { background: var(--hm-lv3); }
+.hm-lv4 { background: var(--hm-lv4); border-color: var(--cap-dark-border); }
+.hm-off { background: repeating-linear-gradient(45deg, var(--well-bg) 0 3px, var(--input-bg) 3px 6px); }
+
+.mx-scroll {
+  overflow-x: auto;
+  border: 1.5px solid var(--cap-border);
+  border-radius: var(--rad-sm);
+  background: var(--input-bg);
+}
+
+.mx-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.mx-table th,
+.mx-table td {
+  padding: 6px 5px;
+  text-align: center;
+  border-bottom: 1px solid var(--chassis-seam);
+  min-width: 28px;
+}
+
+.mx-table thead th {
+  background: var(--table-head);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.mx-name {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--input-bg);
+  text-align: left !important;
+  padding: 6px 10px !important;
+  min-width: 136px !important;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  border-right: 1.5px solid var(--cap-border);
+}
+
+.mx-table thead .mx-name {
+  background: var(--table-head);
+}
+
+.mx-h { background: var(--st-ok-bg);   color: var(--st-ok-ink);   font-weight: 800; }
+.mx-i { background: var(--st-info-bg); color: var(--st-info-ink); font-weight: 800; }
+.mx-s { background: var(--st-warn-bg); color: var(--st-warn-ink); font-weight: 800; }
+.mx-a { background: var(--st-err-bg);  color: var(--st-err-ink);  font-weight: 800; }
+.mx-l { background: var(--well-bg);    color: var(--muted); }
+
+/* ============================================================================
+   6. AUDIT KONTRAS WCAG LIVE & GALERI TOKEN WARNA / SPASI
+   ============================================================================ */
+.audit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  gap: 8px;
+}
+
+.audit-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: var(--rad-sm);
+  border: 1px solid var(--cap-border);
+  background: var(--input-bg);
+  font-size: 11.5px;
+}
+
+.audit-sample {
+  width: 36px;
+  height: 26px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+.audit-meta {
+  min-width: 0;
+}
+
+.audit-meta strong {
+  display: block;
+  line-height: 1.25;
+}
+
+.audit-min {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.audit-ratio {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.audit-ratio--ok { background: var(--st-ok-bg);  color: var(--st-ok-ink); }
+.audit-ratio--no { background: var(--st-err-bg); color: var(--st-err-ink); }
+
+.token-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.token-swatch {
+  border: 1px solid var(--cap-border);
+  border-radius: var(--rad-sm);
+  overflow: hidden;
+  background: var(--cap-bg);
+  box-shadow: var(--cap-shadow-sm);
+  font-size: 11px;
+  padding: 0;
+  text-align: left;
+  transition: transform var(--dur-fast) var(--ease-key), box-shadow var(--dur-fast) var(--ease-key);
+}
+
+@media (hover: hover) {
+  .token-swatch:hover {
+    background: var(--cap-bg-hover);
+    border-color: var(--control-border);
+  }
+}
+
+.token-swatch:active {
+  transform: translateY(2px);
+  box-shadow: var(--cap-shadow-press);
+}
+
+.token-swatch i {
+  display: block;
+  height: 28px;
+  border-bottom: 1px solid var(--cap-border);
+}
+
+.token-swatch div {
+  padding: 6px 8px;
+  font-family: var(--font-mono);
+}
+
+.token-swatch-name {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.token-swatch-var {
+  display: block;
+  color: var(--muted);
+}
+
+.token-swatch-hex {
+  display: block;
+  color: var(--ink);
+}
+
+.space-scale-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.space-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.space-bar i {
+  display: block;
+  width: 16px;
+  height: var(--bar-h, 8px);
+  background: var(--cap-dark-surface);
+  border-radius: 3px;
+}
+
+@media (max-width: 640px) {
+  .chart-split {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ring-gauge {
+    margin: 6px auto 0;
+  }
+
+  .unit-score-row {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .spark-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
+   7. ATURAN CETAK A4 (@media print) — ISOLASI LEMBAR A4 & RESET SIMULATOR HP
+   Catatan: Orientasi Portrait/Landscape dikendalikan dinamis oleh #a4PageStyle
+   sehingga @media print tidak menimpa size kertas.
+   ============================================================================ */
+@media print {
+  body,
+  body.mobile-sim,
+  html[data-layout="fullscreen"] body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    padding: 0 !important;
+  }
+
+  .sidebar,
+  .topbar,
+  .mobile-keybar,
+  .crumb-strip,
+  .toast-tray,
+  .bulk-bar,
+  .save-bar,
+  .skip-link,
+  .no-print,
+  dialog {
+    display: none !important;
+  }
+
+  .chassis,
+  body.mobile-sim .chassis {
+    max-width: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    transform: none !important;
+    margin: 0 !important;
+  }
+
+  .chassis-body {
+    display: block !important;
+  }
+
+  .workspace-main,
+  body.mobile-sim .workspace-main {
+    padding: 0 !important;
+  }
+
+  body.mobile-sim .table-scroll {
+    display: block !important;
+  }
+
+  body.mobile-sim .mobile-record-cards {
+    display: none !important;
+  }
+
+  .key-well,
+  .panel-cap,
+  .act-time-cap,
+  .act-body-cap,
+  .keybar-pillar {
+    box-shadow: none !important;
+    background: #ffffff !important;
+    border-color: #94a3b8 !important;
+    break-inside: avoid;
+  }
+
+  .code-box {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1px solid #94a3b8 !important;
+  }
+
+  .hm-scroll,
+  .mx-scroll,
+  .a4-wrap {
+    overflow: visible !important;
+  }
+
+  .a4-summary div,
+  .a4-table th,
+  .mx-h,
+  .mx-i,
+  .mx-s,
+  .mx-a,
+  .hm-cell {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Isolasi cetak khusus Lembar Laporan A4 (#a4ReportHost berada di dalam .bento-grid) */
+  body.print-a4-only .page-section:not([data-page="uikit"]) {
+    display: none !important;
+  }
+
+  body.print-a4-only .page-section[data-page="uikit"] .bento-grid {
+    display: block !important;
+  }
+
+  body.print-a4-only .page-section[data-page="uikit"] .bento-grid > :not(#a4ReportHost) {
+    display: none !important;
+  }
+
+  body.print-a4-only #a4ReportHost,
+  body.print-a4-only #a4ReportHost > .panel-cap {
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+
+  body.print-a4-only #a4ReportHost .panel-head,
+  body.print-a4-only #a4ReportHost .a4-controls {
+    display: none !important;
+  }
+
+  body.print-a4-only .a4-layout {
+    display: block !important;
+  }
+
+  body.print-a4-only .a4-sheet {
+    min-width: 0 !important;
+    max-width: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  body.print-a4-only .a4-table tr,
+  body.print-a4-only .a4-sign {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,388 @@
+/* ============================================================================
+   01-TOKENS.CSS — Variabel Desain PBT Keycap Matrix // RISO KEY v2.0
+   ----------------------------------------------------------------------------
+   Seluruh 47 pasangan warna x 4 tema (188 uji) terverifikasi lulus:
+   - WCAG 2.2 AA teks normal >= 4,5:1 (termasuk gradien & kondisi hover)
+   - WCAG 2.2 SC 1.4.11 non-teks (border kontrol, fokus, isian grafik) >= 3,0:1
+   Cara pakai di Google Apps Script (HtmlService):
+   Tempel isi berkas ini ke dalam <style> pada Tema.html lalu <?!= include('Tema'); ?>
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* Skala Spasi (kelipatan 4px) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* Tipografi */
+  --font-sans: "Plus Jakarta Sans", "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Skala Ukuran Huruf */
+  --fs-2xs: 10.5px;
+  --fs-xs: 11.5px;
+  --fs-sm: 12.5px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 19px;
+  --fs-2xl: 24px;
+  --fs-3xl: 32px;
+
+  /* Radius Sudut */
+  --rad-chassis: 20px;
+  --rad-well: 12px;
+  --rad-cap: 9px;
+  --rad-sm: 6px;
+  --rad-pill: 999px;
+
+  /* Transisi Fisika Tekan */
+  --dur-fast: 0.1s;
+  --dur-base: 0.18s;
+  --ease-key: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Skala Lapisan Z-Index */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-popover: 45;
+  --z-mobile-nav: 55;
+  --z-float: 65;
+  --z-dialog: 85;
+  --z-tooltip: 95;
+  --z-toast: 110;
+
+  /* Kerapatan Bawaan (Nyaman) */
+  --pad-panel: 16px 18px;
+  --gap-grid: 14px;
+  --pad-cap: 9px 14px;
+  --pad-cell: 10px 12px;
+
+  /* Cincin Fokus Adaptif untuk Permukaan Gelap */
+  --focus-ring-dark: #fde047;
+}
+
+[data-density="compact"] {
+  --pad-panel: 12px 14px;
+  --gap-grid: 10px;
+  --pad-cap: 6px 11px;
+  --pad-cell: 7px 10px;
+}
+
+/* ============================================================================
+   TEMA 1 (BAWAAN): RISO WARM PBT — Krem hangat, arang gelap, aksen terakota
+   ============================================================================ */
+:root,
+[data-theme="riso"] {
+  --bg-outer: #cfc8b8;
+  --bg-chassis: #dfd9cc;
+  --chassis-border: #b3ac9c;
+  --chassis-seam: #c5beb0;
+  --well-bg: #c6bfb0;
+  --well-border: #a39c8c;
+  --well-shadow:
+    inset 0 2px 4px rgba(28, 25, 20, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.55);
+
+  --cap-surface: #efeae0;
+  --cap-tint: #e7e1d4;
+  --cap-accent-bg: linear-gradient(135deg, #f3ebe0 0%, #e1ecea 100%);
+  --cap-bg: linear-gradient(180deg, #f6f2e9 0%, #e7e1d4 100%);
+  --cap-bg-hover: linear-gradient(180deg, #fcfaf4 0%, #efeae0 100%);
+  --cap-border: #b4ac9c;
+  --cap-edge: #968e7e;
+  --cap-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.06),
+    0 4px 0 var(--cap-edge),
+    0 6px 10px rgba(28, 25, 20, 0.16);
+  --cap-shadow-sm:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.9),
+    0 2.5px 0 var(--cap-edge),
+    0 3px 6px rgba(28, 25, 20, 0.14);
+  --cap-shadow-press:
+    inset 0 1px 2px rgba(0, 0, 0, 0.12),
+    0 1px 0 var(--cap-edge),
+    0 2px 4px rgba(28, 25, 20, 0.14);
+
+  /* Keycap Arang Gelap (hover top >= 5,4:1 vs --cap-dark-muted) */
+  --cap-dark-surface: #373735;
+  --cap-dark-hover-top: #4e4e4a;
+  --cap-dark-bg: linear-gradient(180deg, #454542 0%, #2e2e2c 100%);
+  --cap-dark-bg-hover: linear-gradient(180deg, #4e4e4a 0%, #363633 100%);
+  --cap-dark-border: #222220;
+  --cap-dark-edge: #191917;
+  --cap-dark-ink: #f6f2e9;
+  --cap-dark-muted: #d7d1c5;
+  --cap-dark-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.2),
+    0 4px 0 var(--cap-dark-edge),
+    0 6px 10px rgba(0, 0, 0, 0.28);
+  --cap-dark-shadow-press:
+    inset 0 1px 3px rgba(0, 0, 0, 0.35),
+    0 1px 0 var(--cap-dark-edge),
+    0 2px 4px rgba(0, 0, 0, 0.22);
+
+  /* Keycap Aksen ESC (Riso Terracotta) */
+  --cap-esc-surface: #a83f25;
+  --cap-esc-top: #b5452a;
+  --cap-esc-hover-top: #bd4a2e;
+  --cap-esc-bg: linear-gradient(180deg, #b5452a 0%, #96341c 100%);
+  --cap-esc-bg-hover: linear-gradient(180deg, #bd4a2e 0%, #a13920 100%);
+  --cap-esc-border: #7c2a16;
+  --cap-esc-edge: #6b2210;
+  --cap-esc-ink: #ffffff;
+  --esc-rgb: 168, 63, 37;
+  --cap-esc-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+    0 4px 0 var(--cap-esc-edge),
+    0 6px 10px rgba(var(--esc-rgb), 0.28);
+
+  /* Tinta, Kontrol & Fokus */
+  --ink: #1d1c19;
+  --muted: #47423a;
+  --control-border: #665f53;
+  --input-bg: #faf7f0;
+  --table-head: #d6cfc0;
+  --table-zebra: rgba(255, 255, 255, 0.38);
+  --focus-ring: #a83f25;
+  --focus-ring-rgb: 168, 63, 37;
+
+  /* Warna Semantik Terkalibrasi (>= 3,2:1 di well-bg & >= 4,5:1 di badge) */
+  --st-ok-fill: #2b7067;
+  --st-ok-edge: #1f534c;
+  --st-ok-bg: #d9ebea;
+  --st-ok-ink: #14443e;
+  --ok-rgb: 43, 112, 103;
+
+  --st-info-fill: #31628c;
+  --st-info-edge: #224768;
+  --st-info-bg: #dde8f3;
+  --st-info-ink: #173b5c;
+
+  --st-warn-fill: #8d590b;
+  --st-warn-edge: #674006;
+  --st-warn-bg: #f6ead0;
+  --st-warn-ink: #5c3d08;
+
+  --st-err-fill: #a83d29;
+  --st-err-edge: #7d2919;
+  --st-err-bg: #f6ded8;
+  --st-err-ink: #6e1f11;
+
+  --st-neutral-bg: #e1dcd1;
+  --st-neutral-ink: #3d3933;
+  --st-neutral-edge: #686257;
+
+  /* Keycap Semantik 3D Molded PBT */
+  --cap-ok-surface: #245e57;
+  --cap-ok-top: #2a6a62;
+  --cap-ok-bg: linear-gradient(180deg, #2a6a62 0%, #1d4d47 100%);
+  --cap-ok-bg-hover: linear-gradient(180deg, #30736b 0%, #225851 100%);
+  --cap-ok-border: #173e39;
+  --cap-ok-edge: #112e2a;
+  --cap-ok-ink: #faf7f0;
+
+  --cap-info-surface: #284f70;
+  --cap-info-top: #2f5b80;
+  --cap-info-bg: linear-gradient(180deg, #2f5b80 0%, #21425e 100%);
+  --cap-info-bg-hover: linear-gradient(180deg, #35658d 0%, #264b6b 100%);
+  --cap-info-border: #19344b;
+  --cap-info-edge: #122739;
+  --cap-info-ink: #faf7f0;
+
+  --cap-warn-surface: #d8ab4e;
+  --cap-warn-top: #e5be69;
+  --cap-warn-bg: linear-gradient(180deg, #e5be69 0%, #c8983b 100%);
+  --cap-warn-bg-hover: linear-gradient(180deg, #ecc776 0%, #d1a144 100%);
+  --cap-warn-border: #966d1f;
+  --cap-warn-edge: #765415;
+  --cap-warn-ink: #1e1505;
+
+  --cap-danger-surface: #8f2926;
+  --cap-danger-top: #9d2f2b;
+  --cap-danger-bg: linear-gradient(180deg, #9d2f2b 0%, #7a201d 100%);
+  --cap-danger-bg-hover: linear-gradient(180deg, #a73430 0%, #852420 100%);
+  --cap-danger-border: #611816;
+  --cap-danger-edge: #49100f;
+  --cap-danger-ink: #fff8f6;
+
+  /* Grafik & Heatmap */
+  --bar-cap-top: linear-gradient(180deg, #faf7f0 0%, #ece6d9 100%);
+  --bar-cap-stem: linear-gradient(180deg, #ded7c7 0%, #cfc7b4 100%);
+  --bar-cap-edge: #968e7e;
+  --hm-lv1: #d4e6e4;
+  --hm-lv2: #9ec8c3;
+  --hm-lv3: #2b7067;
+  --hm-lv4: #184741;
+}
+
+/* ============================================================================
+   TEMA 2: DOLCH SLATE — Abu batu modern dengan aksen teal gelap
+   ============================================================================ */
+[data-theme="dolch"] {
+  --bg-outer: #bcc3ca;
+  --bg-chassis: #cfd5dc;
+  --chassis-border: #9da5af;
+  --chassis-seam: #b4bcc6;
+  --well-bg: #b9c1ca;
+  --well-border: #8e97a2;
+
+  --cap-surface: #e9edf1;
+  --cap-tint: #dfe5eb;
+  --cap-accent-bg: linear-gradient(135deg, #e7f0f5 0%, #dff0ee 100%);
+  --cap-bg: linear-gradient(180deg, #f3f5f8 0%, #dfe4ea 100%);
+  --cap-bg-hover: linear-gradient(180deg, #f9fbfd 0%, #e7ecf1 100%);
+  --cap-border: #9aa3ad;
+  --cap-edge: #7d8792;
+
+  --cap-dark-surface: #2c3239;
+  --cap-dark-hover-top: #444c56;
+  --cap-dark-bg: linear-gradient(180deg, #3a414a 0%, #24292f 100%);
+  --cap-dark-bg-hover: linear-gradient(180deg, #444c56 0%, #2d333b 100%);
+  --cap-dark-border: #1b1f24;
+  --cap-dark-edge: #14171b;
+  --cap-dark-ink: #f0f4f8;
+  --cap-dark-muted: #ccd4de;
+
+  --cap-esc-surface: #0c6860;
+  --cap-esc-top: #10766d;
+  --cap-esc-hover-top: #127f76;
+  --cap-esc-bg: linear-gradient(180deg, #10766d 0%, #0a5953 100%);
+  --cap-esc-bg-hover: linear-gradient(180deg, #127f76 0%, #0c645d 100%);
+  --cap-esc-border: #084641;
+  --cap-esc-edge: #063733;
+  --cap-esc-ink: #ffffff;
+  --esc-rgb: 12, 104, 96;
+
+  --ink: #171f26;
+  --muted: #3a434d;
+  --control-border: #525f6d;
+  --input-bg: #f8fafc;
+  --table-head: #c5cdd6;
+  --focus-ring: #0c6860;
+  --focus-ring-rgb: 12, 104, 96;
+
+  --bar-cap-top: linear-gradient(180deg, #f6f8fa 0%, #e4e9ee 100%);
+  --bar-cap-stem: linear-gradient(180deg, #d2d9e1 0%, #c0c9d3 100%);
+  --bar-cap-edge: #7d8792;
+  --hm-lv1: #d0e7e5;
+  --hm-lv2: #8ec5c0;
+  --hm-lv3: #2a7871;
+  --hm-lv4: #0b524c;
+}
+
+/* ============================================================================
+   TEMA 3: MATCHA CREAM — Hijau sage lembut & lumut gelap organik
+   ============================================================================ */
+[data-theme="matcha"] {
+  --bg-outer: #c2cec0;
+  --bg-chassis: #d5dfd3;
+  --chassis-border: #a3b2a0;
+  --chassis-seam: #bcc8b9;
+  --well-bg: #becbba;
+  --well-border: #91a28e;
+
+  --cap-surface: #eef4ec;
+  --cap-tint: #e3ece0;
+  --cap-accent-bg: linear-gradient(135deg, #ecf5e9 0%, #f5efe3 100%);
+  --cap-bg: linear-gradient(180deg, #f6faf5 0%, #e4ede1 100%);
+  --cap-bg-hover: linear-gradient(180deg, #fcfefc 0%, #ecf3ea 100%);
+  --cap-border: #9fb09c;
+  --cap-edge: #82957f;
+
+  --cap-dark-surface: #2a392e;
+  --cap-dark-hover-top: #405545;
+  --cap-dark-bg: linear-gradient(180deg, #374a3c 0%, #222f25 100%);
+  --cap-dark-bg-hover: linear-gradient(180deg, #405545 0%, #2b3b2f 100%);
+  --cap-dark-border: #19241c;
+  --cap-dark-edge: #131c15;
+  --cap-dark-ink: #f1f6f0;
+  --cap-dark-muted: #cde0ce;
+
+  --cap-esc-surface: #9c460c;
+  --cap-esc-top: #ab4e10;
+  --cap-esc-hover-top: #b35313;
+  --cap-esc-bg: linear-gradient(180deg, #ab4e10 0%, #883c09 100%);
+  --cap-esc-bg-hover: linear-gradient(180deg, #b35313 0%, #93420b 100%);
+  --cap-esc-border: #6f3107;
+  --cap-esc-edge: #5c2805;
+  --cap-esc-ink: #ffffff;
+  --esc-rgb: 156, 70, 12;
+
+  --ink: #19261c;
+  --muted: #394a3d;
+  --control-border: #536757;
+  --input-bg: #f8fbf7;
+  --table-head: #cad7c7;
+  --focus-ring: #266348;
+  --focus-ring-rgb: 38, 99, 72;
+
+  --bar-cap-top: linear-gradient(180deg, #f7fbf6 0%, #e6efe3 100%);
+  --bar-cap-stem: linear-gradient(180deg, #d3dfd0 0%, #c1d0be 100%);
+  --bar-cap-edge: #82957f;
+  --hm-lv1: #d5e8d4;
+  --hm-lv2: #9bc49c;
+  --hm-lv3: #3e7a46;
+  --hm-lv4: #1f4f27;
+}
+
+/* ============================================================================
+   TEMA 4: INDUSTRIAL BLUE — Abu gading & biru kobalt terminal retro
+   ============================================================================ */
+[data-theme="industrial"] {
+  --bg-outer: #c7c7c0;
+  --bg-chassis: #d8d8d1;
+  --chassis-border: #a8a89f;
+  --chassis-seam: #c0c0b7;
+  --well-bg: #c2c2b9;
+  --well-border: #96968c;
+
+  --cap-surface: #f2f2ed;
+  --cap-tint: #e8e8e1;
+  --cap-accent-bg: linear-gradient(135deg, #eef2f9 0%, #f4f4ef 100%);
+  --cap-bg: linear-gradient(180deg, #f9f9f6 0%, #e8e8e1 100%);
+  --cap-bg-hover: linear-gradient(180deg, #ffffff 0%, #f0f0ea 100%);
+  --cap-border: #a3a397;
+  --cap-edge: #858579;
+
+  --cap-dark-surface: #1e2a3c;
+  --cap-dark-hover-top: #354863;
+  --cap-dark-bg: linear-gradient(180deg, #2b3b52 0%, #192332 100%);
+  --cap-dark-bg-hover: linear-gradient(180deg, #354863 0%, #212f44 100%);
+  --cap-dark-border: #121a26;
+  --cap-dark-edge: #0d131c;
+  --cap-dark-ink: #f1f5f9;
+  --cap-dark-muted: #cbd7e8;
+
+  --cap-esc-surface: #1d4ed8;
+  --cap-esc-top: #2254de;
+  --cap-esc-hover-top: #275ae6;
+  --cap-esc-bg: linear-gradient(180deg, #2254de 0%, #173da8 100%);
+  --cap-esc-bg-hover: linear-gradient(180deg, #275ae6 0%, #1c47c2 100%);
+  --cap-esc-border: #133594;
+  --cap-esc-edge: #0f2b7a;
+  --cap-esc-ink: #ffffff;
+  --esc-rgb: 29, 78, 216;
+
+  --ink: #171d26;
+  --muted: #3b434f;
+  --control-border: #586270;
+  --input-bg: #fafaf7;
+  --table-head: #cecec5;
+  --focus-ring: #1d4ed8;
+  --focus-ring-rgb: 29, 78, 216;
+
+  --bar-cap-top: linear-gradient(180deg, #fafaf7 0%, #eaeae3 100%);
+  --bar-cap-stem: linear-gradient(180deg, #d8d8cf 0%, #c8c8bd 100%);
+  --bar-cap-edge: #858579;
+  --hm-lv1: #d5e2f7;
+  --hm-lv2: #92b2eb;
+  --hm-lv3: #2f61bd;
+  --hm-lv4: #15377d;
+}

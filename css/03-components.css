@@ -1,0 +1,2221 @@
+/* ============================================================================
+   03-COMPONENTS.CSS — Komponen PBT Keycap Matrix // RISO KEY v2.0
+   ----------------------------------------------------------------------------
+   Mencakup: Key-Well, Keycap 3D (8 varian + 2-klik), Panel 4 Permukaan, KPI,
+   Badge & Chip H/I/S/A/L, Alert, Empty State, Avatar & Profil, Tabs, Accordion,
+   Aktivitas 2-Keping, Form + Validasi + Stepper, Sakelar, Tooltip, Skeleton,
+   Verifikasi Dokumen F2, Kalender F3, Tabel & Kartu Seluler F4, Laporan A4 F6,
+   Dokumentasi F7, Popover, Dialog <dialog> Native & Toast Top-Layer.
+   ============================================================================ */
+
+/* ============================================================================
+   1. WADAH CEKUNG (KEY-WELL)
+   ============================================================================ */
+.key-well {
+  background: var(--well-bg);
+  border: 1px solid var(--well-border);
+  border-radius: var(--rad-well);
+  padding: 5px;
+  box-shadow: var(--well-shadow);
+}
+
+.key-well--inline {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.key-well--stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ============================================================================
+   2. TOMBOL KEYCAP TAKTIL (.keycap) — FISIKA TEKAN CSS MURNI
+   ============================================================================ */
+.keycap {
+  --_edge: var(--cap-edge);
+  --_shine: rgba(255, 255, 255, 0.92);
+  --_rim: rgba(0, 0, 0, 0.06);
+  --_drop: rgba(28, 25, 20, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: var(--pad-cap);
+  border-radius: var(--rad-cap);
+  border: 1px solid var(--cap-border);
+  background: var(--cap-bg);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow:
+    inset 0 2px 0 var(--_shine),
+    inset 0 -1px 0 var(--_rim),
+    0 4px 0 var(--_edge),
+    0 6px 10px var(--_drop);
+  transition:
+    transform var(--dur-fast) var(--ease-key),
+    box-shadow var(--dur-fast) var(--ease-key),
+    background var(--dur-fast) ease,
+    border-color var(--dur-fast) ease;
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .keycap:hover:not(:disabled) {
+    background: var(--cap-bg-hover);
+    border-color: var(--control-border);
+  }
+}
+
+.keycap:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.18),
+    0 1px 0 var(--_edge),
+    0 2px 4px var(--_drop);
+}
+
+.keycap:disabled {
+  transform: translateY(2px);
+  background: var(--cap-tint);
+  color: var(--muted);
+  border-color: var(--well-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 1.5px 0 var(--well-border);
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+/* Varian Arang Gelap */
+.keycap.keycap--dark {
+  --_edge: var(--cap-dark-edge);
+  --_shine: rgba(255, 255, 255, 0.2);
+  --_rim: rgba(0, 0, 0, 0.22);
+  --_drop: rgba(0, 0, 0, 0.28);
+  background: var(--cap-dark-bg);
+  color: var(--cap-dark-ink);
+  border-color: var(--cap-dark-border);
+}
+@media (hover: hover) {
+  .keycap.keycap--dark:hover:not(:disabled) {
+    background: var(--cap-dark-bg-hover);
+    border-color: var(--cap-dark-border);
+    color: var(--cap-dark-ink);
+  }
+}
+.keycap.keycap--dark:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: var(--cap-dark-shadow-press);
+}
+
+/* Varian Aksen ESC */
+.keycap.keycap--esc {
+  --_edge: var(--cap-esc-edge);
+  --_shine: rgba(255, 255, 255, 0.28);
+  --_rim: rgba(0, 0, 0, 0.16);
+  --_drop: rgba(var(--esc-rgb), 0.28);
+  background: var(--cap-esc-bg);
+  color: var(--cap-esc-ink);
+  border-color: var(--cap-esc-border);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+@media (hover: hover) {
+  .keycap.keycap--esc:hover:not(:disabled) {
+    background: var(--cap-esc-bg-hover);
+    border-color: var(--cap-esc-border);
+    color: var(--cap-esc-ink);
+  }
+}
+.keycap.keycap--esc:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 0 var(--cap-esc-edge);
+}
+
+/* Varian Semantik 3D Molded PBT */
+.keycap.keycap--ok {
+  --_edge: var(--cap-ok-edge);
+  --_shine: rgba(255, 255, 255, 0.24);
+  --_rim: rgba(0, 0, 0, 0.16);
+  --_drop: rgba(18, 49, 45, 0.24);
+  background: var(--cap-ok-bg);
+  color: var(--cap-ok-ink);
+  border-color: var(--cap-ok-border);
+}
+@media (hover: hover) {
+  .keycap.keycap--ok:hover:not(:disabled) {
+    background: var(--cap-ok-bg-hover);
+    border-color: var(--cap-ok-border);
+    color: var(--cap-ok-ink);
+  }
+}
+.keycap.keycap--ok:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 0 var(--cap-ok-edge);
+}
+
+.keycap.keycap--info {
+  --_edge: var(--cap-info-edge);
+  --_shine: rgba(255, 255, 255, 0.24);
+  --_rim: rgba(0, 0, 0, 0.16);
+  --_drop: rgba(20, 41, 60, 0.24);
+  background: var(--cap-info-bg);
+  color: var(--cap-info-ink);
+  border-color: var(--cap-info-border);
+}
+@media (hover: hover) {
+  .keycap.keycap--info:hover:not(:disabled) {
+    background: var(--cap-info-bg-hover);
+    border-color: var(--cap-info-border);
+    color: var(--cap-info-ink);
+  }
+}
+.keycap.keycap--info:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 0 var(--cap-info-edge);
+}
+
+.keycap.keycap--warn {
+  --_edge: var(--cap-warn-edge);
+  --_shine: rgba(255, 255, 255, 0.52);
+  --_rim: rgba(0, 0, 0, 0.12);
+  --_drop: rgba(122, 88, 23, 0.22);
+  background: var(--cap-warn-bg);
+  color: var(--cap-warn-ink);
+  border-color: var(--cap-warn-border);
+}
+@media (hover: hover) {
+  .keycap.keycap--warn:hover:not(:disabled) {
+    background: var(--cap-warn-bg-hover);
+    border-color: var(--cap-warn-border);
+    color: var(--cap-warn-ink);
+  }
+}
+.keycap.keycap--warn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2), 0 1px 0 var(--cap-warn-edge);
+}
+
+.keycap.keycap--danger {
+  --_edge: var(--cap-danger-edge);
+  --_shine: rgba(255, 255, 255, 0.24);
+  --_rim: rgba(0, 0, 0, 0.18);
+  --_drop: rgba(73, 16, 15, 0.26);
+  background: var(--cap-danger-bg);
+  color: var(--cap-danger-ink);
+  border-color: var(--cap-danger-border);
+}
+@media (hover: hover) {
+  .keycap.keycap--danger:hover:not(:disabled) {
+    background: var(--cap-danger-bg-hover);
+    border-color: var(--cap-danger-border);
+    color: var(--cap-danger-ink);
+  }
+}
+.keycap.keycap--danger:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28), 0 1px 0 var(--cap-danger-edge);
+}
+
+/* Varian Ghost (Soket Sakelar Cekung) */
+.keycap.keycap--ghost {
+  background: var(--well-bg);
+  color: var(--ink);
+  border: 1px solid var(--well-border);
+  box-shadow: var(--well-shadow);
+}
+@media (hover: hover) {
+  .keycap.keycap--ghost:hover:not(:disabled) {
+    background: var(--cap-bg);
+    border-color: var(--cap-border);
+    color: var(--ink);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
+      0 2px 0 var(--cap-edge),
+      0 3px 5px rgba(28, 25, 20, 0.12);
+  }
+}
+.keycap.keycap--ghost:active:not(:disabled) {
+  transform: translateY(1.5px);
+  background: var(--well-bg);
+  box-shadow: var(--well-shadow);
+}
+
+/* Status Konfirmasi 2-Klik Inline (Bersenjata / Armed) */
+.keycap[data-armed="1"],
+.keycap[data-armed="1"]:hover:not(:disabled) {
+  --_edge: var(--cap-esc-edge);
+  background: var(--cap-esc-bg);
+  color: var(--cap-esc-ink);
+  border-color: var(--cap-esc-border);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+    0 0 0 3px rgba(var(--esc-rgb), 0.34),
+    0 3px 0 var(--cap-esc-edge);
+}
+
+/* Skala Ukuran Keycap */
+.keycap--xs {
+  padding: 5px 9px;
+  min-height: 28px;
+  font-size: var(--fs-xs);
+  border-radius: var(--rad-sm);
+}
+.keycap--xs:not(.keycap--ghost):not(:disabled) {
+  box-shadow:
+    inset 0 1.5px 0 var(--_shine),
+    0 2.5px 0 var(--_edge),
+    0 3px 6px var(--_drop);
+}
+.keycap--xs:not(.keycap--ghost):active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18), 0 1px 0 var(--_edge);
+}
+.keycap--sm {
+  padding: 7px 12px;
+  min-height: 32px;
+  font-size: var(--fs-xs);
+}
+.keycap--lg {
+  padding: 12px 18px;
+  font-size: var(--fs-md);
+}
+.keycap--full {
+  width: 100%;
+}
+
+/* State Aktif + Hover (Spesifisitas Penuh untuk Sidebar, Mobile Bar, Tab & Stepper) */
+.keycap.nav-key.is-active,
+.keycap.mob-key.is-active {
+  --_edge: var(--cap-edge);
+  --_shine: rgba(255, 255, 255, 0.92);
+  --_drop: rgba(28, 25, 20, 0.16);
+  background: var(--cap-bg);
+  color: var(--ink);
+  border-color: var(--cap-border);
+  box-shadow: var(--cap-shadow);
+}
+@media (hover: hover) {
+  .keycap.nav-key.is-active:hover:not(:disabled),
+  .keycap.mob-key.is-active:hover:not(:disabled) {
+    background: var(--cap-bg-hover);
+    color: var(--ink);
+    border-color: var(--focus-ring);
+    box-shadow: var(--cap-shadow);
+  }
+}
+.keycap.nav-key.is-active:active:not(:disabled),
+.keycap.mob-key.is-active:active:not(:disabled) {
+  background: var(--cap-bg);
+  color: var(--ink);
+  transform: translateY(3px);
+  box-shadow: var(--cap-shadow-press);
+}
+.keycap.nav-key.is-active .nav-key-code {
+  border-right-color: var(--cap-border);
+}
+.keycap.nav-key.is-active .nav-key-sub {
+  color: var(--muted);
+}
+.keycap.nav-key.is-active .nav-key-tag {
+  background: var(--well-bg);
+  color: var(--ink);
+  border-color: var(--cap-border);
+}
+.keycap.nav-key.is-active .nav-key-count {
+  color: var(--muted);
+}
+
+.keycap.keycap--active,
+.keycap.tab-key.is-active,
+.keycap.step-key.is-active {
+  --_edge: var(--cap-dark-edge);
+  --_shine: rgba(255, 255, 255, 0.2);
+  --_drop: rgba(0, 0, 0, 0.28);
+  background: var(--cap-dark-bg);
+  color: var(--cap-dark-ink);
+  border-color: var(--cap-dark-border);
+  box-shadow: var(--cap-dark-shadow);
+}
+@media (hover: hover) {
+  .keycap.keycap--active:hover:not(:disabled),
+  .keycap.tab-key.is-active:hover:not(:disabled),
+  .keycap.step-key.is-active:hover:not(:disabled) {
+    background: var(--cap-dark-bg-hover);
+    color: var(--cap-dark-ink);
+    border-color: var(--cap-dark-border);
+    box-shadow: var(--cap-dark-shadow);
+  }
+}
+.keycap.keycap--active:active:not(:disabled),
+.keycap.tab-key.is-active:active:not(:disabled),
+.keycap.step-key.is-active:active:not(:disabled) {
+  background: var(--cap-dark-bg);
+  color: var(--cap-dark-ink);
+  transform: translateY(2.5px);
+  box-shadow: var(--cap-dark-shadow-press);
+}
+
+.keycap-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================================
+   3. PANEL KARTU TIMBUL (.panel-cap) & 4 VARIASI PERMUKAAN
+   ============================================================================ */
+.panel-cap {
+  position: relative;
+  height: 100%;
+  background: var(--cap-bg);
+  border: 1px solid var(--cap-border);
+  border-radius: var(--rad-cap);
+  box-shadow: var(--cap-shadow);
+  padding: var(--pad-panel);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-cap--tint {
+  background: var(--cap-tint);
+}
+
+.panel-cap--accent {
+  background: var(--cap-accent-bg);
+  border-color: var(--st-ok-edge);
+}
+
+.panel-cap--dark {
+  background: var(--cap-dark-bg);
+  color: var(--cap-dark-ink);
+  border-color: var(--cap-dark-border);
+  box-shadow: var(--cap-dark-shadow);
+}
+.panel-cap--dark .panel-code-head,
+.panel-cap--dark strong {
+  color: var(--cap-dark-ink);
+}
+.panel-cap--dark .hero-sub,
+.panel-cap--dark .corner-code {
+  color: var(--cap-dark-muted);
+}
+.panel-cap--dark a {
+  color: var(--focus-ring-dark);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.panel-code-head {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.corner-code {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.hero-cap {
+  padding: 14px 18px;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.hero-sub {
+  margin: 4px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ============================================================================
+   4. KARTU METRIK KPI (01 // .. 04 //)
+   ============================================================================ */
+.kpi-cap {
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 116px;
+  padding-bottom: 14px;
+}
+
+.kpi-value {
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 4px 0;
+}
+
+.kpi-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.kpi-trend--up {
+  color: var(--st-ok-ink);
+}
+
+.kpi-trend--down-good {
+  color: var(--st-ok-ink);
+}
+
+.kpi-trend--down-bad {
+  color: var(--st-err-ink);
+}
+
+.kpi-trend span {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ============================================================================
+   5. BADGE STATUS, CHIP KEHADIRAN (H/I/S/A/L), ALERT & EMPTY STATE
+   ============================================================================ */
+.key-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1.5px solid var(--st-neutral-edge);
+  background: var(--st-neutral-bg);
+  color: var(--st-neutral-ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.key-badge--ok   { background: var(--st-ok-bg);   color: var(--st-ok-ink);   border-color: var(--st-ok-edge); }
+.key-badge--info { background: var(--st-info-bg); color: var(--st-info-ink); border-color: var(--st-info-edge); }
+.key-badge--warn { background: var(--st-warn-bg); color: var(--st-warn-ink); border-color: var(--st-warn-edge); }
+.key-badge--err  { background: var(--st-err-bg);  color: var(--st-err-ink);  border-color: var(--st-err-edge); }
+
+.status-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 7px;
+  border: 1.5px solid var(--st-neutral-edge);
+  background: var(--st-neutral-bg);
+  color: var(--st-neutral-ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.status-chip em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  background: var(--st-neutral-edge);
+  color: #ffffff;
+  font-size: 11px;
+}
+
+.status-chip--h { background: var(--st-ok-bg); color: var(--st-ok-ink); border-color: var(--st-ok-edge); }
+.status-chip--h em { background: var(--st-ok-edge); }
+.status-chip--i { background: var(--st-info-bg); color: var(--st-info-ink); border-color: var(--st-info-edge); }
+.status-chip--i em { background: var(--st-info-edge); }
+.status-chip--s { background: var(--st-warn-bg); color: var(--st-warn-ink); border-color: var(--st-warn-edge); }
+.status-chip--s em { background: var(--st-warn-edge); }
+.status-chip--a { background: var(--st-err-bg); color: var(--st-err-ink); border-color: var(--st-err-edge); }
+.status-chip--a em { background: var(--st-err-edge); }
+
+.key-alert {
+  padding: 10px 14px;
+  border-radius: var(--rad-sm);
+  border: 1.5px solid var(--cap-border);
+  border-left-width: 5px;
+  background: var(--input-bg);
+  font-size: var(--fs-sm);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.key-alert--ok   { background: var(--st-ok-bg);   border-color: var(--st-ok-edge);   color: var(--st-ok-ink); }
+.key-alert--info { background: var(--st-info-bg); border-color: var(--st-info-edge); color: var(--st-info-ink); }
+.key-alert--warn { background: var(--st-warn-bg); border-color: var(--st-warn-edge); color: var(--st-warn-ink); }
+.key-alert--err  { background: var(--st-err-bg);  border-color: var(--st-err-edge);  color: var(--st-err-ink); }
+
+.empty-box {
+  text-align: center;
+  padding: 24px 16px;
+  border: 2px dashed var(--control-border);
+  border-radius: var(--rad-cap);
+  background: var(--input-bg);
+}
+
+.empty-box h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.empty-box p {
+  margin: 0 auto 12px;
+  max-width: 340px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ============================================================================
+   6. KARTU PROFIL, AVATAR & AVATAR STACK
+   ============================================================================ */
+.avatar {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--cap-dark-surface);
+  border: 2px solid var(--cap-surface);
+  box-shadow: var(--cap-shadow-sm);
+  flex-shrink: 0;
+}
+.avatar--sm { width: 32px; height: 32px; font-size: 11px; }
+.avatar--md { width: 42px; height: 42px; font-size: 13.5px; }
+.avatar--lg { width: 56px; height: 56px; font-size: 18px; }
+.avatar--ok   { background: var(--st-ok-edge); }
+.avatar--info { background: var(--st-info-edge); }
+.avatar--esc  { background: var(--cap-esc-surface); }
+
+.avatar-dot {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--cap-surface);
+  background: #15803d;
+}
+.avatar-dot--away { background: #b45309; }
+.avatar-dot--busy { background: #be123c; }
+
+.avatar-stack {
+  display: inline-flex;
+  align-items: center;
+}
+.avatar-stack .avatar {
+  margin-left: -10px;
+}
+.avatar-stack .avatar:first-child {
+  margin-left: 0;
+}
+
+.profile-card {
+  border: 1.5px solid var(--cap-border);
+  border-radius: var(--rad-cap);
+  background: var(--input-bg);
+  overflow: hidden;
+}
+
+.profile-banner {
+  height: 56px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--cap-dark-surface) 0 10px,
+    var(--cap-dark-edge) 10px 20px
+  );
+}
+
+.profile-body {
+  padding: 0 14px 14px;
+  margin-top: -26px;
+}
+
+.profile-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.profile-stat {
+  background: var(--cap-surface);
+  border: 1px solid var(--cap-border);
+  border-radius: var(--rad-sm);
+  padding: 7px;
+  text-align: center;
+}
+
+.profile-stat strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.profile-stat small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* ============================================================================
+   7. TABS & ACCORDION TAKTIL
+   ============================================================================ */
+.tab-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.tab-pane {
+  padding: 12px 14px;
+  border-radius: var(--rad-sm);
+  background: var(--input-bg);
+  border: 1.5px solid var(--cap-border);
+  font-size: var(--fs-sm);
+}
+
+.acc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.acc-item {
+  border: 1px solid var(--cap-border);
+  border-radius: var(--rad-sm);
+  background: var(--input-bg);
+  box-shadow: var(--cap-shadow-sm);
+  overflow: hidden;
+}
+
+.acc-btn {
+  width: 100%;
+  border: 0;
+  background: var(--cap-bg);
+  padding: 11px 14px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .acc-btn:hover {
+    background: var(--cap-bg-hover);
+  }
+}
+
+.acc-chev {
+  font-family: var(--font-mono);
+  transition: transform var(--dur-base) ease;
+}
+
+.acc-item.is-open .acc-chev {
+  transform: rotate(180deg);
+}
+
+.acc-body {
+  display: none;
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--cap-border);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.acc-item.is-open .acc-body {
+  display: block;
+}
+
+/* ============================================================================
+   8. DAFTAR AKTIVITAS 2-KEPING (06 // AKTIVITAS TERBARU)
+   ============================================================================ */
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.activity-row {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
+  gap: 5px;
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.act-time-cap,
+.act-body-cap {
+  position: relative;
+  background: var(--cap-bg);
+  border: 1px solid var(--cap-border);
+  border-radius: 7px;
+  box-shadow: var(--cap-shadow-sm);
+  padding: 8px 10px;
+}
+
+.act-time-cap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  padding-bottom: 14px;
+}
+
+.act-time-cap small {
+  position: absolute;
+  right: 7px;
+  bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.act-body-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.act-body-text {
+  min-width: 0;
+}
+
+.act-body-text strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.act-body-text p {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* ============================================================================
+   9. FORMULIR, INPUT CEKUNG, VALIDASI, TAG INPUT, SLIDER, STEPPER & SAKELAR
+   ============================================================================ */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.well-input,
+.well-select,
+.well-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--rad-sm);
+  border: 1.5px solid var(--control-border);
+  background: var(--input-bg);
+  color: var(--ink);
+  box-shadow: inset 0 2px 3px rgba(28, 25, 20, 0.12);
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast), background-color var(--dur-fast);
+}
+
+.well-input:disabled {
+  background: var(--well-bg);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.well-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.well-input:focus,
+.well-select:focus,
+.well-textarea:focus {
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow:
+    inset 0 2px 3px rgba(28, 25, 20, 0.08),
+    0 0 0 3px rgba(var(--focus-ring-rgb), 0.25);
+}
+
+.well-input[aria-invalid="true"],
+.well-select[aria-invalid="true"],
+.well-textarea[aria-invalid="true"] {
+  border-color: var(--st-err-edge);
+  background: var(--st-err-bg);
+  box-shadow: inset 0 0 0 1px var(--st-err-edge);
+}
+
+.field-error {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--st-err-ink);
+  margin-top: 2px;
+}
+
+/* Tag / Chip Input (SC 2.5.8 target >= 24x24px) */
+.tag-well {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--rad-sm);
+  border: 1.5px solid var(--control-border);
+  background: var(--input-bg);
+  min-height: 44px;
+}
+
+.tag-well:focus-within {
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px rgba(var(--focus-ring-rgb), 0.2);
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px 2px 8px;
+  border-radius: 5px;
+  background: var(--cap-dark-surface);
+  color: var(--cap-dark-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tag-chip button {
+  border: 0;
+  background: transparent;
+  color: var(--focus-ring-dark);
+  font-weight: 800;
+  padding: 0;
+  min-width: 24px;
+  min-height: 24px;
+  border-radius: 4px;
+  display: inline-grid;
+  place-items: center;
+}
+
+.tag-well input {
+  border: 0;
+  background: transparent;
+  outline: none;
+  flex: 1;
+  min-width: 110px;
+  font-size: 12.5px;
+}
+
+.copy-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Range Slider Taktil (Thumb 24x24px) */
+.range-box {
+  padding: 10px 12px;
+  border-radius: var(--rad-sm);
+  border: 1px solid var(--cap-border);
+  background: var(--input-bg);
+}
+
+.range-box input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 26px;
+  background: transparent;
+  margin-top: 6px;
+}
+
+.range-box input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--well-bg);
+  border: 1px solid var(--control-border);
+}
+
+.range-box input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--cap-esc-surface);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28);
+  margin-top: -9px;
+  cursor: pointer;
+}
+
+.range-box input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--well-bg);
+  border: 1px solid var(--control-border);
+}
+
+.range-box input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--cap-esc-surface);
+  border: 2px solid #ffffff;
+  cursor: pointer;
+}
+
+/* Choice Cards */
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.choice-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.choice-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--rad-cap);
+  border: 1px solid var(--cap-border);
+  background: var(--cap-bg);
+  color: var(--ink);
+  box-shadow: var(--cap-shadow-sm);
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: left;
+  transition:
+    transform var(--dur-fast) var(--ease-key),
+    box-shadow var(--dur-fast) var(--ease-key),
+    background var(--dur-fast) ease,
+    border-color var(--dur-fast) ease;
+}
+
+@media (hover: hover) {
+  .choice-cap:hover:not(:disabled) {
+    background: var(--cap-bg-hover);
+    border-color: var(--control-border);
+  }
+}
+
+.choice-cap:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: var(--cap-shadow-press);
+}
+
+.choice-cap[aria-pressed="true"],
+.choice-cap.is-selected {
+  background: var(--cap-dark-bg);
+  color: var(--cap-dark-ink);
+  border-color: var(--cap-dark-border);
+  box-shadow: var(--cap-dark-shadow);
+}
+
+@media (hover: hover) {
+  .choice-cap[aria-pressed="true"]:hover:not(:disabled),
+  .choice-cap.is-selected:hover:not(:disabled) {
+    background: var(--cap-dark-bg-hover);
+    color: var(--cap-dark-ink);
+    border-color: var(--cap-dark-border);
+  }
+}
+
+.choice-cap[aria-pressed="true"] span:last-child,
+.choice-cap.is-selected span:last-child {
+  color: var(--focus-ring-dark);
+}
+
+/* Stepper 3 Langkah */
+.stepper-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.step-key {
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 10px 12px;
+  gap: 3px;
+}
+
+.step-key small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: 0.9;
+}
+
+.keycap.step-key.is-done,
+.keycap.step-key.is-done:hover:not(:disabled) {
+  --_edge: var(--cap-ok-edge);
+  --_shine: rgba(255, 255, 255, 0.24);
+  --_drop: rgba(18, 49, 45, 0.24);
+  background: var(--cap-ok-bg);
+  color: var(--cap-ok-ink);
+  border-color: var(--cap-ok-border);
+}
+
+.stepper-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stepper-sum-cell {
+  background: var(--input-bg);
+  border: 1px solid var(--cap-border);
+  border-radius: var(--rad-sm);
+  padding: 8px 10px;
+}
+
+.stepper-sum-cell small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.stepper-sum-cell strong {
+  display: block;
+  font-size: 13px;
+  margin-top: 2px;
+  color: var(--ink);
+}
+
+/* Sakelar Toggle Mekanis */
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: var(--rad-sm);
+  background: var(--input-bg);
+  border: 1px solid var(--cap-border);
+}
+
+.key-switch {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.key-switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.key-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: var(--well-bg);
+  border: 1.5px solid var(--control-border);
+  box-shadow: var(--well-shadow);
+  transition: background-color var(--dur-base), border-color var(--dur-base);
+}
+
+.key-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 19px;
+  height: 19px;
+  border-radius: 4px;
+  background: var(--cap-bg);
+  border: 1px solid var(--cap-border);
+  box-shadow: 0 2px 0 var(--cap-edge);
+  transition: transform var(--dur-base) var(--ease-key);
+}
+
+.key-switch input:checked + .key-switch-track {
+  background: var(--st-ok-fill);
+  border-color: var(--st-ok-edge);
+}
+
+.key-switch input:checked + .key-switch-track::after {
+  transform: translateX(22px);
+}
+
+.key-switch input:focus-visible + .key-switch-track {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Sticky Save Bar & Floating Bulk Bar */
+.save-bar {
+  position: sticky;
+  bottom: 12px;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--rad-cap);
+  background: var(--cap-dark-bg);
+  color: var(--cap-dark-ink);
+  border: 1px solid var(--cap-dark-border);
+  box-shadow: var(--cap-dark-shadow);
+}
+
+.bulk-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: var(--z-float);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  border-radius: var(--rad-cap);
+  background: var(--cap-dark-bg);
+  color: var(--cap-dark-ink);
+  border: 1.5px solid var(--cap-dark-border);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+/* Tooltip CSS Murni ([data-tooltip]) */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--cap-dark-surface);
+  color: var(--cap-dark-ink);
+  border: 1px solid var(--cap-dark-border);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: min(260px, 82vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+  z-index: var(--z-tooltip);
+  transition: opacity var(--dur-fast), transform var(--dur-fast);
+}
+
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Skeleton Shimmer (GPU transform-only) */
+.skeleton-bar {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--rad-sm);
+  background: var(--well-bg);
+  height: 46px;
+}
+
+.skeleton-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: keyShimmer 1.3s infinite linear;
+}
+
+@keyframes keyShimmer {
+  to { transform: translateX(100%); }
+}
+
+/* ============================================================================
+   10. VERIFIKASI DOKUMEN (F2) — DROPZONE, SHA-256, PRATINJAU & LAMPIRAN
+   ============================================================================ */
+.dropzone-well {
+  border: 2px dashed var(--control-border);
+  border-radius: var(--rad-cap);
+  background: var(--input-bg);
+  padding: 14px;
+  text-align: center;
+  margin-bottom: 10px;
+  transition: background-color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.dropzone-well.is-dragover {
+  background: var(--st-ok-bg);
+  border-style: solid;
+  border-color: var(--st-ok-edge);
+}
+
+.doc-hash-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  border-radius: var(--rad-sm);
+  background: var(--input-bg);
+  border: 1px solid var(--cap-border);
+  font-size: 11px;
+}
+
+.doc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 10px;
+  background: var(--table-head);
+  border: 1.5px solid var(--cap-border);
+  border-bottom: 0;
+  border-radius: var(--rad-sm) var(--rad-sm) 0 0;
+}
+
+.doc-stage {
+  min-height: 240px;
+  overflow: auto;
+  padding: 20px;
+  background: var(--well-bg);
+  border: 1.5px solid var(--cap-border);
+  border-radius: 0 0 var(--rad-sm) var(--rad-sm);
+  display: grid;
+  place-items: center;
+}
+
+.doc-preview-paper {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  background: #ffffff;
+  border: 1.5px solid var(--cap-border);
+  border-radius: var(--rad-sm);
+  padding: 18px;
+  box-shadow: var(--cap-shadow-sm);
+  font-size: 12.5px;
+  color: #1d1c19;
+  transition: transform var(--dur-base) ease;
+  overflow: hidden;
+}
+
+.doc-paper-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1.5px solid #d0c9ba;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.doc-paper-sign {
+  padding: 8px 10px;
+  border: 1px dashed #8a8272;
+  border-radius: 6px;
+  background: #faf7f0;
+  font-size: 11.5px;
+  color: #1d1c19;
+}
+
+.doc-watermark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: rgba(var(--esc-rgb), 0.16);
+  transform: rotate(-24deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.att-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--rad-sm);
+  background: var(--input-bg);
+  border: 1px solid var(--cap-border);
+  font-size: 12px;
+}
+
+/* ============================================================================
+   11. KALENDER MATRIKS KEYCAP (F3) — BULAN PENUH, RANGE PICKER & AGENDA
+   ============================================================================ */
+.cal-matrix-head,
+.cal-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.cal-matrix-head {
+  margin-bottom: 6px;
+}
+
+.cal-matrix-head span {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  padding: 4px 0;
+}
+
+.cal-key {
+  min-height: 54px;
+  padding: 6px 7px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.cal-key--muted {
+  opacity: 0.5;
+  box-shadow: none;
+  background: var(--well-bg);
+  cursor: default;
+}
+
+.cal-key--weekend {
+  background: var(--cap-tint);
+}
+
+.cal-key--today {
+  border-color: var(--cap-esc-border);
+  box-shadow: inset 0 0 0 2px var(--cap-esc-surface), var(--cap-shadow-sm);
+}
+
+.cal-key--selected,
+.cal-key--selected:hover:not(:disabled) {
+  background: var(--cap-dark-bg);
+  color: var(--cap-dark-ink);
+  border-color: var(--cap-dark-border);
+  box-shadow: var(--cap-dark-shadow);
+}
+
+.cal-key--in-range {
+  background: var(--st-ok-bg);
+  color: var(--st-ok-ink);
+  border-color: var(--st-ok-edge);
+}
+
+.cal-dot-row {
+  display: inline-flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.cal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--st-ok-fill);
+}
+.cal-dot--info { background: var(--st-info-fill); }
+.cal-dot--warn { background: var(--st-warn-fill); }
+.cal-dot--err  { background: var(--st-err-fill); }
+
+.cal-range-out {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: var(--rad-sm);
+  background: var(--input-bg);
+  border: 1px solid var(--cap-border);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+/* ============================================================================
+   12. TABEL RESPONSIF & KARTU SELULER SINKRON (F4)
+   ============================================================================ */
+.filter-well {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.filter-well .well-input,
+.filter-well .well-select {
+  flex: 1 1 160px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1.5px solid var(--cap-border);
+  border-radius: var(--rad-sm);
+  background: var(--input-bg);
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  text-align: left;
+}
+
+.matrix-table th {
+  background: var(--table-head);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: var(--pad-cell);
+  border-bottom: 2px solid var(--cap-border);
+  white-space: nowrap;
+}
+
+.col-chk {
+  width: 40px;
+  text-align: center;
+}
+
+.th-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.matrix-table td {
+  padding: var(--pad-cell);
+  border-bottom: 1px solid var(--chassis-seam);
+  vertical-align: middle;
+}
+
+.matrix-table tbody tr:nth-child(even) {
+  background: var(--table-zebra);
+}
+
+.matrix-table tbody tr.is-selected td {
+  background: var(--st-ok-bg);
+}
+
+.row-chk {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--cap-esc-surface);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.mobile-record-cards {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mobile-select-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--rad-sm);
+  background: var(--table-head);
+  border: 1px solid var(--cap-border);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.record-card {
+  background: var(--cap-bg);
+  border: 1px solid var(--cap-border);
+  border-radius: var(--rad-sm);
+  padding: 11px 12px;
+  box-shadow: var(--cap-shadow-sm);
+}
+
+.record-card.is-selected {
+  border-color: var(--st-ok-edge);
+  background: var(--st-ok-bg);
+}
+
+.record-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.record-card-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin: 5px 0 8px;
+}
+
+/* ============================================================================
+   13. KARTU TEMA SWATCH, LAPORAN A4 (F6) & DOKUMENTASI (F7)
+   ============================================================================ */
+.theme-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.theme-card {
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 11px;
+  gap: 8px;
+}
+
+.swatch-strip {
+  display: flex;
+  gap: 4px;
+}
+
+.swatch-strip span {
+  height: 14px;
+  flex: 1;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+}
+
+.a4-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.a4-wrap {
+  overflow-x: auto;
+  padding: 2px;
+}
+
+.a4-sheet {
+  width: 100%;
+  min-width: 540px;
+  max-width: 740px;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #111827;
+  border: 1.5px solid var(--cap-border);
+  border-radius: var(--rad-sm);
+  padding: 22px 24px;
+  font-size: 12px;
+  box-shadow: var(--cap-shadow-sm);
+}
+
+.a4-sheet.is-landscape {
+  max-width: 960px;
+}
+
+.a4-kop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 3px double #111827;
+  margin-bottom: 12px;
+}
+
+.a4-kop-title {
+  font-size: 15px;
+  display: block;
+}
+
+.a4-kop-sub {
+  font-size: 11px;
+  color: #475569;
+}
+
+.a4-kop-right {
+  text-align: right;
+  font-size: 11px;
+}
+
+.a4-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.a4-summary div {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+  background: #f8fafc;
+}
+
+.a4-summary strong {
+  display: block;
+  font-size: 16px;
+}
+
+.a4-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  margin-bottom: 12px;
+}
+
+.a4-table th,
+.a4-table td {
+  border: 1px solid #94a3b8;
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.a4-table th {
+  background: #f1f5f9;
+}
+
+.a4-note-out {
+  margin: 0 0 12px;
+  font-size: 11px;
+  color: #475569;
+}
+
+.a4-sign {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.a4-sign-space {
+  height: 44px;
+}
+
+/* Dokumentasi F7 (Checklist & Tabel Referensi API) */
+.code-box {
+  position: relative;
+  background: #222220;
+  color: #f4f0e7;
+  border-radius: var(--rad-sm);
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+  overflow-x: auto;
+  margin: 10px 0 0;
+  border: 1.5px solid #161614;
+}
+
+.doc-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.doc-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--rad-sm);
+  background: var(--input-bg);
+  border: 1px solid var(--cap-border);
+}
+
+.doc-chk-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--st-ok-bg);
+  color: var(--st-ok-ink);
+  border: 1px solid var(--st-ok-edge);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.doc-ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.doc-ref-table th,
+.doc-ref-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--chassis-seam);
+  text-align: left;
+  vertical-align: top;
+}
+
+.doc-ref-table th {
+  background: var(--table-head);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* ============================================================================
+   14. POPOVER, DIALOG <dialog> NATIVE & TOAST TOP-LAYER
+   ============================================================================ */
+.theme-popover,
+.notif-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: min(330px, calc(100vw - 24px));
+  z-index: var(--z-popover);
+  background: var(--bg-chassis);
+  border: 2px solid var(--chassis-border);
+  border-radius: var(--rad-well);
+  padding: 12px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.swatch-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  flex-shrink: 0;
+}
+
+.notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.notif-item {
+  padding: 8px 10px;
+  border-radius: var(--rad-sm);
+  background: var(--cap-bg);
+  border: 1px solid var(--cap-border);
+  font-size: 12px;
+}
+
+.notif-item.is-read {
+  background: var(--input-bg);
+  border-style: dashed;
+}
+
+dialog.key-dialog {
+  width: min(500px, calc(100vw - 24px));
+  padding: 0;
+  border: 2px solid var(--chassis-border);
+  border-radius: 16px;
+  background: var(--bg-chassis);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+dialog.key-dialog::backdrop {
+  background: rgba(24, 22, 18, 0.54);
+}
+
+dialog.key-dialog--drawer {
+  margin: 0 0 0 auto;
+  width: min(420px, 100vw);
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  border-radius: 16px 0 0 16px;
+  border-right: 0;
+}
+
+dialog.key-dialog--drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.key-dialog--drawer .dialog-body {
+  flex: 1;
+  max-height: none;
+}
+
+dialog.key-dialog--sheet {
+  margin: auto auto 0;
+  width: min(480px, 100vw);
+  border-radius: 18px 18px 0 0;
+  border-bottom: 0;
+}
+
+dialog.key-dialog--sheet .dialog-head {
+  position: relative;
+  padding-top: 20px;
+}
+
+dialog.key-dialog--sheet .dialog-head::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 40px;
+  height: 4px;
+  margin-left: -20px;
+  border-radius: var(--rad-pill);
+  background: var(--control-border);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--chassis-border);
+  background: var(--well-bg);
+}
+
+.dialog-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.dialog-body {
+  padding: 16px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1.5px solid var(--chassis-border);
+  background: var(--well-bg);
+}
+
+.cmd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.cmd-item {
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+}
+
+.cmd-item.is-selected {
+  background: var(--cap-dark-bg);
+  color: var(--cap-dark-ink);
+  border-color: var(--cap-dark-border);
+}
+
+.shortcut-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: var(--rad-sm);
+  background: var(--input-bg);
+  border: 1px solid var(--cap-border);
+}
+
+.sync-body {
+  text-align: center;
+  padding: 24px 16px;
+}
+
+.sync-spinner {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 12px;
+  border: 4px solid var(--well-bg);
+  border-top-color: var(--cap-esc-surface);
+  border-radius: 50%;
+  animation: keySpin 0.75s linear infinite;
+}
+
+@keyframes keySpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Toast Melayang Top-Layer (popover="manual" agar tetap di atas <dialog>) */
+.toast-tray {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: auto;
+  top: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(348px, calc(100vw - 24px));
+  pointer-events: none;
+}
+
+.toast-tray:popover-open {
+  inset: auto 16px 16px auto;
+}
+
+.toast-cap {
+  pointer-events: auto;
+  position: relative;
+  overflow: hidden;
+  background: var(--cap-dark-bg);
+  color: var(--cap-dark-ink);
+  border: 1px solid var(--cap-dark-border);
+  border-left: 5px solid var(--cap-esc-surface);
+  border-radius: var(--rad-cap);
+  padding: 10px 12px 13px;
+  box-shadow: var(--cap-dark-shadow);
+  font-size: 12.5px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toast-cap strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  margin-bottom: 2px;
+}
+
+.toast-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.toast-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--focus-ring-dark);
+  transform-origin: left;
+  animation: toastDrain var(--toast-dur, 3800ms) linear forwards;
+}
+
+.toast-cap:hover .toast-progress,
+.toast-cap:focus-within .toast-progress {
+  animation-play-state: paused;
+}
+
+@keyframes toastDrain {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* ============================================================================
+   15. RESPONSIF KOMPONEN & PERANGKAT SENTUH
+   ============================================================================ */
+@media (pointer: coarse) {
+  .keycap--xs {
+    min-height: 34px;
+    padding: 6px 10px;
+  }
+  .tag-chip button {
+    min-width: 28px;
+    min-height: 28px;
+  }
+}
+
+@media (max-width: 960px) {
+  .theme-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .a4-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .form-grid,
+  .choice-grid,
+  .choice-grid--2,
+  .stepper-row,
+  .stepper-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-row {
+    grid-template-columns: 1fr;
+  }
+
+  .act-time-cap {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 6px 10px;
+  }
+
+  .act-time-cap small {
+    position: static;
+  }
+
+  .table-scroll {
+    display: none;
+  }
+
+  .mobile-record-cards {
+    display: flex;
+  }
+
+  .toast-tray,
+  .toast-tray:popover-open,
+  .bulk-bar {
+    bottom: 78px;
+  }
+}

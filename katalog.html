@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="riso" data-density="comfortable" data-layout="framed">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" id="metaThemeColor" content="#a83f25">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23373735'/%3E%3Crect x='10' y='10' width='44' height='38' rx='8' fill='%23a83f25'/%3E%3Ctext x='32' y='36' text-anchor='middle' font-family='monospace' font-weight='800' font-size='22' fill='%23ffffff'%3ER.%3C/text%3E%3C/svg%3E">
+  <title>Katalog Komponen Siap Salin — PBT Keycap Matrix v2.0</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('pbt_keycap_theme');
+        var d = localStorage.getItem('pbt_keycap_density');
+        var l = localStorage.getItem('pbt_keycap_layout');
+        var validT = { riso: '#a83f25', dolch: '#0c6860', matcha: '#9c460c', industrial: '#1d4ed8' };
+        if (t && validT[t]) {
+          document.documentElement.setAttribute('data-theme', t);
+          var m = document.getElementById('metaThemeColor');
+          if (m) m.setAttribute('content', validT[t]);
+        }
+        if (d === 'compact' || d === 'comfortable') document.documentElement.setAttribute('data-density', d);
+        if (l === 'framed' || l === 'fullscreen') document.documentElement.setAttribute('data-layout', l);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/01-tokens.css">
+  <link rel="stylesheet" href="css/02-base-layout.css">
+  <link rel="stylesheet" href="css/03-components.css">
+  <link rel="stylesheet" href="css/04-charts-print.css">
+</head>
+<body>
+  <a href="#katalogMain" class="skip-link">Lewati ke katalog komponen</a>
+
+  <div class="chassis">
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <div class="key-well brand-well">
+          <a href="index.html" class="keycap brand-cap">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="2" width="3" height="3" rx="0.6"/><rect x="6" y="2" width="3" height="3" rx="0.6"/><rect x="11" y="2" width="4" height="3" rx="0.6"/><rect x="1" y="7" width="4" height="3" rx="0.6"/><rect x="6" y="7" width="4" height="3" rx="0.6"/><rect x="11" y="7" width="4" height="3" rx="0.6"/><rect x="3" y="12" width="10" height="2.5" rx="0.6"/></svg>
+            </span>
+            <span>
+              <strong class="brand-name">KATALOG KOMPONEN</strong>
+              <small class="brand-ver">// 15 CUPLIKAN SIAP SALIN v2.0</small>
+            </span>
+          </a>
+          <a href="index.html" class="keycap keycap--esc">KEMBALI</a>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="keycap-group" role="group" aria-label="Pilih tema">
+          <button type="button" class="keycap keycap--xs keycap--active" data-set-theme="riso" aria-pressed="true">Riso</button>
+          <button type="button" class="keycap keycap--xs" data-set-theme="dolch" aria-pressed="false">Dolch</button>
+          <button type="button" class="keycap keycap--xs" data-set-theme="matcha" aria-pressed="false">Matcha</button>
+          <button type="button" class="keycap keycap--xs" data-set-theme="industrial" aria-pressed="false">Industrial</button>
+        </div>
+        <div class="keycap-group" role="group" aria-label="Pilih layout">
+          <button type="button" class="keycap keycap--xs keycap--active" data-set-layout="framed" aria-pressed="true">Sasis</button>
+          <button type="button" class="keycap keycap--xs" data-set-layout="fullscreen" aria-pressed="false">Layar Penuh</button>
+        </div>
+        <div class="keycap-group" role="group" aria-label="Pilih kerapatan">
+          <button type="button" class="keycap keycap--xs keycap--active" data-set-density="comfortable" aria-pressed="true">Nyaman</button>
+          <button type="button" class="keycap keycap--xs" data-set-density="compact" aria-pressed="false">Ringkas</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="katalogMain" class="workspace-main" tabindex="-1">
+      <div class="key-well">
+        <div class="panel-cap hero-cap">
+          <h1 class="hero-title">Katalog Komponen PBT Keycap Matrix v2.0</h1>
+          <p class="hero-sub">15 pola komponen HTML + CSS murni (tanpa framework, WCAG 2.2 AA). Klik <strong>Salin HTML</strong> pada kartu mana pun untuk ditempel ke proyek web atau Google Apps Script.</p>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <div class="key-well col-6">
+          <article class="panel-cap">
+            <div class="panel-head"><h2 class="panel-code-head">01 // TOMBOL KEYCAP (8 VARIAN)</h2><button type="button" class="keycap keycap--xs" data-copy-target="#snip01">Salin HTML</button></div>
+            <div class="keycap-group">
+              <button type="button" class="keycap">Default</button>
+              <button type="button" class="keycap keycap--active">Aktif</button>
+              <button type="button" class="keycap keycap--esc">ESC</button>
+              <button type="button" class="keycap keycap--ok">Sukses</button>
+              <button type="button" class="keycap keycap--info">Info</button>
+              <button type="button" class="keycap keycap--warn">Peringatan</button>
+              <button type="button" class="keycap keycap--danger">Bahaya</button>
+              <button type="button" class="keycap keycap--ghost">Ghost</button>
+            </div>
+            <pre class="code-box"><code id="snip01">&lt;div class="keycap-group"&gt;
+  &lt;button type="button" class="keycap"&gt;Default&lt;/button&gt;
+  &lt;button type="button" class="keycap keycap--active"&gt;Aktif&lt;/button&gt;
+  &lt;button type="button" class="keycap keycap--esc"&gt;ESC&lt;/button&gt;
+  &lt;button type="button" class="keycap keycap--ok"&gt;Sukses&lt;/button&gt;
+  &lt;button type="button" class="keycap keycap--danger"&gt;Bahaya&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </article>
+        </div>
+
+        <div class="key-well col-6">
+          <article class="panel-cap">
+            <div class="panel-head"><h2 class="panel-code-head">02 // BADGE &amp; CHIP STATUS (H/I/S/A/L)</h2><button type="button" class="keycap keycap--xs" data-copy-target="#snip02">Salin HTML</button></div>
+            <div class="keycap-group mb-2">
+              <span class="key-badge key-badge--ok">DISETUJUI</span>
+              <span class="key-badge key-badge--info">PROSES</span>
+              <span class="key-badge key-badge--warn">MENUNGGU</span>
+              <span class="key-badge key-badge--err">DITOLAK</span>
+            </div>
+            <div class="status-chip-row">
+              <span class="status-chip status-chip--h"><em>H</em> Hadir</span>
+              <span class="status-chip status-chip--i"><em>I</em> Izin</span>
+              <span class="status-chip status-chip--s"><em>S</em> Sakit</span>
+              <span class="status-chip status-chip--a"><em>A</em> Alpa</span>
+              <span class="status-chip"><em>L</em> Libur</span>
+            </div>
+            <pre class="code-box"><code id="snip02">&lt;span class="key-badge key-badge--ok"&gt;DISETUJUI&lt;/span&gt;
+&lt;span class="status-chip status-chip--h"&gt;&lt;em&gt;H&lt;/em&gt; Hadir&lt;/span&gt;
+&lt;span class="status-chip status-chip--i"&gt;&lt;em&gt;I&lt;/em&gt; Izin&lt;/span&gt;
+&lt;span class="status-chip status-chip--a"&gt;&lt;em&gt;A&lt;/em&gt; Alpa&lt;/span&gt;</code></pre>
+          </article>
+        </div>
+
+        <div class="key-well col-6">
+          <article class="panel-cap">
+            <div class="panel-head"><h2 class="panel-code-head">03 // ALERT SEMANTIK &amp; EMPTY STATE</h2><button type="button" class="keycap keycap--xs" data-copy-target="#snip03">Salin HTML</button></div>
+            <div class="key-alert key-alert--ok mb-2"><div><strong>Sukses:</strong> Data contoh tersimpan rapi.</div></div>
+            <div class="empty-box"><h3>Belum ada catatan</h3><p>Tambahkan entri baru untuk menampilkan ringkasan di panel ini.</p></div>
+            <pre class="code-box"><code id="snip03">&lt;div class="key-alert key-alert--ok"&gt;&lt;div&gt;&lt;strong&gt;Sukses:&lt;/strong&gt; Data tersimpan.&lt;/div&gt;&lt;/div&gt;
+&lt;div class="empty-box"&gt;
+  &lt;h3&gt;Belum ada catatan&lt;/h3&gt;
+  &lt;p&gt;Tambahkan entri baru untuk memulai.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+          </article>
+        </div>
+
+        <div class="key-well col-6">
+          <article class="panel-cap">
+            <div class="panel-head"><h2 class="panel-code-head">04 // KARTU KPI TEKNIS (K-01)</h2><button type="button" class="keycap keycap--xs" data-copy-target="#snip04">Salin HTML</button></div>
+            <div class="key-well">
+              <article class="panel-cap kpi-cap">
+                <h3 class="panel-code-head">01 // TOTAL ANGGOTA AKTIF</h3>
+                <div class="kpi-value">128</div>
+                <div class="kpi-trend kpi-trend--up">&#8593; +14% <span>bulan ini</span></div>
+                <span class="corner-code">K-01</span>
+              </article>
+            </div>
+            <pre class="code-box"><code id="snip04">&lt;div class="key-well"&gt;
+  &lt;article class="panel-cap kpi-cap"&gt;
+    &lt;h3 class="panel-code-head"&gt;01 // TOTAL ANGGOTA AKTIF&lt;/h3&gt;
+    &lt;div class="kpi-value"&gt;128&lt;/div&gt;
+    &lt;div class="kpi-trend kpi-trend--up"&gt;&amp;#8593; +14% &lt;span&gt;bulan ini&lt;/span&gt;&lt;/div&gt;
+    &lt;span class="corner-code"&gt;K-01&lt;/span&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+          </article>
+        </div>
+
+        <div class="key-well col-6">
+          <article class="panel-cap">
+            <div class="panel-head"><h2 class="panel-code-head">05 // BARIS AKTIVITAS 2-KEPING</h2><button type="button" class="keycap keycap--xs" data-copy-target="#snip05">Salin HTML</button></div>
+            <div class="key-well activity-row">
+              <div class="act-time-cap">12 mnt lalu<small>K-01</small></div>
+              <div class="act-body-cap">
+                <div class="act-body-text"><strong>Sari Wulandari</strong><p>Menyelesaikan verifikasi laporan keuangan</p></div>
+                <span class="key-badge key-badge--ok">DISETUJUI</span>
+              </div>
+            </div>
+            <pre class="code-box"><code id="snip05">&lt;div class="key-well activity-row"&gt;
+  &lt;div class="act-time-cap"&gt;12 mnt lalu&lt;small&gt;K-01&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="act-body-cap"&gt;
+    &lt;div class="act-body-text"&gt;&lt;strong&gt;Sari Wulandari&lt;/strong&gt;&lt;p&gt;Verifikasi selesai&lt;/p&gt;&lt;/div&gt;
+    &lt;span class="key-badge key-badge--ok"&gt;DISETUJUI&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </article>
+        </div>
+
+        <div class="key-well col-6">
+          <article class="panel-cap">
+            <div class="panel-head"><h2 class="panel-code-head">06 // AVATAR STACK &amp; KARTU PROFIL</h2><button type="button" class="keycap keycap--xs" data-copy-target="#snip06">Salin HTML</button></div>
+            <div class="keycap-group">
+              <span class="avatar avatar--md avatar--esc">BS<span class="avatar-dot"></span></span>
+              <div class="avatar-stack">
+                <span class="avatar avatar--sm avatar--ok">SW</span>
+                <span class="avatar avatar--sm avatar--info">DP</span>
+                <span class="avatar avatar--sm">NK</span>
+                <span class="avatar avatar--sm">+4</span>
+              </div>
+            </div>
+            <pre class="code-box"><code id="snip06">&lt;div class="avatar-stack"&gt;
+  &lt;span class="avatar avatar--sm avatar--ok"&gt;SW&lt;/span&gt;
+  &lt;span class="avatar avatar--sm avatar--info"&gt;DP&lt;/span&gt;
+  &lt;span class="avatar avatar--sm"&gt;+4&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </article>
+        </div>
+
+        <div class="key-well col-6">
+          <article class="panel-cap">
+            <div class="panel-head"><h2 class="panel-code-head">07 // 4 PERMUKAAN PANEL BENTO</h2><button type="button" class="keycap keycap--xs" data-copy-target="#snip07">Salin HTML</button></div>
+            <div class="bento-grid">
+              <div class="col-6"><div class="panel-cap panel-cap--tint"><strong>Tint</strong></div></div>
+              <div class="col-6"><div class="panel-cap panel-cap--dark"><strong>Dark</strong></div></div>
+            </div>
+            <pre class="code-box"><code id="snip07">&lt;div class="panel-cap"&gt;Default&lt;/div&gt;
+&lt;div class="panel-cap panel-cap--tint"&gt;Tint&lt;/div&gt;
+&lt;div class="panel-cap panel-cap--accent"&gt;Accent&lt;/div&gt;
+&lt;div class="panel-cap panel-cap--dark"&gt;Dark&lt;/div&gt;</code></pre>
+          </article>
+        </div>
+
+        <div class="key-well col-6">
+          <article class="panel-cap">
+            <div class="panel-head"><h2 class="panel-code-head">08 // TABS &amp; ACCORDION TAKTIL</h2><button type="button" class="keycap keycap--xs" data-copy-target="#snip08">Salin HTML</button></div>
+            <div data-tabs>
+              <div class="tab-bar" role="tablist">
+                <button type="button" class="keycap keycap--xs tab-key is-active" role="tab" aria-selected="true" data-tab-btn="k1">Tab 1</button>
+                <button type="button" class="keycap keycap--xs tab-key" role="tab" aria-selected="false" data-tab-btn="k2">Tab 2</button>
+              </div>
+              <div class="tab-pane" data-tab-pane="k1">Isi tab pertama siap dipakai ulang.</div>
+              <div class="tab-pane hidden" data-tab-pane="k2">Isi tab kedua aktif saat diklik atau dengan tombol panah.</div>
+            </div>
+            <pre class="code-box"><code id="snip08">&lt;div data-tabs&gt;
+  &lt;div class="tab-bar" role="tablist"&gt;
+    &lt;button type="button" class="keycap keycap--sm tab-key is-active" role="tab" aria-selected="true" data-tab-btn="a"&gt;Tab A&lt;/button&gt;
+    &lt;button type="button" class="keycap keycap--sm tab-key" role="tab" aria-selected="false" data-tab-btn="b"&gt;Tab B&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="tab-pane" data-tab-pane="a"&gt;Konten A&lt;/div&gt;
+  &lt;div class="tab-pane hidden" data-tab-pane="b"&gt;Konten B&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </article>
+        </div>
+
+        <div class="key-well col-6">
+          <article class="panel-cap">
+            <div class="panel-head"><h2 class="panel-code-head">09 // INPUT CEKUNG &amp; SAKELAR MEKANIS</h2><button type="button" class="keycap keycap--xs" data-copy-target="#snip09">Salin HTML</button></div>
+            <div class="switch-row">
+              <span><strong>Mode Otomatis</strong></span>
+              <label class="key-switch"><input type="checkbox" checked aria-label="Mode otomatis"><span class="key-switch-track"></span></label>
+            </div>
+            <pre class="code-box"><code id="snip09">&lt;div class="switch-row"&gt;
+  &lt;span&gt;&lt;strong&gt;Mode Otomatis&lt;/strong&gt;&lt;/span&gt;
+  &lt;label class="key-switch"&gt;
+    &lt;input type="checkbox" checked aria-label="Mode otomatis"&gt;
+    &lt;span class="key-switch-track"&gt;&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre>
+          </article>
+        </div>
+
+        <div class="key-well col-6">
+          <article class="panel-cap">
+            <div class="panel-head"><h2 class="panel-code-head">10 // BILAH PROGRES SEGMEN (AMBANG SEMANTIK)</h2><button type="button" class="keycap keycap--xs" data-copy-target="#snip10">Salin HTML</button></div>
+            <div class="seg-track">
+              <span class="seg-cap seg-cap--base"></span><span class="seg-cap seg-cap--base"></span><span class="seg-cap seg-cap--base"></span><span class="seg-cap seg-cap--base"></span>
+              <span class="seg-cap seg-cap--warn"></span><span class="seg-cap seg-cap--warn"></span>
+              <span class="seg-cap seg-cap--ok"></span><span class="seg-cap seg-cap--ok"></span><span class="seg-cap seg-cap--ok"></span><span class="seg-cap seg-cap--empty"></span>
+            </div>
+            <pre class="code-box"><code id="snip10">&lt;div class="seg-track"&gt;
+  &lt;span class="seg-cap seg-cap--base"&gt;&lt;/span&gt;
+  &lt;span class="seg-cap seg-cap--warn"&gt;&lt;/span&gt;
+  &lt;span class="seg-cap seg-cap--ok"&gt;&lt;/span&gt;
+  &lt;span class="seg-cap seg-cap--empty"&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </article>
+        </div>
+
+        <div class="key-well col-6">
+          <article class="panel-cap">
+            <div class="panel-head"><h2 class="panel-code-head">11 // HORIZONTAL BAR CHART</h2><button type="button" class="keycap keycap--xs" data-copy-target="#snip11">Salin HTML</button></div>
+            <div class="hbar-list">
+              <div><div class="hbar-head"><span>Unit A</span><span class="mono">94%</span></div><div class="hbar-track"><div class="hbar-fill" style="width:94%"></div></div></div>
+              <div><div class="hbar-head"><span>Unit B</span><span class="mono">82%</span></div><div class="hbar-track"><div class="hbar-fill hbar-fill--info" style="width:82%"></div></div></div>
+            </div>
+            <pre class="code-box"><code id="snip11">&lt;div class="hbar-list"&gt;
+  &lt;div&gt;
+    &lt;div class="hbar-head"&gt;&lt;span&gt;Unit A&lt;/span&gt;&lt;span class="mono"&gt;94%&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="hbar-track"&gt;&lt;div class="hbar-fill" style="width:94%"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </article>
+        </div>
+
+        <div class="key-well col-6">
+          <article class="panel-cap">
+            <div class="panel-head"><h2 class="panel-code-head">12 // HEATMAP AKTIVITAS</h2><button type="button" class="keycap keycap--xs" data-copy-target="#snip12">Salin HTML</button></div>
+            <div class="legend-inline">
+              <i class="hm-cell hm-lv1"></i><i class="hm-cell hm-lv2"></i><i class="hm-cell hm-lv3"></i><i class="hm-cell hm-lv4"></i><i class="hm-cell hm-off"></i>
+            </div>
+            <pre class="code-box"><code id="snip12">&lt;div class="hm-grid"&gt;
+  &lt;span class="hm-day-lbl"&gt;Sen&lt;/span&gt;
+  &lt;i class="hm-cell hm-lv1"&gt;&lt;/i&gt;&lt;i class="hm-cell hm-lv3"&gt;&lt;/i&gt;&lt;i class="hm-cell hm-lv4"&gt;&lt;/i&gt;
+&lt;/div&gt;</code></pre>
+          </article>
+        </div>
+
+        <div class="key-well col-6">
+          <article class="panel-cap">
+            <div class="panel-head"><h2 class="panel-code-head">13 // TABEL MATRIKS RESPONSIF</h2><button type="button" class="keycap keycap--xs" data-copy-target="#snip13">Salin HTML</button></div>
+            <pre class="code-box"><code id="snip13">&lt;div class="table-scroll"&gt;
+  &lt;table class="matrix-table"&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Kode&lt;/th&gt;&lt;th&gt;Nama&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;&lt;tr&gt;&lt;td class="mono"&gt;K-01&lt;/td&gt;&lt;td&gt;Budi Santoso&lt;/td&gt;&lt;td&gt;&lt;span class="key-badge key-badge--ok"&gt;AKTIF&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+          </article>
+        </div>
+
+        <div class="key-well col-6">
+          <article class="panel-cap">
+            <div class="panel-head"><h2 class="panel-code-head">14 // KONFIRMASI 2-KLIK &amp; DRAWER</h2><button type="button" class="keycap keycap--xs" data-copy-target="#snip14">Salin HTML</button></div>
+            <div class="keycap-group">
+              <button type="button" class="keycap keycap--sm keycap--danger" data-two-click="Tindakan contoh dikonfirmasi.">Hapus Contoh (2-Klik)</button>
+            </div>
+            <pre class="code-box"><code id="snip14">&lt;button type="button" class="keycap keycap--danger" data-two-click="Data contoh dihapus."&gt;
+  Hapus Contoh (2-Klik)
+&lt;/button&gt;
+&lt;dialog id="dlgDrawer" class="key-dialog key-dialog--drawer"&gt;...&lt;/dialog&gt;</code></pre>
+          </article>
+        </div>
+
+        <div class="key-well col-12">
+          <article class="panel-cap">
+            <div class="panel-head"><h2 class="panel-code-head">15 // PENGALIH LAYOUT (SASIS BINGKAI vs LAYAR PENUH)</h2><button type="button" class="keycap keycap--xs" data-copy-target="#snip15">Salin HTML</button></div>
+            <pre class="code-box"><code id="snip15">&lt;!-- Mode Sasis Bingkai (default) --&gt;
+&lt;html lang="id" data-theme="riso" data-density="comfortable" data-layout="framed"&gt;
+
+&lt;!-- Mode Layar Penuh (edge-to-edge) --&gt;
+&lt;html lang="id" data-theme="riso" data-density="comfortable" data-layout="fullscreen"&gt;
+
+&lt;!-- Tombol pengalih otomatis dengan ui-kit.js --&gt;
+&lt;button type="button" class="keycap keycap--sm" data-set-layout="framed"&gt;Sasis&lt;/button&gt;
+&lt;button type="button" class="keycap keycap--sm" data-set-layout="fullscreen"&gt;Layar Penuh&lt;/button&gt;</code></pre>
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toastTray" class="toast-tray" popover="manual" aria-live="polite"></div>
+  <script src="js/ui-kit.js"></script>
+</body>
+</html>
