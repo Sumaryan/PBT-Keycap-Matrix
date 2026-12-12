@@ -1,4 +1,4 @@
-# PBT Keycap Matrix // RISO KEY v2.0
+# PBT Keycap Matrix v0.1
 
 UI Kit antarmuka web berbasis **HTML5, CSS murni (zero-dependency), dan Vanilla JavaScript** dengan estetika *mechanical keycap* PBT taktil, 4 palet warna terkalibrasi **WCAG 2.2 AA & SC 1.4.11**, serta dukungan cetak laporan A4 dan integrasi **Google Apps Script (HtmlService)**.
 
