@@ -1,6 +1,6 @@
 /* ============================================================================
    04-CHARTS-PRINT.CSS — Visualisasi Data & Aturan Cetak A4
-   PBT Keycap Matrix // RISO KEY v2.0
+   PBT Keycap Matrix // RISO KEY v0.1.1
    ----------------------------------------------------------------------------
    Mencakup:
    1. Diagram Batang Keycap 3D & Ring 12-Segmen (Panel 05)
@@ -8,7 +8,7 @@
    3. Distribusi Layanan & Target SLA (Panel 08)
    4. Galeri Grafik Lanjutan F5 (Grouped, Stacked, Horizontal, Line, Gauge, Sparkline)
    5. Heatmap Aktivitas 16 Pekan & Matriks Kehadiran Sticky
-   6. Audit Kontras WCAG AA Live & Galeri Token Warna / Spasi
+   6. Audit Kontras WCAG AA Live (24 Pasangan) & Galeri Token Warna / Spasi
    7. Aturan Cetak A4 (@media print) Terisolasi & Reset Simulator HP
    ============================================================================ */
 
@@ -37,12 +37,13 @@
   gap: 8px;
   align-items: end;
   height: 174px;
-  padding: 20px 6px 0;
+  padding: 12px 6px 0;
   border-bottom: 1.5px solid var(--cap-border);
 }
 
 .keybar-col {
   height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -56,13 +57,14 @@
   font-weight: 800;
   color: var(--ink);
   line-height: 1;
+  flex-shrink: 0;
 }
 
 .keybar-pillar {
   width: 100%;
   max-width: 44px;
-  height: calc(var(--val, 50) * 1%);
-  min-height: 30px;
+  height: calc(var(--val, 50) * 0.84%);
+  min-height: 28px;
   border-radius: 7px 7px 3px 3px;
   border: 1px solid var(--cap-border);
   background: var(--bar-cap-stem);
@@ -84,7 +86,7 @@
 
 .keybar-top {
   height: 44%;
-  min-height: 16px;
+  min-height: 14px;
   background: var(--bar-cap-top);
   border-bottom: 1.5px solid var(--cap-border);
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.95);
@@ -330,13 +332,14 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   align-items: end;
-  height: 165px;
-  padding: 18px 8px 0;
+  height: 168px;
+  padding: 12px 8px 0;
   border-bottom: 1.5px solid var(--cap-border);
 }
 
 .group-bar-col {
   height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -346,7 +349,7 @@
 
 .group-bars {
   width: 100%;
-  height: 100%;
+  height: calc(100% - 22px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -377,7 +380,7 @@
 
 .stack-bar {
   width: 34px;
-  height: calc(var(--h, 70) * 1%);
+  height: calc(var(--h, 70) * 0.82%);
   display: flex;
   flex-direction: column;
   border-radius: 5px 5px 2px 2px;
@@ -469,6 +472,7 @@
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 800;
+  pointer-events: none;
 }
 
 .gauge-box {
@@ -567,6 +571,10 @@
   text-align: center;
   border-bottom: 1px solid var(--chassis-seam);
   min-width: 28px;
+}
+
+.mx-table tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .mx-table thead th {
@@ -769,7 +777,7 @@
    ============================================================================ */
 @media print {
   body,
-  body.mobile-sim,
+  html body.mobile-sim,
   html[data-layout="fullscreen"] body {
     background: #ffffff !important;
     color: #111827 !important;
@@ -790,7 +798,7 @@
   }
 
   .chassis,
-  body.mobile-sim .chassis {
+  html body.mobile-sim .chassis {
     max-width: none !important;
     width: 100% !important;
     height: auto !important;
@@ -810,15 +818,15 @@
   }
 
   .workspace-main,
-  body.mobile-sim .workspace-main {
+  html body.mobile-sim .workspace-main {
     padding: 0 !important;
   }
 
-  body.mobile-sim .table-scroll {
+  html body.mobile-sim .table-scroll {
     display: block !important;
   }
 
-  body.mobile-sim .mobile-record-cards {
+  html body.mobile-sim .mobile-record-cards {
     display: none !important;
   }
 
@@ -831,6 +839,18 @@
     background: #ffffff !important;
     border-color: #94a3b8 !important;
     break-inside: avoid;
+  }
+
+  .panel-cap--dark,
+  .panel-cap--dark .panel-code-head,
+  .panel-cap--dark strong,
+  .panel-cap--dark a {
+    color: #111827 !important;
+  }
+
+  .panel-cap--dark .hero-sub,
+  .panel-cap--dark .corner-code {
+    color: #475569 !important;
   }
 
   .code-box {

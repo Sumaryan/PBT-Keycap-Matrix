@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" id="metaThemeColor" content="#a83f25">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23373735'/%3E%3Crect x='10' y='10' width='44' height='38' rx='8' fill='%23a83f25'/%3E%3Ctext x='32' y='36' text-anchor='middle' font-family='monospace' font-weight='800' font-size='22' fill='%23ffffff'%3ER.%3C/text%3E%3C/svg%3E">
-  <title>PBT Keycap Matrix // RISO KEY v2.0 — UI Kit HTML &amp; CSS Murni</title>
+  <title>PBT Keycap Matrix // RISO KEY v0.1.1 — UI Kit HTML &amp; CSS Murni</title>
   <!-- Pencegahan FOUC untuk Tema, Kerapatan & Mode Layout -->
   <script>
     (function () {
@@ -49,10 +49,10 @@
             </span>
             <span>
               <strong class="brand-name">PBT KEYCAP MATRIX</strong>
-              <small class="brand-ver">// RISO KEY v2.0</small>
+              <small class="brand-ver">// RISO KEY v0.1.1</small>
             </span>
           </button>
-          <button type="button" class="keycap keycap--esc" data-goto="dasbor" title="Kembali ke Beranda (Dasbor)">ESC</button>
+          <button type="button" class="keycap keycap--esc" data-goto="dasbor" title="Kembali ke Beranda (Dasbor)" aria-label="ESC — Kembali ke Dasbor Utama">ESC</button>
         </div>
       </div>
 
@@ -146,13 +146,13 @@
     </header>
 
     <!-- ====================================================================
-         BADAN UTAMA: SIDEBAR KIRI + KANVAS WORKSPACE KANAN
+         BADAN UTAMA: SIDEBAR STICKY KIRI + KANVAS WORKSPACE KANAN
          ==================================================================== -->
     <div class="chassis-body">
       <aside class="sidebar" aria-label="Navigasi Utama">
         <div class="key-well side-brand-pair">
-          <button type="button" class="keycap keycap--esc side-esc-btn" data-goto="dasbor">ESC</button>
-          <div class="keycap keycap--dark side-riso-cap">RISO.</div>
+          <button type="button" class="keycap keycap--esc side-esc-btn" data-goto="dasbor" aria-label="ESC — Kembali ke Dasbor Utama">ESC</button>
+          <div class="keycap keycap--dark side-riso-cap" aria-hidden="true">RISO.</div>
         </div>
 
         <nav class="key-well nav-stack" aria-label="Menu Modul F1 sampai F7">
@@ -207,24 +207,24 @@
       <main id="mainWorkspace" class="workspace-main" tabindex="-1">
         <div class="crumb-strip">
           <div class="crumb-path">WORKSPACE / <strong id="crumbCurrent">DASBOR UTAMA</strong></div>
-          <div class="mini-fn-row" aria-label="Pintasan modul F1 sampai F7">
-            <button type="button" class="mini-fn-key is-active" data-route="dasbor">F1</button>
-            <button type="button" class="mini-fn-key" data-route="dokumen">F2</button>
-            <button type="button" class="mini-fn-key" data-route="kalender">F3</button>
-            <button type="button" class="mini-fn-key" data-route="workspace">F4</button>
-            <button type="button" class="mini-fn-key" data-route="grafik">F5</button>
-            <button type="button" class="mini-fn-key" data-route="uikit">F6</button>
-            <button type="button" class="mini-fn-key" data-route="dokumentasi">F7</button>
+          <div class="mini-fn-row" role="navigation" aria-label="Pintasan modul F1 sampai F7">
+            <button type="button" class="mini-fn-key is-active" data-route="dasbor" aria-current="page" aria-label="F1 — Dasbor Utama">F1</button>
+            <button type="button" class="mini-fn-key" data-route="dokumen" aria-label="F2 — Cek Dokumen">F2</button>
+            <button type="button" class="mini-fn-key" data-route="kalender" aria-label="F3 — Kalender dan Jadwal">F3</button>
+            <button type="button" class="mini-fn-key" data-route="workspace" aria-label="F4 — Data dan Formulir">F4</button>
+            <button type="button" class="mini-fn-key" data-route="grafik" aria-label="F5 — Grafik dan Token">F5</button>
+            <button type="button" class="mini-fn-key" data-route="uikit" aria-label="F6 — Katalog UI Kit">F6</button>
+            <button type="button" class="mini-fn-key" data-route="dokumentasi" aria-label="F7 — Dokumentasi">F7</button>
           </div>
         </div>
 
         <!-- ================================================================
              HALAMAN F1: DASBOR UTAMA
              ================================================================ -->
-        <section class="page-section" data-page="dasbor" aria-label="Dasbor Utama">
+        <section class="page-section" data-page="dasbor" aria-labelledby="h1Dasbor">
           <div class="key-well">
             <div class="panel-cap hero-cap">
-              <h1 class="hero-title">Selamat Datang, Budi Santoso</h1>
+              <h1 id="h1Dasbor" class="hero-title">Selamat Datang, Budi Santoso</h1>
               <p class="hero-sub">Ringkasan kinerja, analitik capaian, dan aktivitas tim (data contoh)</p>
             </div>
           </div>
@@ -303,7 +303,7 @@
                     <span class="legend-item"><i class="legend-box legend-box--warn"></i><span id="legendWarn">Berjalan: 24%</span></span>
                     <span class="legend-item"><i class="legend-box legend-box--err"></i><span id="legendErr">Revisi: 8%</span></span>
                   </div>
-                  <div class="keycap-group">
+                  <div class="keycap-group" role="group" aria-label="Rentang grafik batang">
                     <button type="button" class="keycap keycap--sm keycap--active" data-bar-range="7d" aria-pressed="true">7 Hari</button>
                     <button type="button" class="keycap keycap--sm" data-bar-range="6m" aria-pressed="false">6 Bulan</button>
                   </div>
@@ -420,9 +420,10 @@
         </section>
 
         <!-- ================================================================
-             HALAMAN F2: CEK DOKUMEN (DROPZONE, SHA-256 & LIVE SYNC)
+             HALAMAN F2: CEK DOKUMEN (DROPZONE, SHA-256, FOTO & LIVE SYNC)
              ================================================================ -->
-        <section class="page-section hidden" data-page="dokumen" aria-label="Cek Dokumen">
+        <section class="page-section hidden" data-page="dokumen" aria-labelledby="h1Dokumen">
+          <h1 id="h1Dokumen" class="sr-only">Cek Dokumen dan Verifikasi Metadata</h1>
           <div class="bento-grid">
             <div class="key-well col-6">
               <article class="panel-cap">
@@ -450,22 +451,23 @@
                     <button type="button" id="btnDocNext" class="keycap keycap--xs" aria-label="Halaman berikutnya">&raquo;</button>
                   </div>
                   <div class="keycap-group">
-                    <button type="button" id="btnDocRotLeft" class="keycap keycap--xs" title="Putar kiri 90 derajat">&#8634;</button>
-                    <button type="button" id="btnDocRotate" class="keycap keycap--xs" title="Putar kanan 90 derajat">&#8635;</button>
-                    <button type="button" id="btnDocZoomOut" class="keycap keycap--xs" aria-label="Perkecil">&minus;</button>
+                    <button type="button" id="btnDocRotLeft" class="keycap keycap--xs" title="Putar kiri 90 derajat" aria-label="Putar kiri 90 derajat">&#8634;</button>
+                    <button type="button" id="btnDocRotate" class="keycap keycap--xs" title="Putar kanan 90 derajat" aria-label="Putar kanan 90 derajat">&#8635;</button>
+                    <button type="button" id="btnDocZoomOut" class="keycap keycap--xs" aria-label="Perkecil pratinjau">&minus;</button>
                     <span id="docZoomLabel" class="mono text-xs fw-bold">100%</span>
-                    <button type="button" id="btnDocZoomIn" class="keycap keycap--xs" aria-label="Perbesar">+</button>
-                    <button type="button" id="btnDocResetView" class="keycap keycap--xs" title="Reset tampilan">Reset</button>
+                    <button type="button" id="btnDocZoomIn" class="keycap keycap--xs" aria-label="Perbesar pratinjau">+</button>
+                    <button type="button" id="btnDocResetView" class="keycap keycap--xs" title="Reset tampilan pratinjau">Reset</button>
                   </div>
                 </div>
 
-                <div class="doc-stage">
+                <div class="doc-stage" tabindex="0" role="region" aria-label="Kanvas pratinjau dokumen">
                   <div id="docSheetInner" class="doc-preview-paper">
                     <div id="docWatermark" class="doc-watermark hidden" aria-hidden="true">RAHASIA</div>
                     <div class="doc-paper-head">
                       <strong id="docSheetNo" class="mono">ARS/2026/0142</strong>
                       <span id="docSheetPage" class="mono text-xs">Halaman 1 dari 3</span>
                     </div>
+                    <img id="docSheetImg" class="doc-preview-img hidden" alt="Pratinjau foto dokumen terunggah">
                     <p class="mb-2"><strong>Perihal:</strong> <span id="docSheetTitle">Ringkasan Rekapitulasi Layanan Triwulan IV (Contoh)</span></p>
                     <p class="mb-2 text-xs">Dokumen ini digunakan untuk menguji tata letak verifikasi berdampingan, kontrol zoom, rotasi, hash SHA-256, dan stempel air rahasia.</p>
                     <div class="doc-paper-sign">
@@ -542,7 +544,8 @@
         <!-- ================================================================
              HALAMAN F3: KALENDER & JADWAL (BULAN PENUH + RANGE PICKER + AGENDA)
              ================================================================ -->
-        <section class="page-section hidden" data-page="kalender" aria-label="Kalender dan Jadwal">
+        <section class="page-section hidden" data-page="kalender" aria-labelledby="h1Kalender">
+          <h1 id="h1Kalender" class="sr-only">Kalender dan Jadwal Kegiatan</h1>
           <div class="key-well">
             <article class="panel-cap">
               <div class="panel-head">
@@ -573,7 +576,7 @@
                 <div class="cal-matrix-head" aria-hidden="true">
                   <span>SEN</span><span>SEL</span><span>RAB</span><span>KAM</span><span>JUM</span><span>SAB</span><span>MIN</span>
                 </div>
-                <div id="calGrid" class="cal-matrix-grid" role="group" aria-label="Matriks tanggal bulanan (gunakan tombol panah untuk navigasi)"></div>
+                <div id="calGrid" class="cal-matrix-grid" role="group" aria-label="Matriks tanggal bulanan (gunakan tombol panah, Home, End, PageUp, PageDown untuk navigasi)"></div>
                 <div id="calSelectedDetail" class="cal-range-out" role="status"></div>
               </div>
 
@@ -587,7 +590,8 @@
         <!-- ================================================================
              HALAMAN F4: DATA & FORMULIR (TABEL + KARTU SELULER SINKRON + STEPPER)
              ================================================================ -->
-        <section class="page-section hidden" data-page="workspace" aria-label="Data dan Formulir">
+        <section class="page-section hidden" data-page="workspace" aria-labelledby="h1Workspace">
+          <h1 id="h1Workspace" class="sr-only">Data, Tabel dan Formulir</h1>
           <div class="bento-grid">
             <div class="key-well col-12">
               <article class="panel-cap">
@@ -615,17 +619,17 @@
                   <button type="button" id="btnWsReset" class="keycap keycap--sm">Reset</button>
                 </div>
 
-                <div id="wsTableScroll" class="table-scroll">
+                <div id="wsTableScroll" class="table-scroll" tabindex="0" role="region" aria-label="Tabel direktori anggota contoh">
                   <table class="matrix-table">
                     <thead>
                       <tr>
-                        <th class="col-chk"><input id="wsSelectAll" class="row-chk" type="checkbox" aria-label="Pilih semua baris terlihat"></th>
-                        <th aria-sort="ascending"><button type="button" class="th-sort" data-ws-sort="code">Kode <span class="sort-ind">▲</span></button></th>
-                        <th aria-sort="none"><button type="button" class="th-sort" data-ws-sort="name">Nama Anggota <span class="sort-ind">↕</span></button></th>
-                        <th aria-sort="none"><button type="button" class="th-sort" data-ws-sort="unit">Unit <span class="sort-ind">↕</span></button></th>
-                        <th>Peran</th>
-                        <th aria-sort="none"><button type="button" class="th-sort" data-ws-sort="status">Status <span class="sort-ind">↕</span></button></th>
-                        <th>Aksi</th>
+                        <th scope="col" class="col-chk"><input id="wsSelectAll" class="row-chk" type="checkbox" aria-label="Pilih semua baris terlihat"></th>
+                        <th scope="col" aria-sort="ascending"><button type="button" class="th-sort" data-ws-sort="code">Kode <span class="sort-ind" aria-hidden="true">▲</span></button></th>
+                        <th scope="col" aria-sort="none"><button type="button" class="th-sort" data-ws-sort="name">Nama Anggota <span class="sort-ind" aria-hidden="true">↕</span></button></th>
+                        <th scope="col" aria-sort="none"><button type="button" class="th-sort" data-ws-sort="unit">Unit <span class="sort-ind" aria-hidden="true">↕</span></button></th>
+                        <th scope="col">Peran</th>
+                        <th scope="col" aria-sort="none"><button type="button" class="th-sort" data-ws-sort="status">Status <span class="sort-ind" aria-hidden="true">↕</span></button></th>
+                        <th scope="col">Aksi</th>
                       </tr>
                     </thead>
                     <tbody id="wsTableBody"></tbody>
@@ -737,9 +741,10 @@
         </section>
 
         <!-- ================================================================
-             HALAMAN F5: GRAFIK & TOKEN (GALERI + AUDIT WCAG 20 PASANGAN)
+             HALAMAN F5: GRAFIK & TOKEN (GALERI + AUDIT WCAG 24 PASANGAN)
              ================================================================ -->
-        <section class="page-section hidden" data-page="grafik" aria-label="Grafik dan Token Desain">
+        <section class="page-section hidden" data-page="grafik" aria-labelledby="h1Grafik">
+          <h1 id="h1Grafik" class="sr-only">Galeri Grafik dan Audit Token WCAG</h1>
           <div class="bento-grid">
             <div class="key-well col-6">
               <article class="panel-cap">
@@ -802,7 +807,7 @@
                 <div class="gauge-box">
                   <svg width="170" height="95" viewBox="0 0 170 95" role="img" aria-label="Indikator setengah lingkaran 87 persen">
                     <path d="M 18 82 A 67 67 0 0 1 152 82" fill="none" stroke="var(--well-bg)" stroke-width="14" stroke-linecap="round"/>
-                    <path d="M 18 82 A 67 67 0 0 1 142 46" fill="none" stroke="var(--st-ok-fill)" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M 18 82 A 67 67 0 0 1 146.5 55.4" fill="none" stroke="var(--st-ok-fill)" stroke-width="14" stroke-linecap="round"/>
                     <text x="85" y="74" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">87%</text>
                     <text x="85" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)">INDEKS KUALITAS</text>
                   </svg>
@@ -819,7 +824,7 @@
               <article class="panel-cap">
                 <div class="panel-head">
                   <h2 class="panel-code-head">G5 // 4 STATUS DATA GRAFIK &amp; HORIZONTAL BAR</h2>
-                  <div class="keycap-group">
+                  <div class="keycap-group" role="group" aria-label="Pilih status grafik">
                     <button type="button" class="keycap keycap--xs keycap--active" data-chart-state="normal" aria-pressed="true">Normal</button>
                     <button type="button" class="keycap keycap--xs" data-chart-state="empty" aria-pressed="false">Kosong</button>
                     <button type="button" class="keycap keycap--xs" data-chart-state="error" aria-pressed="false">Galat</button>
@@ -833,7 +838,7 @@
             <div class="key-well col-6">
               <article class="panel-cap">
                 <div class="panel-head"><h2 class="panel-code-head">G6 // HEATMAP AKTIVITAS 16 PEKAN</h2></div>
-                <div class="hm-scroll">
+                <div class="hm-scroll" tabindex="0" role="region" aria-label="Peta panas aktivitas 16 pekan">
                   <div class="hm-grid" role="img" aria-label="Peta panas aktivitas harian selama 16 pekan">
                     <span class="hm-day-lbl">Sen</span>
                     <i class="hm-cell hm-lv2"></i><i class="hm-cell hm-lv3"></i><i class="hm-cell hm-lv1"></i><i class="hm-cell hm-lv4"></i><i class="hm-cell hm-lv3"></i><i class="hm-cell hm-lv2"></i><i class="hm-cell hm-lv4"></i><i class="hm-cell hm-lv3"></i><i class="hm-cell hm-lv2"></i><i class="hm-cell hm-lv1"></i><i class="hm-cell hm-lv3"></i><i class="hm-cell hm-lv4"></i><i class="hm-cell hm-lv3"></i><i class="hm-cell hm-lv2"></i><i class="hm-cell hm-lv4"></i><i class="hm-cell hm-lv3"></i>
@@ -857,15 +862,19 @@
                   <h2 class="panel-code-head">G7 // MATRIKS KEHADIRAN BULANAN (KOLOM NAMA STICKY)</h2>
                   <span class="mono text-xs text-muted">H=Hadir • I=Izin • S=Sakit • A=Alpa • L=Libur</span>
                 </div>
-                <div class="mx-scroll">
+                <div class="mx-scroll" tabindex="0" role="region" aria-label="Matriks kehadiran bulanan">
                   <table class="mx-table">
                     <thead>
-                      <tr><th class="mx-name">Anggota (Contoh)</th><th>01</th><th>02</th><th>03</th><th>04</th><th>05</th><th>06</th><th>07</th><th>08</th><th>09</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th></tr>
+                      <tr>
+                        <th scope="col" class="mx-name">Anggota (Contoh)</th>
+                        <th scope="col">01</th><th scope="col">02</th><th scope="col">03</th><th scope="col">04</th><th scope="col">05</th><th scope="col">06</th><th scope="col">07</th>
+                        <th scope="col">08</th><th scope="col">09</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th><th scope="col">13</th><th scope="col">14</th>
+                      </tr>
                     </thead>
                     <tbody>
-                      <tr><td class="mx-name">Budi Santoso</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-l">L</td><td class="mx-l">L</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-i">I</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-l">L</td><td class="mx-l">L</td></tr>
-                      <tr><td class="mx-name">Sari Wulandari</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-s">S</td><td class="mx-h">H</td><td class="mx-l">L</td><td class="mx-l">L</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-l">L</td><td class="mx-l">L</td></tr>
-                      <tr><td class="mx-name">Dimas Pratama</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-a">A</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-l">L</td><td class="mx-l">L</td><td class="mx-h">H</td><td class="mx-i">I</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-l">L</td><td class="mx-l">L</td></tr>
+                      <tr><th scope="row" class="mx-name">Budi Santoso</th><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-l">L</td><td class="mx-l">L</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-i">I</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-l">L</td><td class="mx-l">L</td></tr>
+                      <tr><th scope="row" class="mx-name">Sari Wulandari</th><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-s">S</td><td class="mx-h">H</td><td class="mx-l">L</td><td class="mx-l">L</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-l">L</td><td class="mx-l">L</td></tr>
+                      <tr><th scope="row" class="mx-name">Dimas Pratama</th><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-a">A</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-l">L</td><td class="mx-l">L</td><td class="mx-h">H</td><td class="mx-i">I</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-h">H</td><td class="mx-l">L</td><td class="mx-l">L</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -875,8 +884,8 @@
             <div class="key-well col-12">
               <article class="panel-cap">
                 <div class="panel-head">
-                  <h2 class="panel-code-head">T1 // AUDIT KONTRAS WCAG 2.2 AA &amp; SC 1.4.11 (20 PASANGAN LANGSUNG)</h2>
-                  <span id="wcagSummaryBadge" class="key-badge key-badge--ok">20/20 LULUS AA</span>
+                  <h2 class="panel-code-head">T1 // AUDIT KONTRAS WCAG 2.2 AA &amp; SC 1.4.11 (24 PASANGAN LANGSUNG)</h2>
+                  <span id="wcagSummaryBadge" class="key-badge key-badge--ok">24/24 LULUS AA</span>
                 </div>
                 <div id="wcagAuditHost" class="audit-grid"></div>
               </article>
@@ -903,7 +912,8 @@
         <!-- ================================================================
              HALAMAN F6: KATALOG UI KIT & TEMPLATE LAPORAN A4
              ================================================================ -->
-        <section class="page-section hidden" data-page="uikit" aria-label="Katalog UI Kit">
+        <section class="page-section hidden" data-page="uikit" aria-labelledby="h1UiKit">
+          <h1 id="h1UiKit" class="sr-only">Katalog Komponen UI Kit dan Template Laporan A4</h1>
           <div class="bento-grid">
             <div class="key-well col-12">
               <article class="panel-cap">
@@ -936,10 +946,10 @@
               </article>
             </div>
 
-            <div class="key-well col-3"><div class="panel-cap"><h3 class="panel-code-head">SURFACE // DEFAULT</h3><p class="hero-sub">Permukaan PBT krem standar.</p></div></div>
-            <div class="key-well col-3"><div class="panel-cap panel-cap--tint"><h3 class="panel-code-head">SURFACE // TINT</h3><p class="hero-sub">Permukaan bernuansa lembut.</p></div></div>
-            <div class="key-well col-3"><div class="panel-cap panel-cap--accent"><h3 class="panel-code-head">SURFACE // ACCENT</h3><p class="hero-sub">Gradasi sorotan halus.</p></div></div>
-            <div class="key-well col-3"><div class="panel-cap panel-cap--dark"><h3 class="panel-code-head">SURFACE // DARK</h3><p class="hero-sub">Permukaan arang kontras tinggi.</p></div></div>
+            <div class="key-well col-3"><div class="panel-cap"><h2 class="panel-code-head">SURFACE // DEFAULT</h2><p class="hero-sub">Permukaan PBT krem standar.</p></div></div>
+            <div class="key-well col-3"><div class="panel-cap panel-cap--tint"><h2 class="panel-code-head">SURFACE // TINT</h2><p class="hero-sub">Permukaan bernuansa lembut.</p></div></div>
+            <div class="key-well col-3"><div class="panel-cap panel-cap--accent"><h2 class="panel-code-head">SURFACE // ACCENT</h2><p class="hero-sub">Gradasi sorotan halus.</p></div></div>
+            <div class="key-well col-3"><div class="panel-cap panel-cap--dark"><h2 class="panel-code-head">SURFACE // DARK</h2><p class="hero-sub">Permukaan arang kontras tinggi.</p></div></div>
 
             <div class="key-well col-6">
               <article class="panel-cap">
@@ -968,23 +978,23 @@
               <article class="panel-cap">
                 <div class="panel-head"><h2 class="panel-code-head">K3 // TABS &amp; ACCORDION TAKTIL</h2></div>
                 <div data-tabs>
-                  <div class="tab-bar" role="tablist">
-                    <button type="button" class="keycap keycap--sm tab-key is-active" role="tab" aria-selected="true" data-tab-btn="t1">Ringkasan</button>
-                    <button type="button" class="keycap keycap--sm tab-key" role="tab" aria-selected="false" data-tab-btn="t2">Aksesibilitas</button>
-                    <button type="button" class="keycap keycap--sm tab-key" role="tab" aria-selected="false" data-tab-btn="t3">GAS Ready</button>
+                  <div class="tab-bar" role="tablist" aria-label="Informasi fitur UI Kit">
+                    <button type="button" id="tabBtnT1" class="keycap keycap--sm tab-key is-active" role="tab" aria-selected="true" aria-controls="tabPaneT1" tabindex="0" data-tab-btn="t1">Ringkasan</button>
+                    <button type="button" id="tabBtnT2" class="keycap keycap--sm tab-key" role="tab" aria-selected="false" aria-controls="tabPaneT2" tabindex="-1" data-tab-btn="t2">Aksesibilitas</button>
+                    <button type="button" id="tabBtnT3" class="keycap keycap--sm tab-key" role="tab" aria-selected="false" aria-controls="tabPaneT3" tabindex="-1" data-tab-btn="t3">GAS Ready</button>
                   </div>
-                  <div class="tab-pane" data-tab-pane="t1">Gunakan tombol panah kiri/kanan saat fokus di tab untuk berpindah cepat.</div>
-                  <div class="tab-pane hidden" data-tab-pane="t2">Seluruh 20 pasangan audit WCAG 2.2 AA &amp; SC 1.4.11 terkalibrasi di 4 tema warna.</div>
-                  <div class="tab-pane hidden" data-tab-pane="t3">Zero-dependency tanpa build tool; siap ditempel ke Google Apps Script HtmlService.</div>
+                  <div id="tabPaneT1" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnT1" data-tab-pane="t1">Gunakan tombol panah kiri/kanan, Home, atau End saat fokus di tab untuk berpindah cepat.</div>
+                  <div id="tabPaneT2" class="tab-pane hidden" role="tabpanel" aria-labelledby="tabBtnT2" data-tab-pane="t2">Seluruh 24 pasangan audit WCAG 2.2 AA &amp; SC 1.4.11 terkalibrasi di 4 tema warna.</div>
+                  <div id="tabPaneT3" class="tab-pane hidden" role="tabpanel" aria-labelledby="tabBtnT3" data-tab-pane="t3">Zero-dependency tanpa build tool; siap ditempel ke Google Apps Script HtmlService.</div>
                 </div>
                 <div class="acc-list mt-2">
                   <div class="acc-item is-open">
-                    <button type="button" class="acc-btn" data-acc-btn aria-expanded="true"><span>Bagaimana cara mengubah tema bawaan?</span><span class="acc-chev">&#9662;</span></button>
-                    <div class="acc-body">Ubah atribut <code>data-theme="riso"</code> pada <code>&lt;html&gt;</code> menjadi <code>dolch</code>, <code>matcha</code>, atau <code>industrial</code>.</div>
+                    <button type="button" class="acc-btn" data-acc-btn aria-expanded="true" aria-controls="accBody1"><span>Bagaimana cara mengubah tema bawaan?</span><span class="acc-chev" aria-hidden="true">&#9662;</span></button>
+                    <div id="accBody1" class="acc-body">Ubah atribut <code>data-theme="riso"</code> pada <code>&lt;html&gt;</code> menjadi <code>dolch</code>, <code>matcha</code>, atau <code>industrial</code>.</div>
                   </div>
                   <div class="acc-item">
-                    <button type="button" class="acc-btn" data-acc-btn aria-expanded="false"><span>Bagaimana mengaktifkan mode layar penuh?</span><span class="acc-chev">&#9662;</span></button>
-                    <div class="acc-body">Ubah atribut <code>data-layout="fullscreen"</code> pada <code>&lt;html&gt;</code> atau klik tombol <strong>Sasis / Layar Penuh</strong> di bilah atas.</div>
+                    <button type="button" class="acc-btn" data-acc-btn aria-expanded="false" aria-controls="accBody2"><span>Bagaimana mengaktifkan mode layar penuh?</span><span class="acc-chev" aria-hidden="true">&#9662;</span></button>
+                    <div id="accBody2" class="acc-body">Ubah atribut <code>data-layout="fullscreen"</code> pada <code>&lt;html&gt;</code> atau klik tombol <strong>Sasis / Layar Penuh</strong> di bilah atas.</div>
                   </div>
                 </div>
               </article>
@@ -1005,7 +1015,7 @@
                   <label for="copySampleUrl">Salin Tautan Contoh</label>
                   <div class="copy-row">
                     <input id="copySampleUrl" class="well-input mono" type="text" value="https://contoh.lokal/arsip/K-01" readonly>
-                    <button type="button" class="keycap keycap--sm" data-copy-input="#copySampleUrl" data-tooltip="Salin ke papan klip">Salin</button>
+                    <button type="button" class="keycap keycap--sm" data-copy-input="#copySampleUrl" data-tooltip="Salin ke papan klip" data-tooltip-align="end">Salin</button>
                   </div>
                 </div>
                 <div class="range-box mb-2">
@@ -1015,16 +1025,16 @@
                   </div>
                   <input id="demoRange" type="range" min="50" max="100" value="85">
                 </div>
-                <div class="choice-grid mb-2" data-choice-group>
-                  <button type="button" class="choice-cap" data-choice-card aria-pressed="true"><span>Harian</span><span>&#9679;</span></button>
-                  <button type="button" class="choice-cap" data-choice-card aria-pressed="false"><span>Mingguan</span><span>&#9675;</span></button>
-                  <button type="button" class="choice-cap" data-choice-card aria-pressed="false"><span>Bulanan</span><span>&#9675;</span></button>
+                <div class="choice-grid mb-2" data-choice-group role="group" aria-label="Pilih frekuensi laporan">
+                  <button type="button" class="choice-cap is-selected" data-choice-card aria-pressed="true"><span>Harian</span><span aria-hidden="true">&#9679;</span></button>
+                  <button type="button" class="choice-cap" data-choice-card aria-pressed="false"><span>Mingguan</span><span aria-hidden="true">&#9675;</span></button>
+                  <button type="button" class="choice-cap" data-choice-card aria-pressed="false"><span>Bulanan</span><span aria-hidden="true">&#9675;</span></button>
                 </div>
                 <div class="flex-between mb-2">
                   <strong class="text-xs">Simulasi Skeleton Shimmer</strong>
                   <button type="button" id="btnDemoSkeleton" class="keycap keycap--xs">Uji Memuat (1,4 dtk)</button>
                 </div>
-                <div id="skeletonDemoHost" class="key-alert key-alert--info">
+                <div id="skeletonDemoHost" class="key-alert key-alert--info" aria-live="polite">
                   <div>Konten siap ditampilkan. Klik tombol di atas untuk melihat animasi skeleton.</div>
                 </div>
               </article>
@@ -1038,7 +1048,7 @@
                   <div class="profile-body">
                     <div class="profile-top">
                       <div class="avatar avatar--lg avatar--esc">BS<span class="avatar-dot" aria-hidden="true"></span></div>
-                      <div class="avatar-stack" aria-label="Anggota tim lain">
+                      <div class="avatar-stack" role="group" aria-label="Anggota tim lain">
                         <span class="avatar avatar--sm avatar--ok">SW</span>
                         <span class="avatar avatar--sm avatar--info">DP</span>
                         <span class="avatar avatar--sm">NK</span>
@@ -1115,7 +1125,7 @@
                       <textarea id="a4Note" class="well-textarea">Seluruh angka merupakan data contoh untuk pratinjau cetak A4.</textarea>
                     </div>
                   </div>
-                  <div class="a4-wrap">
+                  <div class="a4-wrap" tabindex="0" role="region" aria-label="Pratinjau lembar laporan A4">
                     <div id="a4Sheet" class="a4-sheet">
                       <div class="a4-kop">
                         <div>
@@ -1134,7 +1144,7 @@
                         <div><small>SLA</small><strong>98,6%</strong></div>
                       </div>
                       <table id="a4Table" class="a4-table">
-                        <thead><tr><th>Kode</th><th>Unit Kerja</th><th>Koordinator (Contoh)</th><th>Skor</th><th>Status</th></tr></thead>
+                        <thead><tr><th scope="col">Kode</th><th scope="col">Unit Kerja</th><th scope="col">Koordinator (Contoh)</th><th scope="col">Skor</th><th scope="col">Status</th></tr></thead>
                         <tbody>
                           <tr><td>U-01</td><td>Unit A — Operasional</td><td>Budi Santoso</td><td>94</td><td>Memenuhi</td></tr>
                           <tr><td>U-02</td><td>Unit B — Keuangan</td><td>Sari Wulandari</td><td>96</td><td>Sangat Baik</td></tr>
@@ -1158,7 +1168,8 @@
         <!-- ================================================================
              HALAMAN F7: DOKUMENTASI & PANDUAN PRODUKSI
              ================================================================ -->
-        <section class="page-section hidden" data-page="dokumentasi" aria-label="Dokumentasi UI Kit">
+        <section class="page-section hidden" data-page="dokumentasi" aria-labelledby="h1Dokumentasi">
+          <h1 id="h1Dokumentasi" class="sr-only">Dokumentasi dan Panduan Produksi UI Kit</h1>
           <div class="bento-grid">
             <div class="key-well col-4">
               <article class="panel-cap">
@@ -1183,7 +1194,7 @@
               <article class="panel-cap">
                 <div class="panel-head"><h2 class="panel-code-head">ATURAN EMAS PENGEMBANGAN</h2></div>
                 <ul class="doc-checklist">
-                  <li><span class="doc-chk-tag">WCAG</span><div>Seluruh 4 tema lulus rasio kontras teks &ge; 4,5:1 dan batas kontrol &amp; isian grafik &ge; 3,0:1 (SC 1.4.11).</div></li>
+                  <li><span class="doc-chk-tag">WCAG</span><div>Seluruh 4 tema lulus 24 pasangan audit rasio kontras teks &ge; 4,5:1 dan batas kontrol, cincin fokus, serta isian grafik &ge; 3,0:1 (SC 1.4.11).</div></li>
                   <li><span class="doc-chk-tag">AMAN</span><div>Data dinamis disanitasi via <code>escapeHtml()</code> dan ekspor CSV/TSV menangkal <i>formula injection</i> (<code>= + - @</code>).</div></li>
                   <li><span class="doc-chk-tag">GAS</span><div><code>localStorage</code> dan <code>navigator.clipboard</code> dibungkus <i>fallback</i> memori &amp; <code>execCommand</code> agar mulus di iframe Google Apps Script.</div></li>
                 </ul>
@@ -1193,9 +1204,9 @@
             <div class="key-well col-6">
               <article class="panel-cap">
                 <div class="panel-head"><h2 class="panel-code-head">REFERENSI API GLOBAL (window.KeycapUI)</h2></div>
-                <div class="table-scroll">
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel referensi API window.KeycapUI">
                   <table class="doc-ref-table">
-                    <thead><tr><th>Metode</th><th>Kegunaan</th></tr></thead>
+                    <thead><tr><th scope="col">Metode</th><th scope="col">Kegunaan</th></tr></thead>
                     <tbody>
                       <tr><td class="mono">applyTheme(t)</td><td>Ganti tema: <code>riso</code>, <code>dolch</code>, <code>matcha</code>, <code>industrial</code></td></tr>
                       <tr><td class="mono">applyLayout(l)</td><td>Mode sasis: <code>framed</code> atau <code>fullscreen</code></td></tr>
@@ -1214,7 +1225,7 @@
                   <h2 class="panel-code-head">CONTOH PEMAKAIAN CEPAT (SIAP SALIN)</h2>
                   <button type="button" class="keycap keycap--xs" data-copy-target="#docQuickSnippet">Salin Kode</button>
                 </div>
-                <pre class="code-box"><code id="docQuickSnippet">&lt;html lang="id" data-theme="riso" data-density="comfortable" data-layout="framed"&gt;
+                <pre class="code-box" tabindex="0" role="region" aria-label="Contoh cuplikan HTML siap salin"><code id="docQuickSnippet">&lt;html lang="id" data-theme="riso" data-density="comfortable" data-layout="framed"&gt;
 &lt;div class="key-well"&gt;
   &lt;article class="panel-cap"&gt;
     &lt;h2 class="panel-code-head"&gt;01 // RINGKASAN CONTOH&lt;/h2&gt;
@@ -1241,7 +1252,7 @@
 
     <!-- Bilah Navigasi Bawah Seluler (di dalam .chassis agar pas di Simulator HP 396px) -->
     <nav class="mobile-keybar" aria-label="Navigasi Cepat Seluler">
-      <button type="button" class="keycap keycap--dark mob-key is-active" data-route="dasbor"><span>F1</span>Dasbor</button>
+      <button type="button" class="keycap keycap--dark mob-key is-active" data-route="dasbor" aria-current="page"><span>F1</span>Dasbor</button>
       <button type="button" class="keycap keycap--dark mob-key" data-route="dokumen"><span>F2</span>Dokumen</button>
       <button type="button" class="keycap keycap--dark mob-key" data-route="workspace"><span>F4</span>Data</button>
       <button type="button" class="keycap keycap--dark mob-key" data-route="uikit"><span>F6</span>UI Kit</button>
@@ -1258,10 +1269,10 @@
   <dialog id="dlgCommand" class="key-dialog" aria-labelledby="dlgCommandTitle">
     <div class="dialog-head">
       <h2 id="dlgCommandTitle" class="dialog-title">PALET PERINTAH CEPAT [Ctrl+K]</h2>
-      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgCommand">ESC</button>
+      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgCommand" aria-label="Tutup palet perintah">ESC</button>
     </div>
     <div class="dialog-body">
-      <input id="cmdInput" class="well-input" type="search" placeholder="Ketik halaman, tema, atau mode layout (gunakan ↑ ↓ Enter)..." aria-label="Cari perintah cepat">
+      <input id="cmdInput" class="well-input" type="search" placeholder="Ketik halaman, tema, kerapatan, atau layout (↑ ↓ Enter)..." aria-label="Cari perintah cepat">
       <div id="cmdList" class="cmd-list">
         <button type="button" class="keycap keycap--sm cmd-item" data-cmd-item data-route="dasbor">F1 — Buka Dasbor Utama</button>
         <button type="button" class="keycap keycap--sm cmd-item" data-cmd-item data-route="dokumen">F2 — Buka Cek Dokumen</button>
@@ -1272,16 +1283,21 @@
         <button type="button" class="keycap keycap--sm cmd-item" data-cmd-item data-route="dokumentasi">F7 — Buka Dokumentasi Sistem</button>
         <button type="button" class="keycap keycap--sm cmd-item" data-cmd-item data-set-layout="fullscreen">Layout — Aktifkan Layar Penuh</button>
         <button type="button" class="keycap keycap--sm cmd-item" data-cmd-item data-set-layout="framed">Layout — Aktifkan Sasis Bingkai</button>
+        <button type="button" class="keycap keycap--sm cmd-item" data-cmd-item data-set-density="comfortable">Kerapatan — Mode Nyaman</button>
+        <button type="button" class="keycap keycap--sm cmd-item" data-cmd-item data-set-density="compact">Kerapatan — Mode Ringkas</button>
+        <button type="button" class="keycap keycap--sm cmd-item" data-cmd-item data-set-theme="riso">Tema — Ganti ke Riso Warm PBT</button>
         <button type="button" class="keycap keycap--sm cmd-item" data-cmd-item data-set-theme="dolch">Tema — Ganti ke Dolch Slate</button>
+        <button type="button" class="keycap keycap--sm cmd-item" data-cmd-item data-set-theme="matcha">Tema — Ganti ke Matcha Cream</button>
+        <button type="button" class="keycap keycap--sm cmd-item" data-cmd-item data-set-theme="industrial">Tema — Ganti ke Industrial Blue</button>
       </div>
-      <div id="cmdEmpty" class="empty-box hidden mt-2"><h3>Perintah tidak ditemukan</h3><p>Coba kata kunci lain seperti F1, Kalender, Layout, atau Tema.</p></div>
+      <div id="cmdEmpty" class="empty-box hidden mt-2"><h3>Perintah tidak ditemukan</h3><p>Coba kata kunci lain seperti F1, Kalender, Layout, Kerapatan, atau Tema.</p></div>
     </div>
   </dialog>
 
   <dialog id="dlgMobileMore" class="key-dialog key-dialog--sheet" aria-labelledby="dlgMobileMoreTitle">
     <div class="dialog-head">
       <h2 id="dlgMobileMoreTitle" class="dialog-title">MENU MODUL LAINNYA</h2>
-      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgMobileMore">&times;</button>
+      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgMobileMore" aria-label="Tutup menu modul lainnya">&times;</button>
     </div>
     <div class="dialog-body stack-sm">
       <button type="button" class="keycap keycap--full" data-route="kalender">F3 — Kalender &amp; Jadwal</button>
@@ -1295,11 +1311,20 @@
   <dialog id="dlgAddEvent" class="key-dialog" aria-labelledby="dlgAddEventTitle">
     <div class="dialog-head">
       <h2 id="dlgAddEventTitle" class="dialog-title">TAMBAH AGENDA BARU</h2>
-      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgAddEvent">&times;</button>
+      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgAddEvent" aria-label="Tutup dialog tambah agenda">&times;</button>
     </div>
-    <form id="formAddEvent">
+    <form id="formAddEvent" novalidate>
       <div class="dialog-body">
-        <div class="field"><label for="evTitle">Judul Agenda *</label><input id="evTitle" class="well-input" type="text" placeholder="Contoh: Rapat Evaluasi Bulanan" required></div>
+        <div class="field">
+          <label for="evDate">Tanggal Agenda *</label>
+          <input id="evDate" class="well-input" type="date" value="2026-12-12" required>
+          <div id="errEvDate" class="field-error hidden"></div>
+        </div>
+        <div class="field">
+          <label for="evTitle">Judul Agenda *</label>
+          <input id="evTitle" class="well-input" type="text" placeholder="Contoh: Rapat Evaluasi Bulanan" required>
+          <div id="errEvTitle" class="field-error hidden"></div>
+        </div>
         <div class="form-grid">
           <div class="field"><label for="evTime">Waktu</label><input id="evTime" class="well-input" type="time" value="09:00" required></div>
           <div class="field">
@@ -1323,7 +1348,7 @@
   <dialog id="dlgLogin" class="key-dialog" aria-labelledby="dlgLoginTitle">
     <div class="dialog-head">
       <h2 id="dlgLoginTitle" class="dialog-title">PRATINJAU MASUK SESI (CONTOH)</h2>
-      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgLogin">&times;</button>
+      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgLogin" aria-label="Tutup pratinjau masuk sesi">&times;</button>
     </div>
     <form data-demo-form="Masuk sebagai Budi Santoso (Koordinator Contoh).">
       <div class="dialog-body">
@@ -1340,7 +1365,7 @@
   <dialog id="dlgAsisten" class="key-dialog" aria-labelledby="dlgAsistenTitle">
     <div class="dialog-head">
       <h2 id="dlgAsistenTitle" class="dialog-title">[?] TANYA ASISTEN UI KIT</h2>
-      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgAsisten">&times;</button>
+      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgAsisten" aria-label="Tutup dialog asisten">&times;</button>
     </div>
     <form data-demo-form="Pertanyaan contoh Anda diterima. Lihat F7 Dokumentasi untuk panduan lengkap.">
       <div class="dialog-body">
@@ -1356,7 +1381,7 @@
   <dialog id="dlgLogout" class="key-dialog" aria-labelledby="dlgLogoutTitle">
     <div class="dialog-head">
       <h2 id="dlgLogoutTitle" class="dialog-title">KELUAR SESI CONTOH</h2>
-      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgLogout">&times;</button>
+      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgLogout" aria-label="Tutup dialog keluar sesi">&times;</button>
     </div>
     <div class="dialog-body"><p>Anda yakin ingin mengakhiri sesi pratinjau untuk <strong>Budi Santoso</strong>?</p></div>
     <div class="dialog-foot">
@@ -1368,7 +1393,7 @@
   <dialog id="dlgDrawer" class="key-dialog key-dialog--drawer" aria-labelledby="dlgDrawerTitle">
     <div class="dialog-head">
       <h2 id="dlgDrawerTitle" class="dialog-title">DETAIL PANEL GESER (DRAWER)</h2>
-      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgDrawer">&times;</button>
+      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgDrawer" aria-label="Tutup panel geser">&times;</button>
     </div>
     <div id="drawerBody" class="dialog-body">
       <div class="key-alert key-alert--info"><div>Pilih tombol <strong>Detail</strong> pada baris tabel F4 atau gunakan panel ini untuk inspeksi samping.</div></div>
@@ -1379,7 +1404,7 @@
   <dialog id="dlgSheet" class="key-dialog key-dialog--sheet" aria-labelledby="dlgSheetTitle">
     <div class="dialog-head">
       <h2 id="dlgSheetTitle" class="dialog-title">BOTTOM SHEET SELULER</h2>
-      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgSheet">&times;</button>
+      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgSheet" aria-label="Tutup bottom sheet">&times;</button>
     </div>
     <div class="dialog-body">
       <p class="mb-3">Komponen lembar bawah (Bottom Sheet) ini nyaman dijangkau ibu jari pada layar ponsel.</p>
@@ -1402,7 +1427,7 @@
   <dialog id="dlgConfirm" class="key-dialog" aria-labelledby="dlgConfirmTitle">
     <div class="dialog-head">
       <h2 id="dlgConfirmTitle" class="dialog-title">KONFIRMASI TINDAKAN BERISIKO</h2>
-      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgConfirm">&times;</button>
+      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgConfirm" aria-label="Tutup dialog konfirmasi">&times;</button>
     </div>
     <div class="dialog-body">
       <div class="key-alert key-alert--err"><div><strong>Perhatian:</strong> Menghapus arsip contoh tidak dapat dibatalkan setelah dikonfirmasi.</div></div>
@@ -1416,7 +1441,7 @@
   <dialog id="dlgShortcuts" class="key-dialog" aria-labelledby="dlgShortcutsTitle">
     <div class="dialog-head">
       <h2 id="dlgShortcutsTitle" class="dialog-title">PINTASAN KEYBOARD</h2>
-      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgShortcuts">&times;</button>
+      <button type="button" class="keycap keycap--xs" data-close-dialog="dlgShortcuts" aria-label="Tutup daftar pintasan keyboard">&times;</button>
     </div>
     <div class="dialog-body">
       <div class="shortcut-list">

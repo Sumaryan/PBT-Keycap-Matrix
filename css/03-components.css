@@ -1,5 +1,5 @@
 /* ============================================================================
-   03-COMPONENTS.CSS — Komponen PBT Keycap Matrix // RISO KEY v2.0
+   03-COMPONENTS.CSS — Komponen PBT Keycap Matrix // RISO KEY v0.1.1
    ----------------------------------------------------------------------------
    Mencakup: Key-Well, Keycap 3D (8 varian + 2-klik), Panel 4 Permukaan, KPI,
    Badge & Chip H/I/S/A/L, Alert, Empty State, Avatar & Profil, Tabs, Accordion,
@@ -982,6 +982,11 @@
   place-items: center;
 }
 
+.tag-chip button:focus-visible {
+  outline: 2px solid var(--focus-ring-dark);
+  outline-offset: -1px;
+}
+
 .tag-well input {
   border: 0;
   background: transparent;
@@ -1281,7 +1286,7 @@
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
 }
 
-/* Tooltip CSS Murni ([data-tooltip]) */
+/* Tooltip CSS Murni ([data-tooltip]) — Bebas Sticky Hover di Layar Sentuh */
 [data-tooltip] {
   position: relative;
 }
@@ -1309,10 +1314,29 @@
   transition: opacity var(--dur-fast), transform var(--dur-fast);
 }
 
-[data-tooltip]:hover::after,
+[data-tooltip][data-tooltip-align="end"]::after {
+  left: auto;
+  right: 0;
+  transform: translateY(4px);
+}
+
+@media (hover: hover) {
+  [data-tooltip]:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  [data-tooltip][data-tooltip-align="end"]:hover::after {
+    transform: translateY(0);
+  }
+}
+
 [data-tooltip]:focus-visible::after {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+[data-tooltip][data-tooltip-align="end"]:focus-visible::after {
+  transform: translateY(0);
 }
 
 /* Skeleton Shimmer (GPU transform-only) */
@@ -1392,6 +1416,7 @@
   border-radius: 0 0 var(--rad-sm) var(--rad-sm);
   display: grid;
   place-items: center;
+  place-items: safe center;
 }
 
 .doc-preview-paper {
@@ -1407,6 +1432,16 @@
   color: #1d1c19;
   transition: transform var(--dur-base) ease;
   overflow: hidden;
+}
+
+.doc-preview-img {
+  display: block;
+  width: 100%;
+  max-height: 150px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid #d0c9ba;
+  margin-bottom: 10px;
 }
 
 .doc-paper-head {
@@ -1511,6 +1546,11 @@
   box-shadow: var(--cap-dark-shadow);
 }
 
+.cal-key--today.cal-key--selected,
+.cal-key--today.cal-key--selected:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px var(--focus-ring-dark), var(--cap-dark-shadow);
+}
+
 .cal-key--in-range {
   background: var(--st-ok-bg);
   color: var(--st-ok-ink);
@@ -1532,6 +1572,12 @@
 .cal-dot--info { background: var(--st-info-fill); }
 .cal-dot--warn { background: var(--st-warn-fill); }
 .cal-dot--err  { background: var(--st-err-fill); }
+
+/* Kontras tinggi titik agenda saat berada di atas sel gelap terpilih (>= 4,25:1) */
+.cal-key--selected .cal-dot { background: var(--cal-dot-ok-dark); }
+.cal-key--selected .cal-dot--info { background: var(--cal-dot-info-dark); }
+.cal-key--selected .cal-dot--warn { background: var(--cal-dot-warn-dark); }
+.cal-key--selected .cal-dot--err { background: var(--cal-dot-err-dark); }
 
 .cal-range-out {
   margin-top: 10px;
@@ -1637,12 +1683,20 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  flex-wrap: wrap;
   padding: 8px 10px;
   border-radius: var(--rad-sm);
   background: var(--table-head);
   border: 1px solid var(--cap-border);
   font-size: 12px;
   font-weight: 700;
+}
+
+.mobile-sort-select {
+  width: auto;
+  min-width: 145px;
+  padding: 5px 8px;
+  font-size: 12px;
 }
 
 .record-card {
@@ -2180,6 +2234,11 @@ dialog.key-dialog--sheet .dialog-head::before {
   .a4-layout {
     grid-template-columns: 1fr;
   }
+  .toast-tray,
+  .toast-tray:popover-open,
+  .bulk-bar {
+    bottom: 78px;
+  }
 }
 
 @media (max-width: 720px) {
@@ -2211,11 +2270,5 @@ dialog.key-dialog--sheet .dialog-head::before {
 
   .mobile-record-cards {
     display: flex;
-  }
-
-  .toast-tray,
-  .toast-tray:popover-open,
-  .bulk-bar {
-    bottom: 78px;
   }
 }

@@ -1,9 +1,9 @@
 /* ============================================================================
-   01-TOKENS.CSS — Variabel Desain PBT Keycap Matrix // RISO KEY v2.0
+   01-TOKENS.CSS — Variabel Desain PBT Keycap Matrix // RISO KEY v0.1.1
    ----------------------------------------------------------------------------
-   Seluruh 47 pasangan warna x 4 tema (188 uji) terverifikasi lulus:
-   - WCAG 2.2 AA teks normal >= 4,5:1 (termasuk gradien & kondisi hover)
-   - WCAG 2.2 SC 1.4.11 non-teks (border kontrol, fokus, isian grafik) >= 3,0:1
+   Seluruh 24 pasangan audit x 4 tema (96 uji langsung di F5 T1) terverifikasi:
+   - WCAG 2.2 AA teks normal >= 4,5:1 (termasuk gradien, hover & placeholder)
+   - WCAG 2.2 SC 1.4.11 non-teks (border kontrol, fokus, isian grafik & dot) >= 3,0:1
    Cara pakai di Google Apps Script (HtmlService):
    Tempel isi berkas ini ke dalam <style> pada Tema.html lalu <?!= include('Tema'); ?>
    ============================================================================ */
@@ -63,8 +63,12 @@
   --pad-cap: 9px 14px;
   --pad-cell: 10px 12px;
 
-  /* Cincin Fokus Adaptif untuk Permukaan Gelap */
+  /* Cincin Fokus & Indikator Dot Terang untuk Permukaan Gelap (>= 4,25:1) */
   --focus-ring-dark: #fde047;
+  --cal-dot-ok-dark: #5eead4;
+  --cal-dot-info-dark: #93c5fd;
+  --cal-dot-warn-dark: #fde047;
+  --cal-dot-err-dark: #fca5a5;
 }
 
 [data-density="compact"] {
@@ -153,7 +157,7 @@
   --focus-ring: #a83f25;
   --focus-ring-rgb: 168, 63, 37;
 
-  /* Warna Semantik Terkalibrasi (>= 3,2:1 di well-bg & >= 4,5:1 di badge) */
+  /* Warna Semantik Terkalibrasi (>= 3,17:1 di well-bg & >= 4,5:1 di badge) */
   --st-ok-fill: #2b7067;
   --st-ok-edge: #1f534c;
   --st-ok-bg: #d9ebea;

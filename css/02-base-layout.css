@@ -1,6 +1,7 @@
 /* ============================================================================
    02-BASE-LAYOUT.CSS — Reset, Sasis Keyboard (Framed & Fullscreen),
-   Topbar, Sidebar, Bento Grid 12-Kolom, Utilitas Semantik, Simulator HP & Responsif
+   Topbar, Sidebar Sticky, Bento Grid 12-Kolom, Utilitas Semantik,
+   Simulator HP 396px & Responsif (PBT Keycap Matrix v0.1.1)
    ============================================================================ */
 
 *, *::before, *::after {
@@ -10,6 +11,10 @@
 html, body {
   margin: 0;
   padding: 0;
+}
+
+html.dialog-lock {
+  overflow: hidden;
 }
 
 body {
@@ -31,6 +36,11 @@ button {
   cursor: pointer;
 }
 
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
 a {
   color: var(--st-info-ink);
   text-decoration-thickness: 1.5px;
@@ -42,8 +52,8 @@ a {
   outline-offset: 2px;
 }
 
-/* Cincin fokus terang adaptif di atas permukaan gelap */
-.sidebar :focus-visible,
+/* Cincin fokus terang adaptif khusus di atas permukaan gelap
+   (Catatan: .sidebar memakai --focus-ring agar kontras >= 3,26:1 di atas --well-bg) */
 .panel-cap--dark :focus-visible,
 .toast-cap :focus-visible,
 .bulk-bar :focus-visible,
@@ -210,6 +220,12 @@ html[data-layout="fullscreen"] .topbar {
   top: 0;
   z-index: var(--z-sticky);
   background: var(--bg-chassis);
+}
+
+html[data-layout="fullscreen"] .sidebar {
+  top: 66px;
+  max-height: calc(100vh - 66px);
+  max-height: calc(100dvh - 66px);
 }
 
 /* ============================================================================
@@ -380,22 +396,30 @@ html[data-layout="fullscreen"] .topbar {
 }
 
 /* ============================================================================
-   BADAN SASIS: SIDEBAR KEYCAP + AREA RUANG KERJA
+   BADAN SASIS: SIDEBAR STICKY + AREA RUANG KERJA
    ============================================================================ */
 .chassis-body {
   display: grid;
   grid-template-columns: 248px minmax(0, 1fr);
   flex: 1;
   min-height: 0;
+  align-items: start;
 }
 
 .sidebar {
-  padding: 14px;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
   border-right: 2px solid var(--chassis-border);
   box-shadow: 1px 0 0 rgba(255, 255, 255, 0.45);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .side-brand-pair {
@@ -405,13 +429,13 @@ html[data-layout="fullscreen"] .topbar {
 }
 
 .side-esc-btn {
-  padding: 10px 8px;
+  padding: 8px 6px;
 }
 
 .side-riso-cap {
   justify-content: flex-start;
-  padding-left: 14px;
-  font-size: 16px;
+  padding: 8px 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.04em;
   cursor: default;
@@ -420,15 +444,15 @@ html[data-layout="fullscreen"] .topbar {
 .nav-stack {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .nav-key {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 11px;
+  gap: 9px;
+  padding: 7px 10px;
   text-align: left;
   position: relative;
 }
@@ -453,12 +477,12 @@ html[data-layout="fullscreen"] .topbar {
 }
 
 .nav-key-main {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
 }
 
 .nav-key-label {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   flex: 1;
   min-width: 0;
@@ -469,9 +493,9 @@ html[data-layout="fullscreen"] .topbar {
 
 .nav-key-tag {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 800;
-  padding: 2px 6px;
+  padding: 2px 5px;
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.16);
   color: var(--cap-dark-ink);
@@ -481,17 +505,16 @@ html[data-layout="fullscreen"] .topbar {
 
 .nav-key-count {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   color: var(--cap-dark-muted);
   flex-shrink: 0;
 }
 
 .side-dock {
-  margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 /* ============================================================================
@@ -600,22 +623,41 @@ html[data-layout="fullscreen"] .topbar {
 }
 
 /* ============================================================================
-   NAVIGASI BAWAH SELULER (MOBILE KEYBAR)
+   NAVIGASI BAWAH SELULER (MOBILE KEYBAR & TOMBOL .mob-key)
    ============================================================================ */
 .mobile-keybar {
   display: none;
+}
+
+.mob-key {
+  min-height: 48px;
+  padding: 5px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  border-radius: 8px;
+}
+
+.mob-key span {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  opacity: 0.85;
 }
 
 /* ============================================================================
    SIMULATOR LAYAR HP 396PX (TERISOLASI PENUH DENGAN CONTAINING BLOCK)
    ============================================================================ */
 @media (min-width: 721px) {
-  body.mobile-sim {
+  html body.mobile-sim {
     background: #1c1d1f;
     padding: 18px 0;
   }
 
-  body.mobile-sim .chassis {
+  html body.mobile-sim .chassis {
     max-width: 396px !important;
     width: 396px !important;
     height: calc(100vh - 36px);
@@ -631,85 +673,112 @@ html[data-layout="fullscreen"] .topbar {
     transform: translateZ(0);
   }
 
-  body.mobile-sim .sidebar,
-  body.mobile-sim .kbd-code,
-  body.mobile-sim .desktop-only {
+  html body.mobile-sim .topbar {
+    position: relative;
+    padding: 10px;
+  }
+
+  html body.mobile-sim .sidebar,
+  html body.mobile-sim .kbd-code,
+  html body.mobile-sim .desktop-only {
     display: none !important;
   }
 
-  body.mobile-sim .chassis-body {
+  html body.mobile-sim .chassis-body {
     grid-template-columns: 1fr !important;
   }
 
-  body.mobile-sim .col-3,
-  body.mobile-sim .col-4,
-  body.mobile-sim .col-5,
-  body.mobile-sim .col-6,
-  body.mobile-sim .col-7,
-  body.mobile-sim .col-8 {
+  html body.mobile-sim .col-3,
+  html body.mobile-sim .col-4,
+  html body.mobile-sim .col-5,
+  html body.mobile-sim .col-6,
+  html body.mobile-sim .col-7,
+  html body.mobile-sim .col-8 {
     grid-column: span 12 !important;
     grid-row: auto !important;
   }
 
-  body.mobile-sim .topbar {
-    padding: 10px;
+  html body.mobile-sim .search-cap {
+    min-width: 0;
+    width: 100%;
   }
 
-  body.mobile-sim .topbar-right {
+  html body.mobile-sim .topbar-right {
     width: 100%;
     margin-left: 0;
     justify-content: space-between;
   }
 
-  body.mobile-sim .pop-wrap {
+  html body.mobile-sim .pop-wrap {
     position: static;
   }
 
-  body.mobile-sim .theme-popover,
-  body.mobile-sim .notif-popover {
+  html body.mobile-sim .theme-popover,
+  html body.mobile-sim .notif-popover {
     left: 10px;
     right: 10px;
     top: calc(100% + 6px);
     width: auto;
   }
 
-  body.mobile-sim .meta-well {
+  html body.mobile-sim .meta-well {
     width: 100%;
   }
 
-  body.mobile-sim .meta-cap {
+  html body.mobile-sim .meta-cap {
     flex: 1;
     justify-content: center;
     font-size: 11px;
     padding: 7px 8px;
   }
 
-  body.mobile-sim .table-scroll {
+  html body.mobile-sim .table-scroll {
     display: none !important;
   }
 
-  body.mobile-sim .mobile-record-cards {
+  html body.mobile-sim .mobile-record-cards {
     display: flex !important;
   }
 
-  body.mobile-sim .form-grid,
-  body.mobile-sim .choice-grid,
-  body.mobile-sim .stepper-row,
-  body.mobile-sim .a4-layout,
-  body.mobile-sim .theme-cards-grid {
+  html body.mobile-sim .form-grid,
+  html body.mobile-sim .choice-grid,
+  html body.mobile-sim .choice-grid--2,
+  html body.mobile-sim .stepper-row,
+  html body.mobile-sim .stepper-summary,
+  html body.mobile-sim .spark-grid,
+  html body.mobile-sim .a4-layout,
+  html body.mobile-sim .theme-cards-grid {
     grid-template-columns: 1fr !important;
   }
 
-  body.mobile-sim .chart-split {
+  html body.mobile-sim .activity-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  html body.mobile-sim .act-time-cap {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 6px 10px;
+  }
+
+  html body.mobile-sim .act-time-cap small {
+    position: static;
+  }
+
+  html body.mobile-sim .chart-split {
     flex-direction: column;
     align-items: stretch;
   }
 
-  body.mobile-sim .workspace-main {
+  html body.mobile-sim .ring-gauge {
+    margin: 6px auto 0;
+  }
+
+  html body.mobile-sim .workspace-main {
     padding: 10px 10px 88px !important;
   }
 
-  body.mobile-sim .mobile-keybar {
+  html body.mobile-sim .mobile-keybar {
     display: grid !important;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 4px;
@@ -726,7 +795,7 @@ html[data-layout="fullscreen"] .topbar {
     box-shadow: var(--well-shadow), 0 10px 24px rgba(0, 0, 0, 0.25);
   }
 
-  body.mobile-sim .bulk-bar {
+  html body.mobile-sim .bulk-bar {
     position: sticky;
     left: 0;
     right: 0;
@@ -736,16 +805,20 @@ html[data-layout="fullscreen"] .topbar {
     justify-content: space-between;
   }
 
-  body.mobile-sim .toast-tray,
-  body.mobile-sim .toast-tray:popover-open {
-    inset: auto auto 26px 50%;
+  html body.mobile-sim .toast-tray,
+  html body.mobile-sim .toast-tray:popover-open {
+    inset: auto auto 92px 50%;
     transform: translateX(-50%);
     width: 360px;
   }
 
-  body.mobile-sim input,
-  body.mobile-sim select,
-  body.mobile-sim textarea {
+  html body.mobile-sim dialog.key-dialog {
+    width: min(364px, calc(100vw - 24px));
+  }
+
+  html body.mobile-sim input,
+  html body.mobile-sim select,
+  html body.mobile-sim textarea {
     font-size: 16px !important;
   }
 }
@@ -800,25 +873,6 @@ html[data-layout="fullscreen"] .topbar {
     padding: 5px 5px calc(5px + env(safe-area-inset-bottom, 0px));
     box-shadow: var(--well-shadow), 0 10px 26px rgba(0, 0, 0, 0.25);
   }
-
-  .mob-key {
-    min-height: 48px;
-    padding: 5px 4px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    font-size: 10.5px;
-    font-weight: 800;
-    border-radius: 8px;
-  }
-
-  .mob-key span {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    opacity: 0.85;
-  }
 }
 
 @media (max-width: 720px) {
@@ -828,6 +882,10 @@ html[data-layout="fullscreen"] .topbar {
 
   .chassis {
     border-radius: 14px;
+  }
+
+  html[data-layout="fullscreen"] .topbar {
+    position: relative;
   }
 
   .topbar {
