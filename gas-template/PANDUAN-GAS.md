@@ -1,6 +1,6 @@
-# Panduan Pemakaian di Google Apps Script (`HtmlService`) — v0.1.1
+# Panduan Pemakaian di Google Apps Script (`HtmlService`) — v0.1.2
 
-Editor **Google Apps Script (GAS)** hanya mendukung daftar berkas datar (tidak bisa membuat folder `css/` atau `js/`). Oleh karena itu, seluruh berkas **PBT Keycap Matrix v0.1.1** dipetakan langsung menjadi **4 berkas HTML + 1 berkas GS** di editor Apps Script tanpa mengubah satu pun nama kelas CSS.
+Editor **Google Apps Script (GAS)** hanya mendukung daftar berkas datar (tidak bisa membuat folder `css/` atau `js/`). Oleh karena itu, seluruh berkas **PBT Keycap Matrix v0.1.2** dipetakan langsung menjadi **4 berkas HTML + 1 berkas GS** di editor Apps Script tanpa mengubah satu pun nama kelas CSS.
 
 ---
 
@@ -117,12 +117,12 @@ Salin struktur utuh berikut ke **`Index.html`**:
 
 1. Di pojok kanan atas editor Apps Script, klik **Deploy** → **New deployment**.
 2. Pada ikon roda gigi (*Select type*), pilih **Web app**.
-3. Isi deskripsi (misalnya `v0.1.1`), atur **Execute as** dan **Who has access** sesuai kebutuhan, lalu klik **Deploy**.
+3. Isi deskripsi (misalnya `v0.1.2`), atur **Execute as** dan **Who has access** sesuai kebutuhan, lalu klik **Deploy**.
 
 ---
 
 ## Catatan Teknis Aplikasi Turunan & Sandbox Iframe
 
-- **Mengunci 1 Tema Tetap (Aplikasi Turunan):** Jika Anda membuat aplikasi operasional turunan dari UI Kit ini, pilih **1 tema tetap** pada baris pertama `Index.html` (`data-theme="riso"`, `dolch`, `matcha`, atau `industrial`) dan hapus tombol/popover pengalih tema (`#themePopover`) agar antarmuka aplikasi tetap konsisten.
+- **Mengunci 1 Tema Tetap (Aplikasi Turunan):** Jika Anda membuat aplikasi operasional turunan dari UI Kit ini, pilih **1 tema tetap** pada baris pertama `Index.html` (`data-theme="riso"`, `dolch`, `matcha`, atau `industrial`) lalu hapus tombol/popover pengalih tema (`#themePopover`) dan tombol siklik tema sidebar (`#btnSideThemeCycle`) agar antarmuka aplikasi tetap konsisten.
 - **Tahan Blokir Sandbox Iframe:** `Skrip.html` (`js/ui-kit.js`) memakai `safeStorage` (*in-memory fallback* jika `localStorage` diblokir iframe) serta `copyTextSafe()` (*fallback* `execCommand('copy')` yang sadar `<dialog>` dan aman di iOS Safari).
 - **Keamanan Data & Ekspor:** Seluruh render teks dinamis wajib melalui `escapeHtml()`, dan ekspor CSV/TSV disanitasi via `sanitizeCell()` untuk mencegah *formula injection* (`=`, `+`, `-`, `@`).

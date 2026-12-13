@@ -1,15 +1,15 @@
 /* ============================================================================
    04-CHARTS-PRINT.CSS — Visualisasi Data & Aturan Cetak A4
-   PBT Keycap Matrix // RISO KEY v0.1.1
+   PBT Keycap Matrix // RISO KEY v0.1.2
    ----------------------------------------------------------------------------
    Mencakup:
    1. Diagram Batang Keycap 3D & Ring 12-Segmen (Panel 05)
    2. Matriks Skor Kinerja per Unit — Ambang Semantik (Panel 07)
    3. Distribusi Layanan & Target SLA (Panel 08)
    4. Galeri Grafik Lanjutan F5 (Grouped, Stacked, Horizontal, Line, Gauge, Sparkline)
-   5. Heatmap Aktivitas 16 Pekan & Matriks Kehadiran Sticky
-   6. Audit Kontras WCAG AA Live (24 Pasangan) & Galeri Token Warna / Spasi
-   7. Aturan Cetak A4 (@media print) Terisolasi & Reset Simulator HP
+   5. Heatmap Aktivitas 16 Pekan (Border SC 1.4.11 >= 5,2:1) & Matriks Kehadiran Sticky
+   6. Audit Kontras WCAG AA Live (26 Pasangan) & Galeri Token Warna / Spasi
+   7. Aturan Cetak A4 (@media print) Terisolasi & Reset Simulator HP / Mobile
    ============================================================================ */
 
 /* ============================================================================
@@ -200,7 +200,7 @@
 }
 
 /* ============================================================================
-   2. PANEL 07: MATRIKS SKOR KINERJA PER UNIT (AMBANG SEMANTIK)
+   2. PANEL 07: MATRIKS SKOR KINERJA PER UNIT (AMBANG SEMANTIK SEJAJAR)
    ============================================================================ */
 .unit-score-list {
   display: flex;
@@ -227,7 +227,7 @@
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 4px;
-  padding: 3px;
+  padding: 3px 3px 5px;
   border-radius: 7px;
   background: var(--well-bg);
   border: 1px solid var(--well-border);
@@ -268,7 +268,7 @@
   display: grid;
   grid-template-columns: 1fr 1.6fr 1.6fr 2.4fr 1fr 1fr;
   gap: 5px;
-  padding: 5px;
+  padding: 5px 5px 7px;
   border-radius: 10px;
   background: var(--well-bg);
   border: 1px solid var(--well-border);
@@ -512,7 +512,7 @@
 }
 
 /* ============================================================================
-   5. HEATMAP AKTIVITAS 16 PEKAN & MATRIKS KEHADIRAN STICKY
+   5. HEATMAP AKTIVITAS 16 PEKAN (SC 1.4.11) & MATRIKS KEHADIRAN STICKY
    ============================================================================ */
 .hm-scroll {
   overflow-x: auto;
@@ -538,7 +538,7 @@
   width: 18px;
   height: 18px;
   border-radius: 4px;
-  border: 1px solid var(--well-border);
+  border: 1px solid var(--control-border);
   background: var(--input-bg);
   display: inline-block;
   flex-shrink: 0;
@@ -771,7 +771,7 @@
 }
 
 /* ============================================================================
-   7. ATURAN CETAK A4 (@media print) — ISOLASI LEMBAR A4 & RESET SIMULATOR HP
+   7. ATURAN CETAK A4 (@media print) — ISOLASI LEMBAR A4 & RESET MOBILE/SIM
    Catatan: Orientasi Portrait/Landscape dikendalikan dinamis oleh #a4PageStyle
    sehingga @media print tidak menimpa size kertas.
    ============================================================================ */
@@ -822,10 +822,12 @@
     padding: 0 !important;
   }
 
-  html body.mobile-sim .table-scroll {
+  #wsTableScroll:not(.hidden),
+  html body.mobile-sim #wsTableScroll:not(.hidden) {
     display: block !important;
   }
 
+  .mobile-record-cards,
   html body.mobile-sim .mobile-record-cards {
     display: none !important;
   }

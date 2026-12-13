@@ -1,5 +1,5 @@
 /* ============================================================================
-   UI-KIT.JS — Mesin Interaksi PBT Keycap Matrix // RISO KEY v0.1.1 (Vanilla JS)
+   UI-KIT.JS — Mesin Interaksi PBT Keycap Matrix // RISO KEY v0.1.2 (Vanilla JS)
    ----------------------------------------------------------------------------
    Zero-dependency, aman dijalankan langsung via file:// maupun di dalam
    iframe Google Apps Script (HtmlService) dengan in-memory storage fallback.
@@ -213,6 +213,15 @@
         ? `${DAYS_ID[w]}, ${p.d} ${MONTHS_ID[p.m - 1]} ${p.y}`
         : `${p.d} ${MON3_ID[p.m - 1]} ${p.y}`;
     },
+    rangeShort(startIso, endIso) {
+      const ps = this.parse(startIso);
+      const pe = this.parse(endIso);
+      if (!ps || !pe) return '';
+      if (ps.y === pe.y) {
+        return `${ps.d} ${MON3_ID[ps.m - 1]} – ${pe.d} ${MON3_ID[pe.m - 1]} ${pe.y}`;
+      }
+      return `${ps.d} ${MON3_ID[ps.m - 1]} ${ps.y} – ${pe.d} ${MON3_ID[pe.m - 1]} ${pe.y}`;
+    },
     monthLabel(y, m) {
       return `${MONTHS_ID[m - 1]} ${y}`;
     }
@@ -334,7 +343,7 @@
   };
 
   /* =========================================================================
-     2. AUDIT KONTRAS WCAG 2.2 AA & SC 1.4.11 (24 PASANGAN LANGSUNG) + SWATCH
+     2. AUDIT KONTRAS WCAG 2.2 AA & SC 1.4.11 (26 PASANGAN LANGSUNG) + SWATCH
      ========================================================================= */
   const parseCssColor = (raw) => {
     if (!raw) return null;
@@ -388,6 +397,8 @@
     { label: 'Tombol Peringatan 3D', fg: '--cap-warn-ink', bg: '--cap-warn-surface', min: 4.5 },
     { label: 'Tombol Bahaya 3D', fg: '--cap-danger-ink', bg: '--cap-danger-top', min: 4.5 },
     { label: 'Batas Kontrol / Well', fg: '--control-border', bg: '--well-bg', min: 3.0 },
+    { label: 'Batas Sel Heatmap / Kartu', fg: '--control-border', bg: '--cap-surface', min: 3.0 },
+    { label: 'Batas Tombol Ghost / Tint', fg: '--control-border', bg: '--cap-tint', min: 3.0 },
     { label: 'Cincin Fokus / Kartu', fg: '--focus-ring', bg: '--cap-surface', min: 3.0 },
     { label: 'Cincin Fokus / Well', fg: '--focus-ring', bg: '--well-bg', min: 3.0 },
     { label: 'Cincin Fokus Gelap', fg: '--focus-ring-dark', bg: '--cap-dark-surface', min: 3.0 },
@@ -467,34 +478,47 @@
   };
 
   /* =========================================================================
-     3. PENGALIH TEMA, KERAPATAN, LAYOUT & SIMULATOR HP
+     3. PENGALIH TEMA, KERAPATAN, LAYOUT & SIMULATOR HP (+ SYNC ANTAR-TAB)
      ========================================================================= */
+  const THEME_ORDER = ['riso', 'dolch', 'matcha', 'industrial'];
   const THEME_META = {
-    riso:       { name: 'Riso Warm',       hex: '#a83f25' },
-    dolch:      { name: 'Dolch Slate',     hex: '#0c6860' },
-    matcha:     { name: 'Matcha Cream',    hex: '#9c460c' },
-    industrial: { name: 'Industrial Blue', hex: '#1d4ed8' }
+    riso:       { name: 'Riso Warm',       code: 'RISO.',   idx: '01/04', hex: '#a83f25' },
+    dolch:      { name: 'Dolch Slate',     code: 'DOLCH.',  idx: '02/04', hex: '#0c6860' },
+    matcha:     { name: 'Matcha Cream',    code: 'MATCHA.', idx: '03/04', hex: '#9c460c' },
+    industrial: { name: 'Industrial Blue', code: 'INDUS.',  idx: '04/04', hex: '#1d4ed8' }
   };
 
-  const applyTheme = (theme, notify = false) => {
+  const applyTheme = (theme, notify = false, persist = true) => {
     const valid = THEME_META[theme] ? theme : 'riso';
+    const meta = THEME_META[valid];
     document.documentElement.setAttribute('data-theme', valid);
-    $('#metaThemeColor')?.setAttribute('content', THEME_META[valid].hex);
-    safeStorage.set('pbt_keycap_theme', valid);
+    $('#metaThemeColor')?.setAttribute('content', meta.hex);
+    if (persist) safeStorage.set('pbt_keycap_theme', valid);
+
     $$('[data-set-theme]').forEach((btn) => {
       const on = btn.getAttribute('data-set-theme') === valid;
       if (btn.classList.contains('keycap')) btn.classList.toggle('keycap--active', on);
       btn.setAttribute('aria-pressed', String(on));
     });
+
+    const sideCode = $('#sideThemeCode');
+    if (sideCode) sideCode.textContent = meta.code;
+    const sideBadge = $('#sideThemeBadge');
+    if (sideBadge) sideBadge.textContent = meta.idx;
+    const sideBtn = $('#btnSideThemeCycle');
+    if (sideBtn) {
+      sideBtn.setAttribute('aria-label', `Tema aktif ${meta.name} (${meta.idx}). Klik untuk berpindah ke tema berikutnya`);
+    }
+
     renderWcagAudit();
     renderTokenSwatches();
-    if (notify) showToast('TEMA AKTIF', `Palet diubah ke ${THEME_META[valid].name}.`);
+    if (notify) showToast('TEMA AKTIF', `Palet diubah ke ${meta.name}.`);
   };
 
-  const applyDensity = (density, notify = false) => {
+  const applyDensity = (density, notify = false, persist = true) => {
     const valid = density === 'compact' ? 'compact' : 'comfortable';
     document.documentElement.setAttribute('data-density', valid);
-    safeStorage.set('pbt_keycap_density', valid);
+    if (persist) safeStorage.set('pbt_keycap_density', valid);
     $$('[data-set-density]').forEach((btn) => {
       const on = btn.getAttribute('data-set-density') === valid;
       btn.classList.toggle('keycap--active', on);
@@ -503,10 +527,10 @@
     if (notify) showToast('KERAPATAN', `Mode tampilan: ${valid === 'compact' ? 'Ringkas' : 'Nyaman'}.`);
   };
 
-  const applyLayout = (layout, notify = false) => {
+  const applyLayout = (layout, notify = false, persist = true) => {
     const valid = layout === 'fullscreen' ? 'fullscreen' : 'framed';
     document.documentElement.setAttribute('data-layout', valid);
-    safeStorage.set('pbt_keycap_layout', valid);
+    if (persist) safeStorage.set('pbt_keycap_layout', valid);
     $$('[data-set-layout]').forEach((btn) => {
       const on = btn.getAttribute('data-set-layout') === valid;
       btn.classList.toggle('keycap--active', on);
@@ -518,6 +542,7 @@
       const lbl = quickBtn.querySelector('[data-layout-label]');
       if (lbl) lbl.textContent = valid === 'fullscreen' ? 'Layar Penuh' : 'Sasis';
     }
+    syncTopbarHeight();
     if (notify) {
       showToast('MODE LAYOUT', valid === 'fullscreen' ? 'Layar penuh (edge-to-edge) aktif.' : 'Mode sasis bingkai klasik aktif.');
     }
@@ -530,7 +555,16 @@
       btn.classList.toggle('keycap--active', next);
       btn.setAttribute('aria-pressed', String(next));
     });
+    syncTopbarHeight();
     showToast('SIMULATOR HP', next ? 'Pratinjau bingkai 396px diaktifkan.' : 'Kembali ke tampilan desktop normal.');
+  };
+
+  /* Sinkronkan tinggi aktual .topbar ke variabel --topbar-h untuk sidebar sticky fullscreen */
+  const syncTopbarHeight = () => {
+    const tb = $('.topbar');
+    if (!tb) return;
+    const h = Math.ceil(tb.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--topbar-h', `${h}px`);
   };
 
   /* =========================================================================
@@ -548,12 +582,21 @@
 
   let currentRoute = 'dasbor';
 
-  const closeAllPopovers = () => {
+  const closeAllPopovers = (restoreFocus = false) => {
+    let triggerToFocus = null;
+    if (!$('#themePopover')?.classList.contains('hidden')) triggerToFocus = $('#btnToggleThemePop');
+    else if (!$('#notifPopover')?.classList.contains('hidden')) triggerToFocus = $('#btnToggleNotif');
+
     ['themePopover', 'notifPopover'].forEach((id) => {
       $(`#${id}`)?.classList.add('hidden');
     });
     $('#btnToggleThemePop')?.setAttribute('aria-expanded', 'false');
     $('#btnToggleNotif')?.setAttribute('aria-expanded', 'false');
+
+    if (restoreFocus && triggerToFocus) {
+      triggerToFocus.focus();
+    }
+    return Boolean(triggerToFocus);
   };
 
   const goPage = (route, opts = {}) => {
@@ -562,7 +605,7 @@
     if (!sections.length) return;
 
     currentRoute = route;
-    closeAllPopovers();
+    closeAllPopovers(false);
     document.body.classList.remove('print-a4-only');
 
     sections.forEach((sec) => {
@@ -584,7 +627,7 @@
 
     const crumb = $('#crumbCurrent');
     if (crumb) crumb.textContent = PAGE_TITLES[route];
-    document.title = `${PAGE_TITLES[route]} — PBT Keycap Matrix v0.1.1`;
+    document.title = `${PAGE_TITLES[route]} — PBT Keycap Matrix v0.1.2`;
 
     /* Sinkronkan visibilitas bulk bar F4 */
     if (route !== 'workspace') {
@@ -634,7 +677,7 @@
     '6m': {
       labels: ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
       values: [74, 81, 85, 89, 92, 95],
-      ringPct: '95%',
+      ringPct: '92%',
       okPct: 75, warnPct: 17, errPct: 8,
       segs: { ok: 9, warn: 2, err: 1 }
     }
@@ -723,9 +766,14 @@
   };
 
   /* =========================================================================
-     6. VERIFIKASI DOKUMEN (F2) — DROPZONE, SHA-256, FOTO & LIVE SYNC
+     6. VERIFIKASI DOKUMEN (F2) — DROPZONE, SHA-256, FOTO, RESET & CHECKLIST
      ========================================================================= */
-  const docState = { page: 1, total: 3, rot: 0, zoom: 100, imgUrl: null };
+  const DOC_DEFAULTS = {
+    no: 'ARS/2026/0142',
+    title: 'Ringkasan Rekapitulasi Layanan Triwulan IV (Contoh)',
+    unit: 'Unit B — Keuangan'
+  };
+  const docState = { page: 1, total: 3, rot: 0, zoom: 100, imgUrl: null, hasUpload: false };
 
   const clearDocImagePreview = () => {
     if (docState.imgUrl) {
@@ -739,6 +787,35 @@
     }
   };
 
+  const syncDocChecklist = () => {
+    const noNum = Boolean($('#chkDocNoNum')?.checked);
+    const hasNo = noNum || Boolean($('#docNo')?.value.trim());
+    const hasTitle = Boolean($('#docTitle')?.value.trim());
+    const isSecret = Boolean($('#chkDocSecret')?.checked);
+    const unitShort = ($('#docUnit')?.value || DOC_DEFAULTS.unit).split('—')[0].trim();
+
+    const elMeta = $('#docChkMeta');
+    if (elMeta) {
+      const ok = hasNo && hasTitle;
+      elMeta.textContent = ok ? 'LENGKAP' : 'BELUM LENGKAP';
+      elMeta.className = `key-badge ${ok ? 'key-badge--ok' : 'key-badge--warn'}`;
+    }
+    const elHash = $('#docChkHash');
+    if (elHash) {
+      elHash.textContent = docState.hasUpload ? 'SHA-256 BARU' : 'TERVERIFIKASI';
+      elHash.className = 'key-badge key-badge--ok';
+    }
+    const elSecret = $('#docChkSecret');
+    if (elSecret) {
+      elSecret.textContent = isSecret ? 'RAHASIA' : 'UMUM';
+      elSecret.className = `key-badge ${isSecret ? 'key-badge--err' : 'key-badge--info'}`;
+    }
+    const elUnit = $('#docChkUnit');
+    if (elUnit) {
+      elUnit.textContent = unitShort;
+    }
+  };
+
   const syncDocPreview = () => {
     const inner = $('#docSheetInner');
     if ($('#docPageLabel')) $('#docPageLabel').textContent = `Hal ${docState.page}/${docState.total}`;
@@ -747,10 +824,10 @@
     if ($('#docSheetNo')) {
       $('#docSheetNo').textContent = $('#chkDocNoNum')?.checked
         ? 'TANPA NOMOR'
-        : ($('#docNo')?.value.trim() || 'ARS/2026/0142');
+        : ($('#docNo')?.value.trim() || DOC_DEFAULTS.no);
     }
     if ($('#docSheetTitle')) {
-      $('#docSheetTitle').textContent = $('#docTitle')?.value.trim() || 'Ringkasan Rekapitulasi Layanan Triwulan IV (Contoh)';
+      $('#docSheetTitle').textContent = $('#docTitle')?.value.trim() || DOC_DEFAULTS.title;
     }
     if ($('#docSheetUnit') && $('#docUnit')) {
       $('#docSheetUnit').textContent = $('#docUnit').value;
@@ -758,6 +835,31 @@
     if (inner) {
       inner.style.transform = `scale(${docState.zoom / 100}) rotate(${docState.rot}deg)`;
     }
+    syncDocChecklist();
+  };
+
+  const resetDocVerifyForm = () => {
+    const noInp = $('#docNo');
+    const titleInp = $('#docTitle');
+    const unitSel = $('#docUnit');
+    const chkSecret = $('#chkDocSecret');
+    const chkNoNum = $('#chkDocNoNum');
+
+    if (chkNoNum) chkNoNum.checked = false;
+    if (chkSecret) chkSecret.checked = false;
+    $('#docWatermark')?.classList.add('hidden');
+    if (noInp) {
+      noInp.disabled = false;
+      noInp.value = DOC_DEFAULTS.no;
+      delete noInp.dataset.prevVal;
+    }
+    if (titleInp) titleInp.value = DOC_DEFAULTS.title;
+    if (unitSel) unitSel.value = DOC_DEFAULTS.unit;
+
+    setFieldError(noInp, $('#errDocNo'), '');
+    setFieldError(titleInp, $('#errDocTitle'), '');
+    syncDocPreview();
+    showToast('FORMULIR DIRESET', 'Metadata verifikasi dikembalikan ke nilai bawaan.');
   };
 
   const handleDocFile = async (file) => {
@@ -775,6 +877,7 @@
 
     const kb = Math.max(1, Math.round(file.size / 1024));
     if ($('#docFileMeta')) $('#docFileMeta').textContent = `${file.name} (${kb} KB)`;
+    docState.hasUpload = true;
 
     if (isImg) {
       clearDocImagePreview();
@@ -813,11 +916,12 @@
       attList.prepend(row);
     }
 
+    syncDocChecklist();
     showToast('BERKAS DIMUAT', `${file.name} (${kb} KB) terverifikasi SHA-256.`);
   };
 
   /* =========================================================================
-     7. KALENDER MATRIKS BULAN PENUH, RANGE PICKER & AGENDA (F3)
+     7. KALENDER MATRIKS BULAN PENUH, RANGE PICKER & AGENDA 7 HARI (F3)
      ========================================================================= */
   const calState = {
     todayIso: '2026-12-12',
@@ -859,8 +963,23 @@
     const agendaHost = $('#calAgendaList');
     if (!grid) return;
 
+    const endAgendaIso = DateUtil.addDays(calState.selectedIso, 6);
+    const isAgenda = calState.viewMode === 'agenda';
+
     const lbl = $('#calMonthLabel');
-    if (lbl) lbl.textContent = DateUtil.monthLabel(calState.year, calState.month).toUpperCase();
+    if (lbl) {
+      lbl.textContent = isAgenda
+        ? DateUtil.rangeShort(calState.selectedIso, endAgendaIso).toUpperCase()
+        : DateUtil.monthLabel(calState.year, calState.month).toUpperCase();
+    }
+
+    const btnPrev = $('#btnCalPrev');
+    const btnNext = $('#btnCalNext');
+    const btnRange = $('#btnCalRangeMode');
+    if (btnPrev) btnPrev.setAttribute('aria-label', isAgenda ? '7 hari sebelumnya' : 'Bulan sebelumnya');
+    if (btnNext) btnNext.setAttribute('aria-label', isAgenda ? '7 hari berikutnya' : 'Bulan berikutnya');
+    if (btnRange) btnRange.disabled = isAgenda;
+
     const navCount = $('#navCalCount');
     if (navCount) navCount.textContent = `[${calState.events.length}]`;
 
@@ -883,7 +1002,7 @@
       const dayEvs = filtered.filter((ev) => ev.date === iso);
 
       if (!inMonth) {
-        cellsHtml += `<div class="keycap cal-key cal-key--muted" aria-hidden="true">${dayNum}</div>`;
+        cellsHtml += `<div class="keycap keycap--static cal-key cal-key--muted" aria-hidden="true">${dayNum}</div>`;
         continue;
       }
 
@@ -916,7 +1035,7 @@
     }
     grid.innerHTML = cellsHtml;
 
-    /* Tampilkan detail hari terpilih atau rentang */
+    /* Detail hari terpilih (lengkap dengan hapus agenda langsung di Month View) atau Mode Rentang */
     const detailEl = $('#calSelectedDetail');
     if (detailEl) {
       if (calState.rangeMode) {
@@ -930,22 +1049,43 @@
         }
       } else {
         const dayEvs = filtered.filter((ev) => ev.date === calState.selectedIso);
-        const summary = dayEvs.length
-          ? dayEvs.map((ev) => `${ev.time} ${ev.title}`).join(' • ')
-          : 'Tidak ada agenda pada tanggal ini.';
-        detailEl.innerHTML = `<strong>${escapeHtml(DateUtil.label(calState.selectedIso, true))}:</strong> ${escapeHtml(summary)}`;
+        const headHtml = `
+          <div class="cal-detail-head">
+            <strong>${escapeHtml(DateUtil.label(calState.selectedIso, true))}</strong>
+            <span class="key-badge ${dayEvs.length ? 'key-badge--info' : ''}">${dayEvs.length} AGENDA</span>
+          </div>`;
+
+        if (!dayEvs.length) {
+          detailEl.innerHTML = `${headHtml}<div class="text-xs text-muted">Tidak ada agenda pada tanggal ini. Klik <strong>+ Agenda</strong> untuk menambahkan jadwal.</div>`;
+        } else {
+          const itemsHtml = dayEvs.map((ev) => {
+            const cm = CAL_CAT_META[ev.cat] || CAL_CAT_META.rapat;
+            return `
+              <div class="cal-detail-item">
+                <div class="cal-detail-info">
+                  <strong><span class="mono">${escapeHtml(ev.time)}</span> — ${escapeHtml(ev.title)}</strong>
+                  <span>${escapeHtml(ev.meta)}</span>
+                </div>
+                <div class="keycap-group">
+                  <span class="key-badge ${cm.badge}">${cm.label}</span>
+                  <button type="button" class="keycap keycap--xs keycap--danger" data-cal-del="${escapeHtml(ev.id)}" data-cal-ctx="month" aria-label="Hapus agenda ${escapeHtml(ev.title)}">&times;</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+          detailEl.innerHTML = `${headHtml}<div class="cal-detail-list">${itemsHtml}</div>`;
+        }
       }
     }
 
     /* Render Agenda 7 Hari dari tanggal terpilih */
     if (agendaHost) {
-      const endIso = DateUtil.addDays(calState.selectedIso, 6);
-      const list = filtered.filter((ev) => ev.date >= calState.selectedIso && ev.date <= endIso);
+      const list = filtered.filter((ev) => ev.date >= calState.selectedIso && ev.date <= endAgendaIso);
       if (!list.length) {
         agendaHost.innerHTML = `
           <div class="empty-box">
-            <h3>Tidak ada agenda 7 hari ke depan</h3>
-            <p>Ubah kategori filter atau tambahkan agenda baru untuk tanggal terpilih.</p>
+            <h3>Tidak ada agenda pada rentang ${escapeHtml(DateUtil.rangeShort(calState.selectedIso, endAgendaIso))}</h3>
+            <p>Gunakan tombol Prev / Next untuk berpindah pekan, ubah kategori filter, atau tambahkan agenda baru.</p>
           </div>`;
       } else {
         agendaHost.innerHTML = list.map((ev) => {
@@ -960,7 +1100,7 @@
                 </div>
                 <div class="keycap-group">
                   <span class="key-badge ${cm.badge}">${cm.label}</span>
-                  <button type="button" class="keycap keycap--xs keycap--danger" data-cal-del="${escapeHtml(ev.id)}" aria-label="Hapus agenda ${escapeHtml(ev.title)}">&times;</button>
+                  <button type="button" class="keycap keycap--xs keycap--danger" data-cal-del="${escapeHtml(ev.id)}" data-cal-ctx="agenda" aria-label="Hapus agenda ${escapeHtml(ev.title)}">&times;</button>
                 </div>
               </div>
             </div>
@@ -1126,7 +1266,7 @@
     }
   };
 
-  /* Stepper 3 Langkah dengan Validasi & Ringkasan Dinamis */
+  /* Stepper 3 Langkah dengan Validasi, Ringkasan Dinamis & Fokus Keyboard */
   let currentStep = 1;
   const updateStepperSummary = () => {
     const sum = $('#stepSummary');
@@ -1142,7 +1282,7 @@
     `;
   };
 
-  const setStepperStep = (step) => {
+  const setStepperStep = (step, moveFocus = true) => {
     if (step > 1) {
       const namaInp = $('#stepNama');
       const errEl = $('#errStepNama');
@@ -1165,7 +1305,16 @@
       if (n === currentStep) btn.setAttribute('aria-current', 'step');
       else btn.removeAttribute('aria-current');
     });
+
     if (currentStep === 3) updateStepperSummary();
+
+    if (moveFocus) {
+      const targetFocus = currentStep === 1
+        ? $('#stepNama')
+        : (currentStep === 2 ? $('#stepUnit') : $('#btnStepperSubmit'));
+      targetFocus?.focus({ preventScroll: true });
+      announce(`Langkah ${currentStep} dari 3 aktif.`);
+    }
     return true;
   };
 
@@ -1196,10 +1345,21 @@
   /* =========================================================================
      10. MANAJER DIALOG <dialog> NATIVE (DRAG-SAFE, SCROLL LOCK & TOP-LAYER)
      ========================================================================= */
-  const openDialog = (id) => {
+  let defaultDrawerTitle = 'DETAIL PANEL GESER (DRAWER)';
+  let defaultDrawerHtml = '';
+  let syncTimer = 0;
+
+  const resetDrawerToDefault = () => {
+    const titleEl = $('#dlgDrawerTitle');
+    const bodyEl = $('#drawerBody');
+    if (titleEl) titleEl.textContent = defaultDrawerTitle;
+    if (bodyEl && defaultDrawerHtml) bodyEl.innerHTML = defaultDrawerHtml;
+  };
+
+  const openDialog = (id, returnFocusEl = null) => {
     const dlg = $(`#${id}`);
     if (!dlg) return;
-    dlg._prevFocus = document.activeElement;
+    dlg._prevFocus = returnFocusEl || document.activeElement;
     if (typeof dlg.showModal === 'function') {
       if (!dlg.open) dlg.showModal();
     } else {
@@ -1225,9 +1385,10 @@
     }
   };
 
-  const closeDialog = (id) => {
+  const closeDialog = (id, skipRestoreFocus = false) => {
     const dlg = $(`#${id}`);
     if (!dlg) return;
+    dlg._skipRestoreFocus = skipRestoreFocus;
     if (typeof dlg.close === 'function' && dlg.open) {
       dlg.close();
     } else if (dlg.hasAttribute('open')) {
@@ -1236,27 +1397,41 @@
     }
   };
 
-  /* Command Palette Keyboard Navigation & Reset */
+  /* Command Palette Keyboard Navigation, scrollIntoView & Reset */
   let cmdIndex = 0;
   const getVisibleCmdItems = () => $$('#cmdList [data-cmd-item]:not(.hidden)');
 
-  const syncCmdHighlight = () => {
+  const syncCmdHighlight = (shouldScroll = false) => {
     const items = getVisibleCmdItems();
+    const inp = $('#cmdInput');
     if (!items.length) {
       $('#cmdEmpty')?.classList.remove('hidden');
+      inp?.removeAttribute('aria-activedescendant');
       return;
     }
     $('#cmdEmpty')?.classList.add('hidden');
     cmdIndex = ((cmdIndex % items.length) + items.length) % items.length;
-    items.forEach((btn, i) => btn.classList.toggle('is-selected', i === cmdIndex));
+    items.forEach((btn, i) => {
+      const on = i === cmdIndex;
+      btn.classList.toggle('is-selected', on);
+      if (on && btn.id && inp) inp.setAttribute('aria-activedescendant', btn.id);
+    });
+    if (shouldScroll) {
+      items[cmdIndex]?.scrollIntoView({ block: 'nearest' });
+    }
   };
 
   const resetCommandPalette = () => {
     const inp = $('#cmdInput');
     if (inp) inp.value = '';
-    $$('#cmdList [data-cmd-item]').forEach((b) => b.classList.remove('hidden'));
+    $$('#cmdList [data-cmd-item]').forEach((b, idx) => {
+      if (!b.id) b.id = `cmdItem_${idx}`;
+      b.classList.remove('hidden');
+    });
     cmdIndex = 0;
-    syncCmdHighlight();
+    syncCmdHighlight(false);
+    const list = $('#cmdList');
+    if (list) list.scrollTop = 0;
   };
 
   /* Disarm helper untuk tombol Konfirmasi 2-Klik */
@@ -1288,9 +1463,28 @@
      INISIALISASI DOM READY
      ========================================================================= */
   document.addEventListener('DOMContentLoaded', () => {
-    applyTheme(safeStorage.get('pbt_keycap_theme', 'riso'), false);
-    applyDensity(safeStorage.get('pbt_keycap_density', 'comfortable'), false);
-    applyLayout(safeStorage.get('pbt_keycap_layout', 'framed'), false);
+    /* Simpan konten bawaan Drawer K6 agar terisolasi dari detail baris F4 */
+    if ($('#dlgDrawerTitle')) defaultDrawerTitle = $('#dlgDrawerTitle').textContent.trim();
+    if ($('#drawerBody')) defaultDrawerHtml = $('#drawerBody').innerHTML;
+
+    applyTheme(safeStorage.get('pbt_keycap_theme', 'riso'), false, false);
+    applyDensity(safeStorage.get('pbt_keycap_density', 'comfortable'), false, false);
+    applyLayout(safeStorage.get('pbt_keycap_layout', 'framed'), false, false);
+
+    /* Sinkronkan tinggi topbar dinamis untuk sticky sidebar fullscreen */
+    syncTopbarHeight();
+    const topbarEl = $('.topbar');
+    if (topbarEl && typeof ResizeObserver === 'function') {
+      new ResizeObserver(syncTopbarHeight).observe(topbarEl);
+    }
+    window.addEventListener('resize', syncTopbarHeight, { passive: true });
+
+    /* Sinkronkan preferensi tema/kerapatan/layout antar-tab */
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'pbt_keycap_theme' && e.newValue) applyTheme(e.newValue, false, false);
+      if (e.key === 'pbt_keycap_density' && e.newValue) applyDensity(e.newValue, false, false);
+      if (e.key === 'pbt_keycap_layout' && e.newValue) applyLayout(e.newValue, false, false);
+    });
 
     const initHash = window.location.hash.replace(/^#/, '');
     if (PAGE_TITLES[initHash]) {
@@ -1334,11 +1528,27 @@
         if (dlg.getAttribute('data-non-dismissible') === 'true') e.preventDefault();
       });
       dlg.addEventListener('close', () => {
+        if (dlg.id === 'dlgSync') {
+          clearTimeout(syncTimer);
+          syncTimer = 0;
+        }
         if (!document.querySelector('dialog.key-dialog[open]')) {
           document.documentElement.classList.remove('dialog-lock');
         }
-        try { dlg._prevFocus?.focus?.(); } catch (_) {}
+        const skip = dlg._skipRestoreFocus;
+        dlg._skipRestoreFocus = false;
+        if (!skip) {
+          try { dlg._prevFocus?.focus?.(); } catch (_) {}
+        }
       });
+    });
+
+    /* Pelat Tema Siklik Sidebar (Opsi A) */
+    $('#btnSideThemeCycle')?.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'riso';
+      const idx = THEME_ORDER.indexOf(cur);
+      const next = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+      applyTheme(next, true, true);
     });
 
     /* Delegasi Klik Global */
@@ -1369,28 +1579,28 @@
 
       const themeBtn = e.target.closest('[data-set-theme]');
       if (themeBtn) {
-        applyTheme(themeBtn.getAttribute('data-set-theme'), true);
+        applyTheme(themeBtn.getAttribute('data-set-theme'), true, true);
         if ($('#dlgCommand')?.open) closeDialog('dlgCommand');
         return;
       }
 
       const densBtn = e.target.closest('[data-set-density]');
       if (densBtn) {
-        applyDensity(densBtn.getAttribute('data-set-density'), true);
+        applyDensity(densBtn.getAttribute('data-set-density'), true, true);
         if ($('#dlgCommand')?.open) closeDialog('dlgCommand');
         return;
       }
 
       const layoutBtn = e.target.closest('[data-set-layout]');
       if (layoutBtn) {
-        applyLayout(layoutBtn.getAttribute('data-set-layout'), true);
+        applyLayout(layoutBtn.getAttribute('data-set-layout'), true, true);
         if ($('#dlgCommand')?.open) closeDialog('dlgCommand');
         return;
       }
 
       if (e.target.closest('#btnQuickLayout')) {
         const cur = document.documentElement.getAttribute('data-layout');
-        applyLayout(cur === 'fullscreen' ? 'framed' : 'fullscreen', true);
+        applyLayout(cur === 'fullscreen' ? 'framed' : 'fullscreen', true, true);
         return;
       }
 
@@ -1421,8 +1631,17 @@
       const openDlgBtn = e.target.closest('[data-open-dialog]');
       if (openDlgBtn) {
         const id = openDlgBtn.getAttribute('data-open-dialog');
-        if ($('#dlgMobileMore')?.open && id !== 'dlgMobileMore') closeDialog('dlgMobileMore');
-        openDialog(id);
+        closeAllPopovers(false);
+        const parentDlg = openDlgBtn.closest('dialog.key-dialog[open]');
+        let returnFocus = openDlgBtn;
+        if (parentDlg && parentDlg.id !== id) {
+          returnFocus = parentDlg._prevFocus || null;
+          closeDialog(parentDlg.id, true);
+        }
+        if (id === 'dlgDrawer') {
+          resetDrawerToDefault();
+        }
+        openDialog(id, returnFocus);
         return;
       }
 
@@ -1521,7 +1740,7 @@
         return;
       }
 
-      /* Kalender F3: Filter, View, Range Mode, Pilih Tanggal & Hapus Agenda */
+      /* Kalender F3: Filter, View, Pilih Tanggal & Hapus Agenda (Bulan & Agenda) */
       const calCat = e.target.closest('[data-cal-cat]');
       if (calCat) {
         calState.filterCat = calCat.getAttribute('data-cal-cat');
@@ -1572,11 +1791,25 @@
       const calDel = e.target.closest('[data-cal-del]');
       if (calDel) {
         const id = calDel.getAttribute('data-cal-del');
+        const ctx = calDel.getAttribute('data-cal-ctx') || 'agenda';
         const idx = calState.events.findIndex((ev) => ev.id === id);
         if (idx >= 0) {
           const removed = calState.events[idx];
           calState.events.splice(idx, 1);
           renderCalendar();
+          announce(`Agenda ${removed.title} dihapus.`);
+
+          /* Pulihkan fokus keyboard agar tidak jatuh ke <body> */
+          const container = ctx === 'month' ? $('#calSelectedDetail') : $('#calAgendaList');
+          const nextDel = container?.querySelector('[data-cal-del]');
+          if (nextDel) {
+            nextDel.focus();
+          } else if (ctx === 'month') {
+            $(`#calGrid [data-cal-iso="${calState.selectedIso}"]`)?.focus();
+          } else {
+            $('#btnCalToday')?.focus();
+          }
+
           showToast('AGENDA DIHAPUS', `"${removed.title}" dihapus.`, {
             undoLabel: 'Urungkan',
             onUndo: () => {
@@ -1603,13 +1836,15 @@
         return;
       }
 
-      /* F4: Buka Drawer Detail Baris */
+      /* F4: Buka Drawer Detail Baris (judul & isi khusus baris, terisolasi dari K6) */
       const drawerBtn = e.target.closest('[data-open-drawer-code]');
       if (drawerBtn) {
         const code = drawerBtn.getAttribute('data-open-drawer-code');
         const rec = wsState.records.find((r) => r.code === code);
+        const titleEl = $('#dlgDrawerTitle');
         const body = $('#drawerBody');
         if (rec && body) {
+          if (titleEl) titleEl.textContent = `DETAIL ANGGOTA — ${rec.code}`;
           const initials = rec.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
           const bCls = STATUS_BADGE[rec.status] || 'key-badge--ok';
           body.innerHTML = `
@@ -1629,22 +1864,22 @@
               <div><strong>Inspeksi Panel Samping:</strong> Data anggota ini disinkronkan antara tabel desktop, kartu seluler, dan aksi massal.</div>
             </div>`;
         }
-        openDialog('dlgDrawer');
+        openDialog('dlgDrawer', drawerBtn);
         return;
       }
 
       /* F4: Stepper Navigasi */
       const stepInd = e.target.closest('[data-step-ind]');
       if (stepInd) {
-        setStepperStep(Number(stepInd.getAttribute('data-step-ind')));
+        setStepperStep(Number(stepInd.getAttribute('data-step-ind')), true);
         return;
       }
-      if (e.target.closest('[data-step-next]')) { setStepperStep(currentStep + 1); return; }
-      if (e.target.closest('[data-step-prev]')) { setStepperStep(currentStep - 1); return; }
+      if (e.target.closest('[data-step-next]')) { setStepperStep(currentStep + 1, true); return; }
+      if (e.target.closest('[data-step-prev]')) { setStepperStep(currentStep - 1, true); return; }
 
       /* Tutup popover jika klik di luar .pop-wrap */
       if (!e.target.closest('.pop-wrap')) {
-        closeAllPopovers();
+        closeAllPopovers(false);
       }
     });
 
@@ -1660,7 +1895,7 @@
       const pop = $('#themePopover');
       if (!pop) return;
       const willShow = pop.classList.contains('hidden');
-      closeAllPopovers();
+      closeAllPopovers(false);
       pop.classList.toggle('hidden', !willShow);
       e.currentTarget.setAttribute('aria-expanded', String(willShow));
     });
@@ -1670,7 +1905,7 @@
       const pop = $('#notifPopover');
       if (!pop) return;
       const willShow = pop.classList.contains('hidden');
-      closeAllPopovers();
+      closeAllPopovers(false);
       pop.classList.toggle('hidden', !willShow);
       e.currentTarget.setAttribute('aria-expanded', String(willShow));
     });
@@ -1681,7 +1916,7 @@
       showToast('NOTIFIKASI', 'Semua pemberitahuan ditandai sudah dibaca.');
     });
 
-    /* F2: Kontrol Dokumen, Dropzone & Validasi Form */
+    /* F2: Kontrol Dokumen, Dropzone, Reset Form & Validasi Form */
     $('#btnDocPrev')?.addEventListener('click', () => {
       docState.page = docState.page > 1 ? docState.page - 1 : docState.total;
       syncDocPreview();
@@ -1712,6 +1947,7 @@
       docState.zoom = 100;
       syncDocPreview();
     });
+    $('#btnDocResetForm')?.addEventListener('click', resetDocVerifyForm);
 
     const docDz = $('#docDropzone');
     const docInp = $('#docFileInput');
@@ -1747,6 +1983,7 @@
 
     $('#chkDocSecret')?.addEventListener('change', (e) => {
       $('#docWatermark')?.classList.toggle('hidden', !e.target.checked);
+      syncDocChecklist();
     });
     $('#chkDocNoNum')?.addEventListener('change', (e) => {
       const inp = $('#docNo');
@@ -1757,14 +1994,18 @@
         inp.value = '(Tanpa Nomor)';
         setFieldError(inp, $('#errDocNo'), '');
       } else {
-        inp.value = inp.dataset.prevVal || 'ARS/2026/0142';
+        inp.value = inp.dataset.prevVal || DOC_DEFAULTS.no;
       }
       syncDocPreview();
     });
     $('#btnDocSample')?.addEventListener('click', () => {
       clearDocImagePreview();
       if ($('#chkDocNoNum')) $('#chkDocNoNum').checked = false;
-      if ($('#docNo')) { $('#docNo').disabled = false; $('#docNo').value = 'ARS/2026/0289'; }
+      if ($('#docNo')) {
+        $('#docNo').disabled = false;
+        $('#docNo').value = 'ARS/2026/0289';
+        delete $('#docNo').dataset.prevVal;
+      }
       if ($('#docTitle')) $('#docTitle').value = 'Berita Acara Evaluasi Layanan Triwulan IV (Contoh)';
       if ($('#docUnit')) $('#docUnit').value = 'Unit C — Teknologi Informasi';
       setFieldError($('#docNo'), $('#errDocNo'), '');
@@ -1792,15 +2033,35 @@
       showToast('TERVERIFIKASI', `Berkas ${noNum ? 'tanpa nomor' : noInp.value.trim()} berhasil disetujui & diarsipkan.`);
     });
 
-    /* F3: Navigasi Bulan, Mode Rentang, Keyboard Grid & Tambah Agenda */
+    /* F3: Navigasi Bulan / 7 Hari Agenda, Mode Rentang, Keyboard Grid & Tambah Agenda */
     $('#btnCalPrev')?.addEventListener('click', () => {
-      calState.month--;
-      if (calState.month < 1) { calState.month = 12; calState.year--; }
+      if (calState.viewMode === 'agenda') {
+        const shifted = DateUtil.addDays(calState.selectedIso, -7);
+        const p = DateUtil.parse(shifted);
+        if (p) {
+          calState.selectedIso = shifted;
+          calState.year = p.y;
+          calState.month = p.m;
+        }
+      } else {
+        calState.month--;
+        if (calState.month < 1) { calState.month = 12; calState.year--; }
+      }
       renderCalendar();
     });
     $('#btnCalNext')?.addEventListener('click', () => {
-      calState.month++;
-      if (calState.month > 12) { calState.month = 1; calState.year++; }
+      if (calState.viewMode === 'agenda') {
+        const shifted = DateUtil.addDays(calState.selectedIso, 7);
+        const p = DateUtil.parse(shifted);
+        if (p) {
+          calState.selectedIso = shifted;
+          calState.year = p.y;
+          calState.month = p.m;
+        }
+      } else {
+        calState.month++;
+        if (calState.month > 12) { calState.month = 1; calState.year++; }
+      }
       renderCalendar();
     });
     $('#btnCalToday')?.addEventListener('click', () => {
@@ -1808,9 +2069,10 @@
       calState.year = p.y;
       calState.month = p.m;
       calState.selectedIso = calState.todayIso;
-      renderCalendar(calState.todayIso);
+      renderCalendar(calState.viewMode === 'month' ? calState.todayIso : null);
     });
     $('#btnCalRangeMode')?.addEventListener('click', (e) => {
+      if (calState.viewMode === 'agenda') return;
       calState.rangeMode = !calState.rangeMode;
       calState.rangeAnchor = null;
       calState.range = null;
@@ -1989,12 +2251,12 @@
       e.preventDefault();
       /* Cegah Enter di Langkah 1/2 langsung submit sebelum konfirmasi */
       if (currentStep < 3) {
-        setStepperStep(currentStep + 1);
+        setStepperStep(currentStep + 1, true);
         return;
       }
       const nama = ($('#stepNama')?.value || '').trim();
       if (!nama) {
-        setStepperStep(1);
+        setStepperStep(1, true);
         return;
       }
       const unitSel = $('#stepUnit');
@@ -2006,7 +2268,7 @@
       wsState.records.unshift({ code, name: nama, unit, unitLabel, role, status: 'AKTIF' });
       renderWorkspaceTable();
       e.target.reset();
-      setStepperStep(1);
+      setStepperStep(1, true);
       showToast('USULAN TERSIMPAN', `${nama} (${code}) ditambahkan ke tabel & kartu seluler.`);
     });
 
@@ -2097,9 +2359,12 @@
       });
     });
 
-    $('#btnOpenSync')?.addEventListener('click', () => {
-      openDialog('dlgSync');
-      setTimeout(() => {
+    $('#btnOpenSync')?.addEventListener('click', (e) => {
+      if ($('#dlgSync')?.open) return;
+      clearTimeout(syncTimer);
+      openDialog('dlgSync', e.currentTarget);
+      syncTimer = setTimeout(() => {
+        syncTimer = 0;
         closeDialog('dlgSync');
         showToast('SINKRONISASI SELESAI', 'Seluruh data contoh telah diselaraskan.');
       }, 1300);
@@ -2145,14 +2410,14 @@
       showToast('CSV DIUNDUH', 'Berkas CSV (UTF-8 BOM) berhasil diunduh.');
     });
 
-    /* Command Palette: Filter & Keyboard Navigasi */
+    /* Command Palette: Filter & Keyboard Navigasi + scrollIntoView */
     $('#cmdInput')?.addEventListener('input', (e) => {
       const q = e.target.value.trim().toLowerCase();
       $$('#cmdList [data-cmd-item]').forEach((btn) => {
         btn.classList.toggle('hidden', Boolean(q && !btn.textContent.toLowerCase().includes(q)));
       });
       cmdIndex = 0;
-      syncCmdHighlight();
+      syncCmdHighlight(false);
     });
 
     $('#cmdInput')?.addEventListener('keydown', (e) => {
@@ -2161,22 +2426,23 @@
       if (e.key === 'ArrowDown') {
         e.preventDefault();
         cmdIndex++;
-        syncCmdHighlight();
+        syncCmdHighlight(true);
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         cmdIndex--;
-        syncCmdHighlight();
+        syncCmdHighlight(true);
       } else if (e.key === 'Enter') {
         e.preventDefault();
         items[cmdIndex]?.click();
       }
     });
 
-    /* Simulasi Form Dialog (Login / Asisten) */
+    /* Simulasi Form Dialog (Login / Asisten) + Reset Input Pasca-Submit */
     $$('[data-demo-form]').forEach((form) => {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         const msg = form.getAttribute('data-demo-form') || 'Data contoh berhasil disimpan.';
+        form.reset();
         const parentDlg = form.closest('dialog');
         if (parentDlg) closeDialog(parentDlg.id);
         showToast('BERHASIL', msg);
@@ -2200,7 +2466,7 @@
       }
 
       if (e.key === 'Escape') {
-        closeAllPopovers();
+        closeAllPopovers(true);
         const armed = $('[data-armed="1"]');
         if (armed) disarmTwoClick(armed);
         return;

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" id="metaThemeColor" content="#a83f25">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23373735'/%3E%3Crect x='10' y='10' width='44' height='38' rx='8' fill='%23a83f25'/%3E%3Ctext x='32' y='36' text-anchor='middle' font-family='monospace' font-weight='800' font-size='22' fill='%23ffffff'%3ER.%3C/text%3E%3C/svg%3E">
-  <title>Katalog Komponen Siap Salin — PBT Keycap Matrix v0.1.1</title>
+  <title>Katalog Komponen Siap Salin — PBT Keycap Matrix v0.1.2</title>
   <script>
     (function () {
       try {
@@ -40,29 +40,29 @@
         <div class="key-well brand-well">
           <a href="index.html" class="keycap brand-cap">
             <span class="brand-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="2" width="3" height="3" rx="0.6"/><rect x="6" y="2" width="3" height="3" rx="0.6"/><rect x="11" y="2" width="4" height="3" rx="0.6"/><rect x="1" y="7" width="4" height="3" rx="0.6"/><rect x="6" y="7" width="4" height="3" rx="0.6"/><rect x="11" y="7" width="4" height="3" rx="0.6"/><rect x="3" y="12" width="10" height="2.5" rx="0.6"/></svg>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="2" width="3" height="3" rx="0.6"/><rect x="6" y="2" width="3" height="3" rx="0.6"/><rect x="11" y="2" width="4" height="3" rx="0.6"/><rect x="1" y="7" width="4" height="3" rx="0.6"/><rect x="6" y="7" width="4" height="3" rx="0.6"/><rect x="11" y="7" width="4" height="3" rx="0.6"/><rect x="3" y="12" width="10" height="2.5" rx="0.6"/></svg>
             </span>
-            <span>
+            <span class="brand-text">
               <strong class="brand-name">KATALOG KOMPONEN</strong>
-              <small class="brand-ver">// 15 CUPLIKAN SIAP SALIN v0.1.1</small>
+              <small class="brand-ver">// 15 CUPLIKAN SIAP SALIN v0.1.2</small>
             </span>
           </a>
-          <a href="index.html" class="keycap keycap--esc">KEMBALI</a>
+          <a href="index.html" class="keycap keycap--esc topbar-esc-cap">KEMBALI</a>
         </div>
       </div>
 
       <div class="topbar-right">
-        <div class="keycap-group" role="group" aria-label="Pilih tema">
+        <div class="key-well katalog-controls-well" role="group" aria-label="Pilih tema warna">
           <button type="button" class="keycap keycap--xs keycap--active" data-set-theme="riso" aria-pressed="true">Riso</button>
           <button type="button" class="keycap keycap--xs" data-set-theme="dolch" aria-pressed="false">Dolch</button>
           <button type="button" class="keycap keycap--xs" data-set-theme="matcha" aria-pressed="false">Matcha</button>
           <button type="button" class="keycap keycap--xs" data-set-theme="industrial" aria-pressed="false">Industrial</button>
         </div>
-        <div class="keycap-group" role="group" aria-label="Pilih layout">
+        <div class="key-well katalog-controls-well" role="group" aria-label="Pilih mode layout">
           <button type="button" class="keycap keycap--xs keycap--active" data-set-layout="framed" aria-pressed="true">Sasis</button>
           <button type="button" class="keycap keycap--xs" data-set-layout="fullscreen" aria-pressed="false">Layar Penuh</button>
         </div>
-        <div class="keycap-group" role="group" aria-label="Pilih kerapatan">
+        <div class="key-well katalog-controls-well" role="group" aria-label="Pilih kerapatan">
           <button type="button" class="keycap keycap--xs keycap--active" data-set-density="comfortable" aria-pressed="true">Nyaman</button>
           <button type="button" class="keycap keycap--xs" data-set-density="compact" aria-pressed="false">Ringkas</button>
         </div>
@@ -72,7 +72,7 @@
     <main id="katalogMain" class="workspace-main" tabindex="-1">
       <div class="key-well">
         <div class="panel-cap hero-cap">
-          <h1 class="hero-title">Katalog Komponen PBT Keycap Matrix v0.1.1</h1>
+          <h1 class="hero-title">Katalog Komponen PBT Keycap Matrix v0.1.2</h1>
           <p class="hero-sub">15 pola komponen HTML + CSS murni (tanpa framework, WCAG 2.2 AA). Klik <strong>Salin HTML</strong> pada kartu mana pun untuk ditempel ke proyek web atau Google Apps Script.</p>
         </div>
       </div>
@@ -97,6 +97,7 @@
   &lt;button type="button" class="keycap keycap--esc"&gt;ESC&lt;/button&gt;
   &lt;button type="button" class="keycap keycap--ok"&gt;Sukses&lt;/button&gt;
   &lt;button type="button" class="keycap keycap--danger"&gt;Bahaya&lt;/button&gt;
+  &lt;button type="button" class="keycap keycap--ghost"&gt;Ghost&lt;/button&gt;
 &lt;/div&gt;</code></pre>
           </article>
         </div>
@@ -233,12 +234,12 @@
               </div>
             </div>
             <pre class="code-box" tabindex="0" role="region" aria-label="Cuplikan HTML Tabs dan Accordion"><code id="snip08">&lt;div data-tabs&gt;
-  &lt;div class="tab-bar" role="tablist"&gt;
-    &lt;button type="button" class="keycap keycap--sm tab-key is-active" role="tab" aria-selected="true" data-tab-btn="a"&gt;Tab A&lt;/button&gt;
-    &lt;button type="button" class="keycap keycap--sm tab-key" role="tab" aria-selected="false" data-tab-btn="b"&gt;Tab B&lt;/button&gt;
+  &lt;div class="tab-bar" role="tablist" aria-label="Contoh tab"&gt;
+    &lt;button type="button" id="tabBtnA" class="keycap keycap--sm tab-key is-active" role="tab" aria-selected="true" aria-controls="tabPaneA" tabindex="0" data-tab-btn="a"&gt;Tab A&lt;/button&gt;
+    &lt;button type="button" id="tabBtnB" class="keycap keycap--sm tab-key" role="tab" aria-selected="false" aria-controls="tabPaneB" tabindex="-1" data-tab-btn="b"&gt;Tab B&lt;/button&gt;
   &lt;/div&gt;
-  &lt;div class="tab-pane" role="tabpanel" data-tab-pane="a"&gt;Konten A&lt;/div&gt;
-  &lt;div class="tab-pane hidden" role="tabpanel" data-tab-pane="b"&gt;Konten B&lt;/div&gt;
+  &lt;div id="tabPaneA" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnA" data-tab-pane="a"&gt;Konten A&lt;/div&gt;
+  &lt;div id="tabPaneB" class="tab-pane hidden" role="tabpanel" aria-labelledby="tabBtnB" data-tab-pane="b"&gt;Konten B&lt;/div&gt;
 &lt;/div&gt;</code></pre>
           </article>
         </div>

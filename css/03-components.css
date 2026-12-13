@@ -1,21 +1,21 @@
 /* ============================================================================
-   03-COMPONENTS.CSS — Komponen PBT Keycap Matrix // RISO KEY v0.1.1
+   03-COMPONENTS.CSS — Komponen PBT Keycap Matrix // RISO KEY v0.1.2
    ----------------------------------------------------------------------------
-   Mencakup: Key-Well, Keycap 3D (8 varian + 2-klik), Panel 4 Permukaan, KPI,
-   Badge & Chip H/I/S/A/L, Alert, Empty State, Avatar & Profil, Tabs, Accordion,
-   Aktivitas 2-Keping, Form + Validasi + Stepper, Sakelar, Tooltip, Skeleton,
-   Verifikasi Dokumen F2, Kalender F3, Tabel & Kartu Seluler F4, Laporan A4 F6,
-   Dokumentasi F7, Popover, Dialog <dialog> Native & Toast Top-Layer.
+   Mencakup: Key-Well, Keycap 3D (8 varian + static + 2-klik), Panel 4 Permukaan,
+   KPI, Badge & Chip H/I/S/A/L, Alert, Empty State, Avatar & Profil, Tabs,
+   Accordion, Aktivitas 2-Keping, Form + Validasi + Select Kustom + Stepper,
+   Sakelar, Tooltip, Skeleton, Verifikasi Dokumen F2, Kalender F3, Tabel & Kartu
+   Seluler F4, Laporan A4 F6, Dokumentasi F7, Popover, Dialog Native & Toast.
    ============================================================================ */
 
 /* ============================================================================
-   1. WADAH CEKUNG (KEY-WELL)
+   1. WADAH CEKUNG (KEY-WELL) — PADDING BAWAH LEGA UNTUK EKSTRUSI 3D KEYCAP
    ============================================================================ */
 .key-well {
   background: var(--well-bg);
   border: 1px solid var(--well-border);
   border-radius: var(--rad-well);
-  padding: 5px;
+  padding: 5px 5px 8px;
   box-shadow: var(--well-shadow);
 }
 
@@ -67,13 +67,13 @@
 }
 
 @media (hover: hover) {
-  .keycap:hover:not(:disabled) {
+  .keycap:hover:not(:disabled):not(.keycap--static) {
     background: var(--cap-bg-hover);
     border-color: var(--control-border);
   }
 }
 
-.keycap:active:not(:disabled) {
+.keycap:active:not(:disabled):not(.keycap--static) {
   transform: translateY(3px);
   box-shadow:
     inset 0 1px 2px rgba(0, 0, 0, 0.18),
@@ -93,6 +93,14 @@
   cursor: not-allowed;
 }
 
+/* Modifier Non-Interaktif (Mencegah Fake Button Hover/Press) */
+.keycap.keycap--static,
+.keycap.keycap--static:hover,
+.keycap.keycap--static:active {
+  cursor: default;
+  transform: none !important;
+}
+
 /* Varian Arang Gelap */
 .keycap.keycap--dark {
   --_edge: var(--cap-dark-edge);
@@ -104,13 +112,13 @@
   border-color: var(--cap-dark-border);
 }
 @media (hover: hover) {
-  .keycap.keycap--dark:hover:not(:disabled) {
+  .keycap.keycap--dark:hover:not(:disabled):not(.keycap--static) {
     background: var(--cap-dark-bg-hover);
     border-color: var(--cap-dark-border);
     color: var(--cap-dark-ink);
   }
 }
-.keycap.keycap--dark:active:not(:disabled) {
+.keycap.keycap--dark:active:not(:disabled):not(.keycap--static) {
   transform: translateY(3px);
   box-shadow: var(--cap-dark-shadow-press);
 }
@@ -129,13 +137,13 @@
   letter-spacing: 0.04em;
 }
 @media (hover: hover) {
-  .keycap.keycap--esc:hover:not(:disabled) {
+  .keycap.keycap--esc:hover:not(:disabled):not(.keycap--static) {
     background: var(--cap-esc-bg-hover);
     border-color: var(--cap-esc-border);
     color: var(--cap-esc-ink);
   }
 }
-.keycap.keycap--esc:active:not(:disabled) {
+.keycap.keycap--esc:active:not(:disabled):not(.keycap--static) {
   transform: translateY(3px);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 0 var(--cap-esc-edge);
 }
@@ -151,13 +159,13 @@
   border-color: var(--cap-ok-border);
 }
 @media (hover: hover) {
-  .keycap.keycap--ok:hover:not(:disabled) {
+  .keycap.keycap--ok:hover:not(:disabled):not(.keycap--static) {
     background: var(--cap-ok-bg-hover);
     border-color: var(--cap-ok-border);
     color: var(--cap-ok-ink);
   }
 }
-.keycap.keycap--ok:active:not(:disabled) {
+.keycap.keycap--ok:active:not(:disabled):not(.keycap--static) {
   transform: translateY(3px);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 0 var(--cap-ok-edge);
 }
@@ -172,13 +180,13 @@
   border-color: var(--cap-info-border);
 }
 @media (hover: hover) {
-  .keycap.keycap--info:hover:not(:disabled) {
+  .keycap.keycap--info:hover:not(:disabled):not(.keycap--static) {
     background: var(--cap-info-bg-hover);
     border-color: var(--cap-info-border);
     color: var(--cap-info-ink);
   }
 }
-.keycap.keycap--info:active:not(:disabled) {
+.keycap.keycap--info:active:not(:disabled):not(.keycap--static) {
   transform: translateY(3px);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 0 var(--cap-info-edge);
 }
@@ -193,13 +201,13 @@
   border-color: var(--cap-warn-border);
 }
 @media (hover: hover) {
-  .keycap.keycap--warn:hover:not(:disabled) {
+  .keycap.keycap--warn:hover:not(:disabled):not(.keycap--static) {
     background: var(--cap-warn-bg-hover);
     border-color: var(--cap-warn-border);
     color: var(--cap-warn-ink);
   }
 }
-.keycap.keycap--warn:active:not(:disabled) {
+.keycap.keycap--warn:active:not(:disabled):not(.keycap--static) {
   transform: translateY(3px);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2), 0 1px 0 var(--cap-warn-edge);
 }
@@ -214,39 +222,39 @@
   border-color: var(--cap-danger-border);
 }
 @media (hover: hover) {
-  .keycap.keycap--danger:hover:not(:disabled) {
+  .keycap.keycap--danger:hover:not(:disabled):not(.keycap--static) {
     background: var(--cap-danger-bg-hover);
     border-color: var(--cap-danger-border);
     color: var(--cap-danger-ink);
   }
 }
-.keycap.keycap--danger:active:not(:disabled) {
+.keycap.keycap--danger:active:not(:disabled):not(.keycap--static) {
   transform: translateY(3px);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28), 0 1px 0 var(--cap-danger-edge);
 }
 
-/* Varian Ghost (Soket Sakelar Cekung) */
+/* Varian Ghost (Low-Profile PBT — Bebas Kesan Tertekan Permanen, SC 1.4.11 >= 4,83:1) */
 .keycap.keycap--ghost {
-  background: var(--well-bg);
+  background: transparent;
   color: var(--ink);
-  border: 1px solid var(--well-border);
-  box-shadow: var(--well-shadow);
+  border: 1.5px solid var(--control-border);
+  box-shadow: none;
 }
 @media (hover: hover) {
-  .keycap.keycap--ghost:hover:not(:disabled) {
-    background: var(--cap-bg);
-    border-color: var(--cap-border);
+  .keycap.keycap--ghost:hover:not(:disabled):not(.keycap--static) {
+    background: var(--cap-tint);
+    border-color: var(--ink);
     color: var(--ink);
     box-shadow:
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
-      0 2px 0 var(--cap-edge),
-      0 3px 5px rgba(28, 25, 20, 0.12);
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+      0 2px 0 var(--cap-edge);
   }
 }
-.keycap.keycap--ghost:active:not(:disabled) {
+.keycap.keycap--ghost:active:not(:disabled):not(.keycap--static) {
   transform: translateY(1.5px);
   background: var(--well-bg);
-  box-shadow: var(--well-shadow);
+  border-color: var(--control-border);
+  box-shadow: inset 0 1px 2px rgba(28, 25, 20, 0.16);
 }
 
 /* Status Konfirmasi 2-Klik Inline (Bersenjata / Armed) */
@@ -275,7 +283,7 @@
     0 2.5px 0 var(--_edge),
     0 3px 6px var(--_drop);
 }
-.keycap--xs:not(.keycap--ghost):active:not(:disabled) {
+.keycap--xs:not(.keycap--ghost):active:not(:disabled):not(.keycap--static) {
   transform: translateY(2px);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18), 0 1px 0 var(--_edge);
 }
@@ -283,6 +291,20 @@
   padding: 7px 12px;
   min-height: 32px;
   font-size: var(--fs-xs);
+}
+.keycap--sm:not(.keycap--ghost):not(:disabled) {
+  box-shadow:
+    inset 0 1.5px 0 var(--_shine),
+    inset 0 -1px 0 var(--_rim),
+    0 3px 0 var(--_edge),
+    0 4px 7px var(--_drop);
+}
+.keycap--sm:not(.keycap--ghost):active:not(:disabled):not(.keycap--static) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.18),
+    0 1px 0 var(--_edge),
+    0 2px 4px var(--_drop);
 }
 .keycap--lg {
   padding: 12px 18px;
@@ -345,6 +367,20 @@
   border-color: var(--cap-dark-border);
   box-shadow: var(--cap-dark-shadow);
 }
+.keycap.keycap--sm.keycap--active,
+.keycap.keycap--sm.tab-key.is-active {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.2),
+    0 3px 0 var(--cap-dark-edge),
+    0 4px 7px rgba(0, 0, 0, 0.24);
+}
+.keycap.keycap--xs.keycap--active,
+.keycap.keycap--xs.tab-key.is-active {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.2),
+    0 2.5px 0 var(--cap-dark-edge),
+    0 3px 6px rgba(0, 0, 0, 0.24);
+}
 @media (hover: hover) {
   .keycap.keycap--active:hover:not(:disabled),
   .keycap.tab-key.is-active:hover:not(:disabled),
@@ -352,7 +388,6 @@
     background: var(--cap-dark-bg-hover);
     color: var(--cap-dark-ink);
     border-color: var(--cap-dark-border);
-    box-shadow: var(--cap-dark-shadow);
   }
 }
 .keycap.keycap--active:active:not(:disabled),
@@ -360,7 +395,7 @@
 .keycap.step-key.is-active:active:not(:disabled) {
   background: var(--cap-dark-bg);
   color: var(--cap-dark-ink);
-  transform: translateY(2.5px);
+  transform: translateY(2px);
   box-shadow: var(--cap-dark-shadow-press);
 }
 
@@ -718,7 +753,7 @@
 .tab-bar {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 6px;
   margin-bottom: 12px;
 }
 
@@ -801,7 +836,7 @@
   display: grid;
   grid-template-columns: 98px minmax(0, 1fr);
   gap: 5px;
-  padding: 4px;
+  padding: 4px 4px 6px;
   border-radius: 10px;
 }
 
@@ -861,7 +896,7 @@
 }
 
 /* ============================================================================
-   9. FORMULIR, INPUT CEKUNG, VALIDASI, TAG INPUT, SLIDER, STEPPER & SAKELAR
+   9. FORMULIR, INPUT CEKUNG, SELECT KUSTOM, VALIDASI, TAG INPUT & STEPPER
    ============================================================================ */
 .form-grid {
   display: grid;
@@ -902,8 +937,27 @@
   transition: border-color var(--dur-fast), box-shadow var(--dur-fast), background-color var(--dur-fast);
 }
 
-.well-input:disabled {
-  background: var(--well-bg);
+.well-select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1.5 1.5L6 6.25L10.5 1.5' stroke='%231d1c19' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 12px 8px;
+}
+
+@media (forced-colors: active) {
+  .well-select {
+    appearance: auto;
+    background-image: none;
+    padding-right: 12px;
+  }
+}
+
+.well-input:disabled,
+.well-select:disabled {
+  background-color: var(--well-bg);
   color: var(--muted);
   cursor: not-allowed;
 }
@@ -927,7 +981,7 @@
 .well-select[aria-invalid="true"],
 .well-textarea[aria-invalid="true"] {
   border-color: var(--st-err-edge);
-  background: var(--st-err-bg);
+  background-color: var(--st-err-bg);
   box-shadow: inset 0 0 0 1px var(--st-err-edge);
 }
 
@@ -1362,7 +1416,7 @@
 }
 
 /* ============================================================================
-   10. VERIFIKASI DOKUMEN (F2) — DROPZONE, SHA-256, PRATINJAU & LAMPIRAN
+   10. VERIFIKASI DOKUMEN (F2) — DROPZONE, SHA-256, PRATINJAU & CHECKLIST
    ============================================================================ */
 .dropzone-well {
   border: 2px dashed var(--control-border);
@@ -1490,6 +1544,36 @@
   font-size: 12px;
 }
 
+.doc-summary-box {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--chassis-seam);
+}
+
+.doc-status-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.doc-status-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--rad-sm);
+  background: var(--input-bg);
+  border: 1px solid var(--cap-border);
+  font-size: 11.5px;
+}
+
+.doc-status-item span {
+  font-weight: 700;
+  color: var(--ink);
+}
+
 /* ============================================================================
    11. KALENDER MATRIKS KEYCAP (F3) — BULAN PENUH, RANGE PICKER & AGENDA
    ============================================================================ */
@@ -1523,9 +1607,10 @@
 }
 
 .cal-key--muted {
-  opacity: 0.5;
-  box-shadow: none;
-  background: var(--well-bg);
+  opacity: 0.52;
+  box-shadow: none !important;
+  background: var(--well-bg) !important;
+  border-color: var(--well-border) !important;
   cursor: default;
 }
 
@@ -1581,12 +1666,56 @@
 
 .cal-range-out {
   margin-top: 10px;
-  padding: 9px 12px;
+  padding: 10px 12px;
   border-radius: var(--rad-sm);
   background: var(--input-bg);
   border: 1px solid var(--cap-border);
   font-size: 12px;
   color: var(--ink);
+}
+
+.cal-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.cal-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.cal-detail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 7px 9px;
+  border-radius: var(--rad-sm);
+  background: var(--cap-surface);
+  border: 1px solid var(--cap-border);
+}
+
+.cal-detail-info {
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.cal-detail-info strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.cal-detail-info span {
+  font-size: 11px;
+  color: var(--muted);
 }
 
 /* ============================================================================
@@ -1694,8 +1823,8 @@
 
 .mobile-sort-select {
   width: auto;
-  min-width: 145px;
-  padding: 5px 8px;
+  min-width: 155px;
+  padding: 5px 32px 5px 9px;
   font-size: 12px;
 }
 
@@ -1752,7 +1881,11 @@
   height: 14px;
   flex: 1;
   border-radius: 3px;
-  border: 1px solid rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(0, 0, 0, 0.22);
+}
+
+.theme-card.keycap--active .swatch-strip span {
+  border-color: rgba(255, 255, 255, 0.72);
 }
 
 .a4-layout {
@@ -1944,28 +2077,39 @@
   position: absolute;
   right: 0;
   top: calc(100% + 10px);
-  width: min(330px, calc(100vw - 24px));
+  width: min(336px, calc(100vw - 24px));
   z-index: var(--z-popover);
   background: var(--bg-chassis);
   border: 2px solid var(--chassis-border);
   border-radius: var(--rad-well);
-  padding: 12px;
+  padding: 14px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+}
+
+.theme-pop-sec {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--chassis-seam);
 }
 
 .theme-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: 10px 8px;
   margin-top: 8px;
+  padding-bottom: 3px;
 }
 
 .swatch-dot {
   width: 12px;
   height: 12px;
   border-radius: 3px;
-  border: 1px solid rgba(0, 0, 0, 0.28);
+  border: 1.5px solid rgba(0, 0, 0, 0.32);
   flex-shrink: 0;
+}
+
+.keycap--active .swatch-dot {
+  border-color: rgba(255, 255, 255, 0.78);
 }
 
 .notif-list {
@@ -2075,6 +2219,7 @@ dialog.key-dialog--sheet .dialog-head::before {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+  flex-wrap: wrap;
   padding: 12px 16px;
   border-top: 1.5px solid var(--chassis-border);
   background: var(--well-bg);
@@ -2083,8 +2228,9 @@ dialog.key-dialog--sheet .dialog-head::before {
 .cmd-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   margin-top: 10px;
+  padding-bottom: 4px;
 }
 
 .cmd-item {
@@ -2237,7 +2383,11 @@ dialog.key-dialog--sheet .dialog-head::before {
   .toast-tray,
   .toast-tray:popover-open,
   .bulk-bar {
-    bottom: 78px;
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+  .save-bar {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    z-index: var(--z-float);
   }
 }
 
@@ -2246,7 +2396,8 @@ dialog.key-dialog--sheet .dialog-head::before {
   .choice-grid,
   .choice-grid--2,
   .stepper-row,
-  .stepper-summary {
+  .stepper-summary,
+  .doc-status-list {
     grid-template-columns: 1fr;
   }
 
@@ -2264,7 +2415,8 @@ dialog.key-dialog--sheet .dialog-head::before {
     position: static;
   }
 
-  .table-scroll {
+  /* Hanya sembunyikan tabel direktori F4 agar tabel F7 & katalog.html tetap tampil */
+  #wsTableScroll {
     display: none;
   }
 

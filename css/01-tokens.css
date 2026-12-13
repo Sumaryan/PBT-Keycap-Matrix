@@ -1,9 +1,9 @@
 /* ============================================================================
-   01-TOKENS.CSS — Variabel Desain PBT Keycap Matrix // RISO KEY v0.1.1
+   01-TOKENS.CSS — Variabel Desain PBT Keycap Matrix // RISO KEY v0.1.2
    ----------------------------------------------------------------------------
-   Seluruh 24 pasangan audit x 4 tema (96 uji langsung di F5 T1) terverifikasi:
+   Seluruh 26 pasangan audit x 4 tema (104 uji langsung di F5 T1) terverifikasi:
    - WCAG 2.2 AA teks normal >= 4,5:1 (termasuk gradien, hover & placeholder)
-   - WCAG 2.2 SC 1.4.11 non-teks (border kontrol, fokus, isian grafik & dot) >= 3,0:1
+   - WCAG 2.2 SC 1.4.11 non-teks (border kontrol, heatmap, ghost, fokus & dot) >= 3,0:1
    Cara pakai di Google Apps Script (HtmlService):
    Tempel isi berkas ini ke dalam <style> pada Tema.html lalu <?!= include('Tema'); ?>
    ============================================================================ */
@@ -50,12 +50,16 @@
   /* Skala Lapisan Z-Index */
   --z-base: 1;
   --z-sticky: 20;
+  --z-topbar: 40;
   --z-popover: 45;
   --z-mobile-nav: 55;
   --z-float: 65;
   --z-dialog: 85;
   --z-tooltip: 95;
   --z-toast: 110;
+
+  /* Tinggi Topbar Dinamis (disinkronkan ResizeObserver di ui-kit.js) */
+  --topbar-h: 74px;
 
   /* Kerapatan Bawaan (Nyaman) */
   --pad-panel: 16px 18px;
